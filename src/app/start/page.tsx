@@ -1,5 +1,3 @@
-import GoogleLoginButton from '@/components/GoogleLoginButton';
-
 export default function Start() {
-  return <GoogleLoginButton />;
+  return <div>시작 페이지</div>;
 }
