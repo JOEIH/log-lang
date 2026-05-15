@@ -5,9 +5,19 @@ export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
 
+  // 구글 로그인 완료 후의 리다이렉트 처리
+  // 1. next가 포함된 파라미터 url이면 해당 경로로 이동
+  // 2. next값이 null이거나 undefined면 기본값인 /home으로 이동
   let next = searchParams.get('next') ?? '/home';
-  if (!next.startsWith('/')) {
-    next = '/';
+
+  // 3. next값이 외부 url이면 /start 로 덮어씌워서 오픈 리다이렉트 공격 방지
+  // 외부 도메인(https://...) 및 프로토콜 상대 경로(//...) 공격을 모두 방어
+  if (
+    !next.startsWith('/') ||
+    next.startsWith('//') ||
+    next.startsWith('/\\')
+  ) {
+    next = '/home';
   }
 
   if (code) {
