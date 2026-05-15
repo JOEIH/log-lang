@@ -1,0 +1,13 @@
+{
+  "semi": true,
+  "tabWidth": 2,
+  "singleQuote": true,
+  "printWidth": 80,
+  "singleAttributePerLine": true,
+  "useTabs": false,
+  "bracketSameLine": true,
+  "endOfLine": "lf",
+  "trailingComma": "none",
+  "arrowParens": "always",
+  "plugins": ["prettier-plugin-tailwindcss"]
+}
