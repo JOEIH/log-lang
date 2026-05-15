@@ -1,5 +1,5 @@
 import { createServerClient } from '@supabase/ssr';
-import { NextResponse, type NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
 export async function updateSession(request: NextRequest) {
   // 기본 응답 객체
@@ -42,6 +42,7 @@ export async function updateSession(request: NextRequest) {
   // 쿠키 갱신을 위한 필수 코드
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
+  const url = request.nextUrl.clone();
 
   // 로그인하지 않은 유저 처리 - 비로그인 유저 접근 차단
   if (
@@ -49,8 +50,12 @@ export async function updateSession(request: NextRequest) {
     !request.nextUrl.pathname.startsWith('/login') &&
     !request.nextUrl.pathname.startsWith('/auth')
   ) {
-    const url = request.nextUrl.clone();
     url.pathname = '/login';
+    return NextResponse.redirect(url);
+  }
+
+  if (user && request.nextUrl.pathname.startsWith('/login')) {
+    url.pathname = '/home';
     return NextResponse.redirect(url);
   }
 
