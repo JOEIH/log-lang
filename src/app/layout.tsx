@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { pretendard } from '../lib/fonts';
+import SideBar from '@/components/layouts/SideBar';
+import GlobalModal from '@/components/modal/GlobalModal';
 
 export const metadata: Metadata = {
   title: 'LogLang',
@@ -15,8 +17,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${pretendard.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+      className={`${pretendard.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full">
+        <SideBar />
+        <GlobalModal />
+        <main className="m-auto">{children}</main>
+      </body>
     </html>
   );
 }
