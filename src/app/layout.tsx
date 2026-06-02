@@ -3,6 +3,7 @@ import './globals.css';
 import { pretendard } from '../lib/fonts';
 import SideBar from '@/components/layouts/SideBar';
 import GlobalModal from '@/components/modal/GlobalModal';
+import Providers from './providers';
 
 export const metadata: Metadata = {
   title: 'LogLang',
@@ -20,9 +21,11 @@ export default function RootLayout({
       className={`${pretendard.variable} h-full antialiased`}
     >
       <body className="flex min-h-full">
-        <SideBar />
-        <GlobalModal />
-        <main className="m-auto">{children}</main>
+        <Providers>
+          <SideBar />
+          <GlobalModal />
+          <main className="m-auto">{children}</main>
+        </Providers>
       </body>
     </html>
   );
