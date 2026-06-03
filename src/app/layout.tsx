@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { pretendard } from '../lib/fonts';
-import SideBar from '@/components/layouts/SideBar';
-import GlobalModal from '@/components/modal/GlobalModal';
 import Providers from './providers';
 
 export const metadata: Metadata = {
@@ -22,9 +20,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full">
         <Providers>
-          <SideBar />
-          <GlobalModal />
-          <main className="m-auto">{children}</main>
+          <main className="w-full">{children}</main>
         </Providers>
       </body>
     </html>
