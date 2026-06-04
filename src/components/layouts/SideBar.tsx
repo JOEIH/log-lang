@@ -18,7 +18,7 @@ export default function SideBar() {
       {isOpen && (
         <div className="flex h-screen max-w-100 min-w-60 flex-col bg-amber-200 pt-12">
           <button
-            className='py-3" id="file-upload w-30 cursor-pointer rounded-sm border px-3'
+            className="w-30 cursor-pointer rounded-sm border px-3 py-3"
             onClick={() => open('file-upload')}
           >
             파일 추가
