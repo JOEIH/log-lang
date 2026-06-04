@@ -52,7 +52,8 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const newfileName = `${crypto.randomUUID()}-${Date.now()}-${fileName}`;
+    const safeFileName = fileName.replaceAll(/[\/\\ ]/g, '_');
+    const newfileName = `${crypto.randomUUID()}-${Date.now()}-${safeFileName}`;
     const filePath = `pdf-files/${newfileName}`;
 
     const command = new PutObjectCommand({
