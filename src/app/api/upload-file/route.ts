@@ -29,10 +29,11 @@ export async function POST(request: NextRequest) {
   const { fileName, fileSize, fileType } = body;
 
   if (
-    !fileName ||
+    typeof fileName !== 'string' ||
     !fileName.trim() ||
     typeof fileSize !== 'number' ||
-    !fileType
+    typeof fileType !== 'string' ||
+    !fileType.trim()
   ) {
     return NextResponse.json({ error: '잘못된 요청입니다' }, { status: 400 });
   }
