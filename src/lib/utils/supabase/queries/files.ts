@@ -28,5 +28,6 @@ export async function insertFile({
     .single();
 
   if (error) throw error;
+  if (!uploadedData) throw new Error('파일 메타데이터 저장에 실패했습니다.');
   return uploadedData;
 }
