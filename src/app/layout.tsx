@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { pretendard } from '../lib/fonts';
+import Providers from './providers';
 
 export const metadata: Metadata = {
   title: 'LogLang',
@@ -15,8 +16,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${pretendard.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+      className={`${pretendard.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full">
+        <Providers>
+          <main className="w-full">{children}</main>
+        </Providers>
+      </body>
     </html>
   );
 }

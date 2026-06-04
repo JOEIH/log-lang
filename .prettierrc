@@ -5,7 +5,7 @@
   "printWidth": 80,
   "singleAttributePerLine": true,
   "useTabs": false,
-  "bracketSameLine": true,
+  "bracketSameLine": false,
   "endOfLine": "lf",
   "trailingComma": "none",
   "arrowParens": "always",
