@@ -19,7 +19,7 @@ export default async function ServiceLayout({
   }
 
   return (
-    <div className="flex min-h-full w-full min-w-full">
+    <div className="flex h-full w-full">
       <SideBar />
       <GlobalModal />
       <main className="m-auto">{children}</main>

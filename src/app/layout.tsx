@@ -18,7 +18,7 @@ export default function RootLayout({
       lang="en"
       className={`${pretendard.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full">
+      <body className="flex h-screen w-screen">
         <Providers>
           <main className="w-full">{children}</main>
         </Providers>
