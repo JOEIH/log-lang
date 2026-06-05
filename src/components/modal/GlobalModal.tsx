@@ -1,7 +1,7 @@
 'use client';
 
 import { useModalStore } from '@/lib/store/useModalStore';
-import FileUploadModal from '../FileUploadModal';
+import FileUploadModal from '../features/file/FileUploadModal';
 
 export default function GlobalModal() {
   const { modal, close } = useModalStore();

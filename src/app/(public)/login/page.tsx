@@ -1,4 +1,4 @@
-import GoogleLoginButton from '@/components/GoogleLoginButton';
+import GoogleLoginButton from '@/components/features/auth/GoogleLoginButton';
 import { createServerSupabaseClient } from '@/lib/utils/supabase/server';
 import { redirect } from 'next/navigation';
 
