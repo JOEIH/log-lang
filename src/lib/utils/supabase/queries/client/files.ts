@@ -1,5 +1,6 @@
-import { createBrowserSupabaseClient } from '../client';
+import { createBrowserSupabaseClient } from '../../client';
 
+// 파일 업로드
 export async function insertFile({
   fileName,
   fileSize,

@@ -1,5 +1,5 @@
 import { getPresignedUrl, putFileToR2 } from '@/lib/api/file';
-import { insertFile } from '@/lib/utils/supabase/queries/files';
+import { insertFile } from '@/lib/utils/supabase/queries/client/files';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useFileUpload = () => {

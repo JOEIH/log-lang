@@ -2,6 +2,7 @@
 
 import { useModalStore } from '@/lib/store/useModalStore';
 import { useSideBarState } from '@/lib/store/useSideBarState';
+import Link from 'next/link';
 
 export default function SideBar() {
   const { isOpen, open: openSideBar } = useSideBarState();
@@ -23,7 +24,7 @@ export default function SideBar() {
           >
             파일 추가
           </button>
-          사이드바
+          <Link href={'/documents'}>파일 목록 페이지로 이동</Link>
         </div>
       )}
     </>

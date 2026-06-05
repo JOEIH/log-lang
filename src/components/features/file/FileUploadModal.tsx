@@ -45,7 +45,7 @@ export default function FileUploadModal() {
       const fileId = await fileUploadMutation(fileInfo.file);
       if (fileId) {
         close(); // 현재 파일 업로드 모달 닫기
-        router.push(`/documents/pdf/${fileId}`);
+        router.push(`/documents/${fileId}`);
       }
     } catch (error) {
       console.error('파일 업로드 실패', error);
