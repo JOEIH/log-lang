@@ -1,8 +1,8 @@
 import { formatDate } from '@/lib/utils/date';
-import { FileItem } from '@/types/file';
+import { FileListItem } from '@/types/file';
 import Link from 'next/link';
 
-export default function FileListRowItem({ file }: { file: FileItem }) {
+export default function FileListRowItem({ file }: { file: FileListItem }) {
   return (
     <Link
       href={`/documents/${file.id}`}

@@ -1,11 +1,11 @@
 'use client';
 
-import { FileItem } from '@/types/file';
+import { FileListItem } from '@/types/file';
 import { useState } from 'react';
 import FileListRowItem from './FileListRowItem';
 import FileListGridItem from './FileListGridItem';
 
-export default function FileListView({ data }: { data: FileItem[] }) {
+export default function FileListView({ data }: { data: FileListItem[] }) {
   const [view, setView] = useState<'list' | 'grid'>('list');
 
   return (
