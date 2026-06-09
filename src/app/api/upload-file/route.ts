@@ -1,7 +1,5 @@
-import { S3 } from '@/lib/r2';
+import { getPutPresignedUrl } from '@/lib/r2';
 import { createServerSupabaseClient } from '@/lib/utils/supabase/server';
-import { PutObjectCommand } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(request: NextRequest) {
@@ -57,13 +55,8 @@ export async function POST(request: NextRequest) {
     const newfileName = `${crypto.randomUUID()}-${Date.now()}-${safeFileName}`;
     const filePath = `pdf-files/${newfileName}`;
 
-    const command = new PutObjectCommand({
-      Bucket: process.env.R2_BUCKET_NAME as string,
-      Key: filePath,
-      ContentType: fileType
-    });
-
-    const presignedUrl = await getSignedUrl(S3, command, { expiresIn: 60 });
+    // 업로드용 Presigned Url 발급
+    const presignedUrl = await getPutPresignedUrl(filePath, fileType);
 
     return NextResponse.json(
       { presignedUrl: presignedUrl, key: filePath },

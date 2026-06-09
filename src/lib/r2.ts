@@ -1,4 +1,9 @@
-import { S3Client } from '@aws-sdk/client-s3';
+import {
+  GetObjectCommand,
+  PutObjectCommand,
+  S3Client
+} from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
 // r2 버킷 클라이언트 세팅
 export const S3 = new S3Client({
@@ -9,3 +14,23 @@ export const S3 = new S3Client({
     secretAccessKey: process.env.R2_SECRET_ACCESS_KEY!
   }
 });
+
+// 업로드
+export async function getPutPresignedUrl(filePath: string, fileType: string) {
+  const command = new PutObjectCommand({
+    Bucket: process.env.R2_BUCKET_NAME!,
+    Key: filePath,
+    ContentType: fileType
+  });
+
+  return getSignedUrl(S3, command, { expiresIn: 60 });
+}
+
+// 조회
+export async function getGetPresignedUrl(r2Key: string) {
+  const command = new GetObjectCommand({
+    Bucket: process.env.R2_BUCKET_NAME!,
+    Key: r2Key
+  });
+  return getSignedUrl(S3, command, { expiresIn: 3600 });
+}
