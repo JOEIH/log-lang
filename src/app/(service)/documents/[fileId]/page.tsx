@@ -17,7 +17,7 @@ export default async function PdfFile({
       <header>
         <p>{data.fileName}</p>
         <p>생성일: {formatDate(data.createdAt)}</p>
-        <p>만료일: {formatDate(data.expiresAt ?? '만료됨')}</p>
+        <p>만료일: {data.expiresAt ? formatDate(data.expiresAt) : '만료됨'}</p>
       </header>
       <PdfViewerWrapper fileUrl={presignedUrl} />
     </div>
