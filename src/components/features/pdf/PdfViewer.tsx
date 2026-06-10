@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
@@ -38,7 +38,7 @@ export default function PdfViewer({ fileUrl }: { fileUrl: string }) {
   };
 
   // input 값 변경 핸들러 함수
-  const handlePageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePageInput = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setInputValue(value);
   };
