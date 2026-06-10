@@ -23,3 +23,22 @@ body {
   color: var(--foreground);
   font-family: var(--font-pretendard), Arial, Helvetica, sans-serif;
 }
+
+/* input autofill 설정 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  transition: background-color 5000s ease-in-out 0s; /* 색 전환 애니메이션 제거 */
+}
+
+/* input number 화살표 제거 */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
