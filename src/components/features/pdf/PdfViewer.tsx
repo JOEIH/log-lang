@@ -20,6 +20,7 @@ export default function PdfViewer({ fileUrl }: { fileUrl: string }) {
   const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
     setNumPages(numPages);
     setPageNumber(1);
+    setInputValue('1');
   };
 
   // 이전 페이지로 이동
