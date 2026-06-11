@@ -34,8 +34,8 @@ export const useTextSelection = () => {
       return;
     }
 
-    // 특수문자/공백만 있는 경우 무시
-    if (/^[\s\W]+$/.test(text)) {
+    // 특수문자/공백만 있는 경우 무시(모든 letter/number 존재 여부까지 체크)
+    if (!/[\p{L}\p{N}]/u.test(text)) {
       setSelectedRect(null);
       setSelectedText(null);
       return;
