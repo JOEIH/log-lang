@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
     typeof fileType !== 'string' ||
     !fileType.trim()
   ) {
-    return NextResponse.json({ error: '잘못된 요청입니다' }, { status: 400 });
+    return NextResponse.json({ error: '잘못된 요청입니다.' }, { status: 400 });
   }
 
   if (fileSize > 10 * 1024 * 1024) {
