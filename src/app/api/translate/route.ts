@@ -1,4 +1,9 @@
+import {
+  findGlobalDictionaryEntry,
+  insertGlobalDictionaryEntry
+} from '@/lib/utils/supabase/queries/server/translate';
 import { createServerSupabaseClient } from '@/lib/utils/supabase/server';
+import { isWord } from '@/lib/utils/textValidation';
 import { DeepLResponse } from '@/types/translate';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -66,6 +71,22 @@ export async function POST(request: NextRequest) {
   // TODO: DEEPL 번역 가능 언어 리스트에서 유효한 언어인지 체크
 
   try {
+    // 1. 캐시 조회
+    const cached = await findGlobalDictionaryEntry({
+      sourceText: text,
+      targetLang
+    });
+    if (cached) {
+      return NextResponse.json(
+        {
+          translatedText: cached.translationResult.text,
+          detectedSourceLang: cached.sourceLang
+        },
+        { status: 200 }
+      );
+    }
+
+    // 2. 사전에 없으면 DeepL 호출 후 번역
     const response = await fetch(DEEPL_API_URL, {
       method: 'POST',
       headers: {
@@ -89,10 +110,25 @@ export async function POST(request: NextRequest) {
     }
 
     const data: DeepLResponse = await response.json();
+    const translatedText = data.translations[0].text;
+    const detectedSourceLang = data.translations[0].detected_source_language;
+
+    // 3. 번역 결과를 global 사전에 저장 - 단어만 저장
+    if (isWord(text)) {
+      await insertGlobalDictionaryEntry({
+        props: {
+          sourceText: text,
+          sourceLang: detectedSourceLang,
+          targetLang,
+          translationResult: data.translations[0]
+        }
+      });
+    }
+
     return NextResponse.json(
       {
-        translatedText: data.translations[0].text,
-        detectedSourceLang: data.translations[0].detected_source_language
+        translatedText,
+        detectedSourceLang
       },
       { status: 200 }
     );
