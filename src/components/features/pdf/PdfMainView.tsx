@@ -36,6 +36,7 @@ export default function PdfMainView({
 
       {selectedRect && selectedText && (
         <TranslationPopOver
+          key={selectedText}
           selectedRect={selectedRect}
           selectedText={selectedText}
           onClose={clear}
