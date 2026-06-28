@@ -22,7 +22,7 @@ export default function TranslationPopOver({
     translatedText: string;
     detectedSourceLang: string;
   } | null>(null);
-  const { mutateAsync } = useTranslate();
+  const { mutateAsync, isPending, isError } = useTranslate();
 
   useEffect(() => {
     refs.setPositionReference({
@@ -69,7 +69,17 @@ export default function TranslationPopOver({
           </select>
         </div>
 
-        {!result && <button onClick={handleSubmit}>번역하기</button>}
+        {!isPending && !isError && !result && (
+          <button onClick={handleSubmit}>번역하기</button>
+        )}
+
+        {isPending && <div>로딩중...</div>}
+        {isError && (
+          <div className="flex flex-col gap-2 text-red-500">
+            오류가 발생했습니다. 다시 시도해주세요.{' '}
+            <button onClick={handleSubmit}>다시 시도</button>
+          </div>
+        )}
 
         {result && (
           <>
