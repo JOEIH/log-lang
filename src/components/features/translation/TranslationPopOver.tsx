@@ -1,6 +1,7 @@
 import { useTranslate } from '@/hooks/useTranslate';
 import { flip, offset, shift, useFloating } from '@floating-ui/react';
-import { ChangeEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import LanguageList from './LanguageList';
 
 interface TranslationPopOverProps {
   selectedRect: DOMRect;
@@ -14,7 +15,6 @@ export default function TranslationPopOver({
   selectedRect,
   selectedText,
   targetLang,
-  setTargetLang,
   onClose
 }: TranslationPopOverProps) {
   const { refs, floatingStyles } = useFloating({
@@ -32,11 +32,6 @@ export default function TranslationPopOver({
       getBoundingClientRect: () => selectedRect
     });
   }, [selectedRect, refs]);
-
-  const handleSelectLang = (e: ChangeEvent<HTMLSelectElement>) => {
-    const value = e.target.value;
-    setTargetLang(value);
-  };
 
   const handleSubmit = async () => {
     const data = await mutateAsync({ sourceText: selectedText, targetLang });
@@ -56,21 +51,7 @@ export default function TranslationPopOver({
         </div>
 
         {/* 번역 언어 선택 */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs whitespace-nowrap text-neutral-400">
-            번역 언어
-          </span>
-          <select
-            className="h-8 flex-1 cursor-pointer rounded-lg border border-neutral-300 bg-neutral-50 px-2 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-900 dark:text-neutral-100"
-            onChange={handleSelectLang}
-            value={targetLang}
-          >
-            <option>KO</option>
-            <option>EN</option>
-            <option>JA</option>
-            <option>ZH</option>
-          </select>
-        </div>
+        <LanguageList />
 
         {!isPending && !isError && !result && (
           <button onClick={handleSubmit}>번역하기</button>
