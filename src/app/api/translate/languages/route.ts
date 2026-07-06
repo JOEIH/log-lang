@@ -1,3 +1,4 @@
+import { LanguageData } from '@/types/deepl';
 import { NextResponse } from 'next/server';
 
 const DEEPL_API_URL =
@@ -28,8 +29,13 @@ export async function GET() {
       );
     }
 
-    const data = await response.json();
-    return NextResponse.json(data);
+    const data: LanguageData[] = await response.json();
+    // lang을 대문자로 변환
+    const toUpperLangName = data.map((data) => ({
+      ...data,
+      lang: data.lang.toUpperCase()
+    }));
+    return NextResponse.json(toUpperLangName);
   } catch (error) {
     console.error('Failed to fetch languages', error);
     return NextResponse.json(

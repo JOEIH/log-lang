@@ -11,7 +11,7 @@ interface TranslationStore {
 export const useTranslationStore = create<TranslationStore>()(
   persist(
     (set) => ({
-      targetLang: 'en',
+      targetLang: 'EN',
       targetLangName: 'English',
       setTargetLang: (lang) =>
         set({ targetLang: lang.lang, targetLangName: lang.name })

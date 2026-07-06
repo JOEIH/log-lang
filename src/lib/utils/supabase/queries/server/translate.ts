@@ -38,7 +38,7 @@ export async function insertGlobalDictionaryEntry({
   const { error } = await supabase.from('global_dictionary').insert({
     source_text: props.sourceText,
     source_lang: props.sourceLang,
-    target_lang: props.targetLang.toLowerCase(),
+    target_lang: props.targetLang,
     translation_result: props.translationResult
   });
 
