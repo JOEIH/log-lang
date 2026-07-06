@@ -2,21 +2,20 @@ import { useTranslate } from '@/hooks/useTranslate';
 import { flip, offset, shift, useFloating } from '@floating-ui/react';
 import { useEffect, useState } from 'react';
 import LanguageList from './LanguageList';
+import { useTranslationStore } from '@/lib/store/useTranslationStore';
 
 interface TranslationPopOverProps {
   selectedRect: DOMRect;
   selectedText: string;
-  targetLang: string;
-  setTargetLang: (lang: string) => void;
   onClose: () => void;
 }
 
 export default function TranslationPopOver({
   selectedRect,
   selectedText,
-  targetLang,
   onClose
 }: TranslationPopOverProps) {
+  const { targetLang } = useTranslationStore();
   const { refs, floatingStyles } = useFloating({
     placement: 'bottom',
     middleware: [offset(8), flip(), shift({ padding: 8 })]
