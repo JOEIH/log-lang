@@ -1,6 +1,7 @@
 import { Document, Page } from 'react-pdf';
 import TranslationPopOver from '../translation/TranslationPopOver';
 import { useTextSelection } from '@/hooks/useTextSelection';
+import { useTranslationStore } from '@/lib/store/useTranslationStore';
 
 interface PdfMainViewProps {
   fileUrl: string;
@@ -15,6 +16,7 @@ export default function PdfMainView({
 }: PdfMainViewProps) {
   const { selectedText, selectedRect, handleMouseDown, handleMouseUp, clear } =
     useTextSelection();
+  const { targetLang, setTargetLang } = useTranslationStore();
 
   return (
     <div
@@ -39,6 +41,8 @@ export default function PdfMainView({
           key={selectedText}
           selectedRect={selectedRect}
           selectedText={selectedText}
+          targetLang={targetLang}
+          setTargetLang={setTargetLang}
           onClose={clear}
         />
       )}

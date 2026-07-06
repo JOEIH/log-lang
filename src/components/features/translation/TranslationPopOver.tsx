@@ -5,19 +5,22 @@ import { ChangeEvent, useEffect, useState } from 'react';
 interface TranslationPopOverProps {
   selectedRect: DOMRect;
   selectedText: string;
+  targetLang: string;
+  setTargetLang: (lang: string) => void;
   onClose: () => void;
 }
 
 export default function TranslationPopOver({
   selectedRect,
   selectedText,
+  targetLang,
+  setTargetLang,
   onClose
 }: TranslationPopOverProps) {
   const { refs, floatingStyles } = useFloating({
     placement: 'bottom',
     middleware: [offset(8), flip(), shift({ padding: 8 })]
   });
-  const [targetLang, setTargetLang] = useState('EN');
   const [result, setResult] = useState<{
     translatedText: string;
     detectedSourceLang: string;
