@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
     // 1. 캐시 조회
     const cached = await findGlobalDictionaryEntry({
       sourceText: text,
-      targetLang
+      targetLang: targetLang.toLowerCase()
     });
     if (cached) {
       return NextResponse.json(
@@ -119,7 +119,7 @@ export async function POST(request: NextRequest) {
         props: {
           sourceText: text,
           sourceLang: detectedSourceLang,
-          targetLang,
+          targetLang: targetLang.toLowerCase(),
           translationResult: data.translations[0]
         }
       });
