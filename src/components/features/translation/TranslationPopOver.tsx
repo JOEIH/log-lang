@@ -23,8 +23,10 @@ export default function TranslationPopOver({
   const [result, setResult] = useState<{
     translatedText: string;
     detectedSourceLang: string;
+    forLang: string; // 어떤 targetLang에 관한 결과인지 저장
   } | null>(null);
   const { mutateAsync, isPending, isError } = useTranslate();
+  const displayResult = result?.forLang === targetLang ? result : null;
 
   useEffect(() => {
     refs.setPositionReference({
@@ -34,7 +36,7 @@ export default function TranslationPopOver({
 
   const handleSubmit = async () => {
     const data = await mutateAsync({ sourceText: selectedText, targetLang });
-    setResult(data);
+    setResult({ ...data, forLang: targetLang });
   };
 
   return (
@@ -52,7 +54,7 @@ export default function TranslationPopOver({
         {/* 번역 언어 선택 */}
         <LanguageList />
 
-        {!isPending && !isError && !result && (
+        {!isPending && !isError && !displayResult && (
           <button onClick={handleSubmit}>번역하기</button>
         )}
 
@@ -64,16 +66,16 @@ export default function TranslationPopOver({
           </div>
         )}
 
-        {result && (
+        {displayResult && (
           <>
             <hr className="border-neutral-200 dark:border-neutral-700" />
             <div className="flex min-h-16 flex-col gap-1">
               <span className="text-[11px] text-neutral-400">번역 결과</span>
               <span className="text-lg leading-snug font-medium text-neutral-900 dark:text-neutral-100">
-                {result.translatedText}
+                {displayResult.translatedText}
               </span>
               <span className="text-[11px] text-neutral-400">
-                감지된 언어: {result.detectedSourceLang}
+                감지된 언어: {displayResult.detectedSourceLang}
               </span>
             </div>
 
