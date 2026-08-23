@@ -3,16 +3,19 @@ import { saveWord } from '@/lib/utils/supabase/queries/client/word';
 import { SaveWordParams } from '@/types/word';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-export const useSaveWord = (fileId: string) => {
+export const useSaveWord = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (params: SaveWordParams) => saveWord({ params }),
-    onSuccess: (result) => {
+    onSuccess: (result, variables) => {
       if (result.noteId) {
         queryClient.invalidateQueries({ queryKey: ['note', result.noteId] });
       }
-      queryClient.invalidateQueries({ queryKey: ['highlighted', fileId] });
+
+      queryClient.invalidateQueries({
+        queryKey: ['highlighted', variables.fileId]
+      });
       queryClient.invalidateQueries({ queryKey: ['vocab'] });
     },
     onError: (error: ErrorClass) => {
