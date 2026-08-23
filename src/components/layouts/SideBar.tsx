@@ -25,6 +25,8 @@ export default function SideBar() {
             파일 추가
           </button>
           <Link href={'/documents'}>파일 목록 페이지로 이동</Link>
+          <Link href={'/notes'}>노트 목록 페이지로 이동</Link>
+          <Link href={'/vocab'}>단어장 페이지로 이동</Link>
         </div>
       )}
     </>
