@@ -11,7 +11,13 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url
 ).toString();
 
-export default function PdfViewer({ fileUrl }: { fileUrl: string }) {
+export default function PdfViewer({
+  fileUrl,
+  fileId
+}: {
+  fileUrl: string;
+  fileId: string;
+}) {
   const [numPages, setNumPages] = useState<number | null>(null);
   const [inputValue, setInputValue] = useState<string>('1');
   const [pageNumber, setPageNumber] = useState<number>(1);
@@ -94,6 +100,7 @@ export default function PdfViewer({ fileUrl }: { fileUrl: string }) {
       {/* PDF 렌더링 영역 */}
       <PdfMainView
         fileUrl={fileUrl}
+        fileId={fileId}
         onLoadSuccessFunc={onDocumentLoadSuccess}
         pageNumber={pageNumber}
       />

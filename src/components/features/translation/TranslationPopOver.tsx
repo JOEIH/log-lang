@@ -3,16 +3,22 @@ import { flip, offset, shift, useFloating } from '@floating-ui/react';
 import { useEffect, useState } from 'react';
 import LanguageList from './LanguageList';
 import { useTranslationStore } from '@/lib/store/useTranslationStore';
+import SaveWordForm from '../save-word/SaveWordForm';
+import { WordPosition } from '@/types/word';
 
 interface TranslationPopOverProps {
+  fileId: string;
   selectedRect: DOMRect;
   selectedText: string;
+  wordPosition: WordPosition;
   onClose: () => void;
 }
 
 export default function TranslationPopOver({
+  fileId,
   selectedRect,
   selectedText,
+  wordPosition,
   onClose
 }: TranslationPopOverProps) {
   const { targetLang } = useTranslationStore();
@@ -80,13 +86,15 @@ export default function TranslationPopOver({
             </div>
 
             <div className="flex justify-end">
-              <button className="flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-300 bg-transparent px-3.5 text-sm text-neutral-900 transition-colors hover:bg-neutral-100 dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-700">
-                <i
-                  className="ti ti-bookmark text-[15px]"
-                  aria-hidden="true"
-                />
-                단어장에 저장
-              </button>
+              <SaveWordForm
+                params={{
+                  fileId: fileId,
+                  sourceText: selectedText,
+                  translatedText: displayResult.translatedText,
+                  targetLang: displayResult.detectedSourceLang,
+                  position: wordPosition
+                }}
+              />
             </div>
           </>
         )}
