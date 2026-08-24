@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { pretendard } from '../lib/fonts';
 import Providers from './providers';
+import { Geist } from 'next/font/google';
+import { cn } from '@/lib/utils';
+
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
   title: 'LogLang',
@@ -16,7 +20,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${pretendard.variable} h-full antialiased`}
+      className={cn(
+        'h-full',
+        'antialiased',
+        pretendard.variable,
+        'font-sans',
+        geist.variable
+      )}
     >
       <body className="flex h-screen w-screen">
         <Providers>
