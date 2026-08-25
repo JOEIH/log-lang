@@ -1,3 +1,4 @@
+import { MAX_SIZE } from '@/lib/constants/file';
 import { createBrowserSupabaseClient } from '../../client';
 
 // 파일 업로드
@@ -16,6 +17,9 @@ export async function insertFile({
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) throw new Error('로그인이 필요합니다.');
 
+  if (fileSize >= MAX_SIZE)
+    throw new Error('10MB 이상의 파일은 업로드할 수 없습니다.');
+
   const { data: uploadedData, error } = await supabase
     .from('files')
     .insert({
@@ -28,7 +32,9 @@ export async function insertFile({
     .select('file_id')
     .single();
 
-  if (error) throw error;
-  if (!uploadedData) throw new Error('파일 메타데이터 저장에 실패했습니다.');
+  if (error) {
+    console.error('❌ 파일 업로드 실패: ', error);
+  }
+  if (!uploadedData) throw new Error('파일 저장에 실패했습니다.');
   return uploadedData;
 }
