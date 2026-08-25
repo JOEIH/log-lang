@@ -1,5 +1,7 @@
-import SideBar from '@/components/layouts/SideBar';
+import AppSideBar from '@/components/layouts/AppSideBar';
 import GlobalModal from '@/components/modal/GlobalModal';
+import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { Toaster } from '@/components/ui/toast';
 import { createServerSupabaseClient } from '@/lib/utils/supabase/server';
 import { redirect } from 'next/navigation';
 
@@ -20,9 +22,13 @@ export default async function ServiceLayout({
 
   return (
     <div className="flex h-full w-full">
-      <SideBar />
       <GlobalModal />
-      <main className="m-auto">{children}</main>
+      <SidebarProvider>
+        <AppSideBar />
+        <SidebarTrigger className="fixed top-4 left-4 z-50 cursor-pointer" />
+        <main className="m-auto max-w-270 px-8">{children}</main>
+      </SidebarProvider>
+      <Toaster />
     </div>
   );
 }
