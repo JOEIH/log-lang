@@ -1,0 +1,36 @@
+'use client';
+
+import { Button } from '@/components/ui/button';
+import { useDeleteAccount } from '@/hooks/auth/useDeleteAccount';
+import { useModalStore } from '@/lib/store/useModalStore';
+import { CircleAlert } from 'lucide-react';
+
+export default function DeleteAccount() {
+  const { open } = useModalStore();
+  const { mutateAsync: deleteAccount } = useDeleteAccount();
+
+  return (
+    <Button
+      variant="ghost"
+      onClick={() =>
+        open({
+          type: 'confirm',
+          props: {
+            icon: <CircleAlert className="text-red-600" />,
+            title: '정말 탈퇴하시겠어요?',
+            description: '지금까지 저장한 모든 파일과 노트, 단어가 삭제됩니다.',
+            confirmButtonText: '탈퇴',
+            confirmButtonPendingText: '처리중...',
+            onConfirmAction: async () => {
+              await deleteAccount();
+            },
+            isCancel: true,
+            confirmButtonVariant: 'destructive'
+          }
+        })
+      }
+    >
+      회원탈퇴
+    </Button>
+  );
+}
