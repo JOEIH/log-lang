@@ -1,5 +1,4 @@
 import { cn } from '@/lib/utils';
-import { X } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useModalStore } from '@/lib/store/useModalStore';
 import { toast } from '../ui/toast';
@@ -7,7 +6,8 @@ import { ErrorClass } from '@/lib/error';
 import { Spinner } from '../ui/spinner';
 
 export interface ConfirmModalProps {
-  title: string;
+  icon: React.ReactNode;
+  title?: string;
   description: string;
   confirmButtonText: string;
   confirmButtonPendingText?: string;
@@ -19,6 +19,7 @@ export interface ConfirmModalProps {
 }
 
 export default function ConfirmModal({
+  icon,
   title,
   description,
   confirmButtonText,
@@ -53,21 +54,13 @@ export default function ConfirmModal({
   return (
     <div
       className={cn(
-        'relative flex h-[48vh] max-h-110 w-[40vw] max-w-160 flex-col gap-2 rounded-sm bg-white p-5',
+        'relative flex h-[36vh] max-h-80 min-h-72 w-[30vw] max-w-160 min-w-80 flex-col items-center justify-center gap-2 rounded-sm bg-white p-5',
         classname
       )}
     >
-      <button
-        aria-label="닫기"
-        onClick={close}
-        className="text-secondary hover:bg-surface-strong hover:text-primary absolute top-5 right-5 cursor-pointer rounded-full"
-        disabled={isPending}
-      >
-        <X size={28} />
-      </button>
-
-      <header>{title}</header>
-      <div>{description}</div>
+      {icon}
+      {title && <header>{title}</header>}
+      <div className="w-full whitespace-pre-wrap">{description}</div>
 
       {/* 버튼 */}
       <div>

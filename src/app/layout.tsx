@@ -4,6 +4,7 @@ import { pretendard } from '../lib/fonts';
 import Providers from './providers';
 import { Geist } from 'next/font/google';
 import { cn } from '@/lib/utils';
+import { Toaster } from '@/components/ui/toast';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -31,6 +32,7 @@ export default function RootLayout({
       <body className="flex h-screen w-screen">
         <Providers>
           <main className="w-full">{children}</main>
+          <Toaster />
         </Providers>
       </body>
     </html>

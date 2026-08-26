@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr';
+import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 
 // 서버용 클라이언트 함수
@@ -28,3 +29,11 @@ export const createServerSupabaseClient = async () => {
     }
   );
 };
+
+// admin 클라이언트
+export const createAdminSupabaseClient = () =>
+  createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    { auth: { autoRefreshToken: false, persistSession: false } }
+  );

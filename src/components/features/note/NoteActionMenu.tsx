@@ -6,7 +6,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useDeleteNote } from '@/hooks/note/useDeleteNote';
 import { useModalStore } from '@/lib/store/useModalStore';
-import { Ellipsis } from 'lucide-react';
+import { Ellipsis, Trash2 } from 'lucide-react';
 
 interface NoteActionMenuProps {
   noteId: string;
@@ -33,7 +33,7 @@ export default function NoteActionMenu({
             open({
               type: 'confirm',
               props: {
-                title: '노트 삭제',
+                icon: <Trash2 />,
                 description: `'${noteName}'\n 노트를 정말 삭제하시겠어요?`,
                 confirmButtonText: '삭제',
                 confirmButtonPendingText: '삭제중...',

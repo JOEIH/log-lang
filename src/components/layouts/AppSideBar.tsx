@@ -13,8 +13,17 @@ import {
   SidebarMenuItem
 } from '../ui/sidebar';
 import AddFileButton from '../features/file/AddFileButton';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger
+} from '../ui/dropdown-menu';
+import { useHandleLogout } from '@/hooks/auth/useHandleLogout';
 
 export default function AppSideBar() {
+  const { handleLogout } = useHandleLogout();
+
   return (
     <Sidebar>
       <SidebarHeader className="px-4 pt-12">
@@ -48,9 +57,20 @@ export default function AppSideBar() {
             <SidebarMenuButton>
               <User2 /> Username
             </SidebarMenuButton>
-            <SidebarMenuAction>
-              <Plus />
-            </SidebarMenuAction>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<SidebarMenuAction />}>
+                <Plus />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem render={<Link href={'/user'} />}>
+                  내 정보
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleLogout}>
+                  로그아웃
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
