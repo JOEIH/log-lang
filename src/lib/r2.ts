@@ -1,5 +1,6 @@
 import {
   DeleteObjectCommand,
+  DeleteObjectsCommand,
   GetObjectCommand,
   PutObjectCommand,
   S3Client
@@ -44,4 +45,21 @@ export async function removeFile(key: string) {
       Key: key
     })
   );
+}
+
+// 여러 파일 한 번에 삭제
+export async function removeFiles(keys: string[]) {
+  if (keys.length === 0) return [];
+
+  const response = await S3.send(
+    new DeleteObjectsCommand({
+      Bucket: process.env.R2_BUCKET_NAME!,
+      Delete: {
+        Objects: keys.map((key) => ({ Key: key })),
+        Quiet: true // 성공한 건 생략하고 실패한 것만 errors 배열에 넣음
+      }
+    })
+  );
+
+  return response.Errors?.map((e) => e.Key ?? '알 수 없는 키') ?? [];
 }
