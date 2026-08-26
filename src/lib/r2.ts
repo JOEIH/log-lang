@@ -1,4 +1,5 @@
 import {
+  DeleteObjectCommand,
   GetObjectCommand,
   PutObjectCommand,
   S3Client
@@ -33,4 +34,14 @@ export async function getGetPresignedUrl(r2Key: string) {
     Key: r2Key
   });
   return getSignedUrl(S3, command, { expiresIn: 3600 });
+}
+
+// 삭제
+export async function removeFile(key: string) {
+  await S3.send(
+    new DeleteObjectCommand({
+      Bucket: process.env.R2_BUCKET_NAME!,
+      Key: key
+    })
+  );
 }
