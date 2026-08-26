@@ -51,6 +51,7 @@
   --color-primary: var(--primary); /* sage 500 */
   --color-secondary: var(--secondary);
   --color-accent: var(--accent); /* accent 500 */
+  --color-accent-strong: var(--accent-strong);
   --color-surface: var(--surface); /* 카드, 섹션 배경 - 기존 톤보다 살짝 밝게 */
   --color-surface-strong: var(
     --surface-strong
@@ -101,7 +102,7 @@ input[type='number'] {
   --primary: #032a2f; /* 다크 틸 - 헤더, 주요 텍스트/버튼 */
   --primary-foreground: #ede8ef;
   --secondary: #2f3c42; /* 다크 슬레이트 - 보조 요소 */
-  --secondary-foreground: #ede8ef;
+  --secondary-foreground: #dbd5dd;
   --accent: #cd5322; /* 번트오렌지 - 메인 강조색(CTA 등) */
   --accent-foreground: #fff3ec;
   --accent-strong: #f79236; /* 앰버 - 보조 강조색(hover, 뱃지 등) */

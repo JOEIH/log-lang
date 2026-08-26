@@ -31,7 +31,7 @@ export const useFileUpload = () => {
     },
     onSuccess: () => {
       // 업로드한 파일 목록 데이터 초기화
-      queryClient.invalidateQueries({ queryKey: ['pdf-files'] });
+      queryClient.invalidateQueries({ queryKey: ['file', 'list'] });
     }
   });
 };

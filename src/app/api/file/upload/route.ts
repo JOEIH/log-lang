@@ -1,3 +1,4 @@
+import { MAX_SIZE } from '@/lib/constants/file';
 import { getPutPresignedUrl } from '@/lib/r2';
 import { createServerSupabaseClient } from '@/lib/utils/supabase/server';
 import { NextRequest, NextResponse } from 'next/server';
@@ -36,7 +37,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: '잘못된 요청입니다.' }, { status: 400 });
   }
 
-  if (fileSize > 10 * 1024 * 1024) {
+  if (fileSize > MAX_SIZE) {
     return NextResponse.json(
       { error: '최대 10MB 크기의 파일만 업로드 가능합니다.' },
       { status: 400 }

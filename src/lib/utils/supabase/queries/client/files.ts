@@ -1,5 +1,7 @@
 import { MAX_SIZE } from '@/lib/constants/file';
 import { createBrowserSupabaseClient } from '../../client';
+import { FileListItem, FileListRow } from '@/types/file';
+import { ErrorClass } from '@/lib/error';
 
 // 파일 업로드
 export async function insertFile({
@@ -37,4 +39,41 @@ export async function insertFile({
   }
   if (!uploadedData) throw new Error('파일 저장에 실패했습니다.');
   return uploadedData;
+}
+
+// 파일 목록 조회
+export async function getAllFiles(
+  cursor: string | null
+): Promise<FileListItem[]> {
+  const supabase = await createBrowserSupabaseClient();
+  const {
+    data: { user }
+  } = await supabase.auth.getUser();
+
+  if (!user) throw new ErrorClass('로그인이 필요합니다.');
+
+  let query = supabase
+    .from('files')
+    .select('file_id, file_name, file_size, file_type, expires_at, created_at')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false })
+    .order('file_id', { ascending: false })
+    .limit(15);
+
+  if (cursor) {
+    query = query.lt('created_at', cursor); // 커서보다 오래된 것만
+  }
+
+  const { data, error } = await query;
+
+  if (error) throw new ErrorClass('파일 목록 호출에 실패했습니다.');
+
+  return (data ?? []).map((row: FileListRow) => ({
+    id: row.file_id,
+    fileName: row.file_name,
+    fileSize: row.file_size,
+    fileType: row.file_type,
+    expiresAt: row.expires_at,
+    createdAt: row.created_at
+  }));
 }

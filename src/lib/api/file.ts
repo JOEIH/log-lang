@@ -4,7 +4,7 @@ export const getPresignedUrl = async (
   fileSize: number,
   fileType: string
 ) => {
-  const res = await fetch('/api/upload-file', {
+  const res = await fetch('/api/file/upload', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ fileName, fileSize, fileType })

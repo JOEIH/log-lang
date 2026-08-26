@@ -8,7 +8,7 @@ export default function AddFileButton() {
     <Button
       variant="outline"
       className="mt-4 cursor-pointer rounded-sm px-3 py-6"
-      onClick={() => open('file-upload')}
+      onClick={() => open({ type: 'file-upload' })}
     >
       <Plus />
       새로운 파일 추가

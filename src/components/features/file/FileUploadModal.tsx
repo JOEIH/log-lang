@@ -79,10 +79,7 @@ export default function FileUploadModal() {
   }, [fileInfo.url]);
 
   return (
-    <div
-      className="relative flex h-[48vh] max-h-110 w-[40vw] max-w-160 flex-col gap-2 rounded-sm bg-white p-5"
-      onClick={(e) => e.stopPropagation()}
-    >
+    <div className="relative flex h-[48vh] max-h-110 w-[40vw] max-w-160 flex-col gap-2 rounded-sm bg-white p-5">
       <header className="flex items-center justify-between">
         <p className="text-lg font-semibold">파일 업로드</p>
         <X

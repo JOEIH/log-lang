@@ -1,21 +1,33 @@
 import { FileItem, FileListItem, FileListRow, FileRow } from '@/types/file';
 import { createServerSupabaseClient } from '../../server';
+import { ErrorClass } from '@/lib/error';
 
 // 파일 목록 조회
-export async function getAllFiles(): Promise<FileListItem[]> {
+export async function getAllFiles(
+  cursor: string | null
+): Promise<FileListItem[]> {
   const supabase = await createServerSupabaseClient();
   const {
     data: { user }
   } = await supabase.auth.getUser();
 
-  if (!user) throw new Error('로그인이 필요합니다.');
+  if (!user) throw new ErrorClass('로그인이 필요합니다.');
 
-  const { data, error } = await supabase
+  let query = supabase
     .from('files')
-    .select('file_id, file_name, file_size, file_type, expires_at,created_at')
-    .eq('user_id', user.id);
+    .select('file_id, file_name, file_size, file_type, expires_at, created_at')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false })
+    .order('file_id', { ascending: false })
+    .limit(15);
 
-  if (error) throw error;
+  if (cursor) {
+    query = query.lt('created_at', cursor); // 커서보다 오래된 것만
+  }
+
+  const { data, error } = await query;
+
+  if (error) throw new ErrorClass('파일 목록 호출에 실패했습니다.');
 
   return (data ?? []).map((row: FileListRow) => ({
     id: row.file_id,
@@ -55,4 +67,26 @@ export async function getFile(fileId: string): Promise<FileItem> {
     expiresAt: data.expires_at,
     createdAt: data.created_at
   };
+}
+
+// DB에서 파일 삭제
+export async function deleteFile(fileId: string): Promise<null> {
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { user }
+  } = await supabase.auth.getUser();
+
+  if (!user) throw new Error('로그인이 필요합니다.');
+
+  const { error } = await supabase
+    .from('files')
+    .delete()
+    .eq('file_id', fileId)
+    .eq('user_id', user.id);
+
+  if (error) {
+    console.error('❌ 파일 삭제 실패: ', error);
+    throw new Error('파일 삭제에 실패했습니다.');
+  }
+  return null;
 }
