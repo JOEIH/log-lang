@@ -6,31 +6,19 @@ import FileListGridItem from './FileListGridItem';
 import { useGetAllFile } from '@/hooks/file/useGetAllFile';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, Grid2x2, Rows3 } from 'lucide-react';
+import { usePagination } from '@/hooks/usePagination';
 
 export default function FileListView() {
   const { data, fetchNextPage, isFetchingNextPage, hasNextPage } =
     useGetAllFile();
+  const {
+    currentPageItems: currentPageFiles,
+    handleNext,
+    handlePrev,
+    canMoveNext,
+    canMovePrev
+  } = usePagination({ data, hasNextPage, fetchNextPage });
   const [view, setView] = useState<'list' | 'grid'>('list');
-  const [pageIndex, setPageIndex] = useState<number>(0);
-
-  const currentPageFiles = data.pages[pageIndex] ?? [];
-  const isLastFetched = pageIndex === data.pages.length - 1;
-
-  // 다음 페이지로
-  const handleNext = async () => {
-    if (isLastFetched && hasNextPage) {
-      await fetchNextPage();
-    }
-    setPageIndex((prev) => prev + 1);
-  };
-
-  // 이전 페이지로
-  const handlePrev = async () => {
-    setPageIndex((prev) => Math.max(prev - 1, 0));
-  };
-
-  const canMoveNext = !isLastFetched || hasNextPage;
-  const canMovePrev = pageIndex > 0;
 
   return (
     <div className="flex h-full w-full flex-col gap-4 py-9">
