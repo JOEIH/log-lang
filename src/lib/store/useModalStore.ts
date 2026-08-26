@@ -1,15 +1,22 @@
+import { ConfirmModalProps } from '@/components/common/ConfirmModal';
 import { create } from 'zustand';
 
-type ModalType = 'file-upload';
+type ModalPayload =
+  | { type: 'file-upload' }
+  | { type: 'confirm'; props: ConfirmModalProps };
 
 interface ModalState {
-  modal: ModalType | null;
-  open: (type: ModalType) => void;
+  modal: ModalPayload | null;
+  open: (payload: ModalPayload) => void;
   close: () => void;
+  isPending: boolean;
+  setPending: (pending: boolean) => void;
 }
 
 export const useModalStore = create<ModalState>((set) => ({
   modal: null,
-  open: (type) => set({ modal: type }),
-  close: () => set({ modal: null })
+  open: (payload) => set({ modal: payload }),
+  close: () => set({ modal: null }),
+  isPending: false,
+  setPending: (pending) => set({ isPending: pending })
 }));
