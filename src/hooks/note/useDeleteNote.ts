@@ -1,5 +1,6 @@
 import { toast } from '@/components/ui/toast';
-import { deleteNote } from '@/lib/utils/supabase/queries/server/note';
+import { deleteNote } from '@/lib/utils/supabase/queries/client/note';
+
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useDeleteNote = () => {
