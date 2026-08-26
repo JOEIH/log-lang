@@ -1,5 +1,3 @@
-'use server';
-
 import { NoteDetail, OverviewNote } from '@/types/note';
 import { createServerSupabaseClient } from '../../server';
 import { toCamelKey } from '@/lib/utils/toCamelCase';
@@ -57,26 +55,4 @@ export async function getNoteDetail(noteId: string): Promise<NoteDetail> {
   }
 
   return toCamelKey(data) ?? {};
-}
-
-// 노트 삭제
-export async function deleteNote(noteId: string): Promise<null> {
-  const supabase = await createServerSupabaseClient();
-  const {
-    data: { user }
-  } = await supabase.auth.getUser();
-
-  if (!user) throw new ErrorClass('로그인이 필요합니다.');
-
-  const { error } = await supabase
-    .from('notes')
-    .delete()
-    .eq('id', noteId)
-    .eq('user_id', user.id);
-
-  if (error) {
-    console.error('❌ 노트 삭제 실패: ', error);
-    throw new ErrorClass('노트 삭제에 실패했습니다.');
-  }
-  return null;
 }
