@@ -21,12 +21,12 @@ export default async function ServiceLayout({
   }
 
   return (
-    <div className="flex h-full w-full">
+    <div className="flex h-screen w-screen">
       <GlobalModal />
       <SidebarProvider>
         <AppSideBar />
         <SidebarTrigger className="fixed top-4 left-4 z-50 cursor-pointer" />
-        <main className="m-auto max-w-270 px-8">{children}</main>
+        <main className="mx-10 h-full w-full max-w-300 px-8">{children}</main>
       </SidebarProvider>
       <Toaster />
     </div>
