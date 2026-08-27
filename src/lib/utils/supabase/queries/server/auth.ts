@@ -13,7 +13,7 @@ export async function deleteUserAccount() {
 
   if (!user) throw new ErrorClass('잘못된 요청입니다.');
 
-  const supabaseAdmin = await createAdminSupabaseClient();
+  const supabaseAdmin = createAdminSupabaseClient();
   const { error } = await supabaseAdmin.auth.admin.deleteUser(user.id);
 
   if (error) {

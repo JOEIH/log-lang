@@ -19,7 +19,7 @@ export async function googleLogin() {
 
 // 로그아웃
 export async function logout() {
-  const supabase = await createBrowserSupabaseClient();
+  const supabase = createBrowserSupabaseClient();
   const {
     data: { user }
   } = await supabase.auth.getUser();

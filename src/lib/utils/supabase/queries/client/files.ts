@@ -2,6 +2,7 @@ import { MAX_SIZE } from '@/lib/constants/file';
 import { createBrowserSupabaseClient } from '../../client';
 import { FileListItem, FileListRow } from '@/types/file';
 import { ErrorClass } from '@/lib/error';
+import { Cursor } from '@/types/common';
 
 // 파일 업로드
 export async function insertFile({
@@ -43,9 +44,9 @@ export async function insertFile({
 
 // 파일 목록 조회
 export async function getAllFiles(
-  cursor: string | null
+  cursor: Cursor | null
 ): Promise<FileListItem[]> {
-  const supabase = await createBrowserSupabaseClient();
+  const supabase = createBrowserSupabaseClient();
   const {
     data: { user }
   } = await supabase.auth.getUser();
@@ -61,7 +62,9 @@ export async function getAllFiles(
     .limit(15);
 
   if (cursor) {
-    query = query.lt('created_at', cursor); // 커서보다 오래된 것만
+    query = query.or(
+      `created_at.lt.${cursor.createdAt},and(created_at.eq.${cursor.createdAt},file_id.lt.${cursor.id})`
+    );
   }
 
   const { data, error } = await query;

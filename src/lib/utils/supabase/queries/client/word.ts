@@ -9,8 +9,10 @@ export async function saveWord({
   params: SaveWordParams;
 }): Promise<SaveWordResult> {
   const supabase = createBrowserSupabaseClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) throw new ErrorClass('로그인이 필요합니다.');
+  const {
+    data: { user }
+  } = await supabase.auth.getUser();
+  if (!user) throw new ErrorClass('로그인이 필요합니다.');
 
   const { data, error } = await supabase.rpc('save_word', {
     p_file_id: params.fileId,

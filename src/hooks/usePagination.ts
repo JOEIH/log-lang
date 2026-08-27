@@ -1,44 +1,45 @@
-import { InfiniteData } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 
-interface PaginationParams<T> {
-  data: InfiniteData<T[]>;
+interface PaginationParams {
   hasNextPage: boolean;
   fetchNextPage: () => Promise<unknown>;
+  isFetchingNextPage: boolean;
+  isFetchNextPageError: boolean;
 }
 
-export const usePagination = <T>({
-  data,
+export const usePagination = ({
   hasNextPage,
-  fetchNextPage
-}: PaginationParams<T>) => {
-  const [pageIndex, setPageIndex] = useState<number>(0);
+  fetchNextPage,
+  isFetchingNextPage,
+  isFetchNextPageError
+}: PaginationParams) => {
+  const observerTargetRef = useRef<HTMLDivElement | null>(null);
 
-  const currentPageItems = data.pages[pageIndex] ?? [];
-  const isLastFetched = pageIndex === data.pages.length - 1;
+  useEffect(() => {
+    const target = observerTargetRef.current;
+    if (!target) return;
 
-  // 다음 페이지로
-  const handleNext = async () => {
-    if (isLastFetched && hasNextPage) {
-      await fetchNextPage();
-    }
-    setPageIndex((prev) => prev + 1);
-  };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (
+          entries[0].isIntersecting &&
+          hasNextPage &&
+          !isFetchingNextPage &&
+          !isFetchNextPageError
+        ) {
+          fetchNextPage();
+        }
+      },
+      { threshold: 0.1 }
+    );
 
-  // 이전 페이지로
-  const handlePrev = async () => {
-    setPageIndex((prev) => Math.max(prev - 1, 0));
-  };
-
-  const canMoveNext = !isLastFetched || hasNextPage;
-  const canMovePrev = pageIndex > 0;
+    observer.observe(target);
+    return () => {
+      if (target) observer.disconnect();
+    };
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage, isFetchNextPageError]);
 
   return {
-    currentPageItems,
-    handleNext,
-    handlePrev,
-    canMoveNext,
-    canMovePrev,
-    pageIndex
+    observerTargetRef
   };
 };

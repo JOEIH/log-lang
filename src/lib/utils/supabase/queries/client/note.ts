@@ -2,12 +2,13 @@ import { OverviewNote } from '@/types/note';
 import { createBrowserSupabaseClient } from '../../client';
 import { ErrorClass } from '@/lib/error';
 import { toCamelKey } from '@/lib/utils/toCamelCase';
+import { Cursor } from '@/types/common';
 
 // 노트 전체 조회
 export async function getAllNotes(
-  cursor: string | null
+  cursor: Cursor | null
 ): Promise<OverviewNote[]> {
-  const supabase = await createBrowserSupabaseClient();
+  const supabase = createBrowserSupabaseClient();
   const {
     data: { user }
   } = await supabase.auth.getUser();
@@ -23,7 +24,9 @@ export async function getAllNotes(
     .limit(15);
 
   if (cursor) {
-    query = query.lt('created_at', cursor);
+    query = query.or(
+      `created_at.lt.${cursor.createdAt},and(created_at.eq.${cursor.createdAt},id.lt.${cursor.id})`
+    );
   }
 
   const { data, error } = await query;
