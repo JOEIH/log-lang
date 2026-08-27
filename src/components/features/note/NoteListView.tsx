@@ -6,18 +6,23 @@ import { useState } from 'react';
 import { useGetAllNotes } from '@/hooks/note/useGetAllNotes';
 import { usePagination } from '@/hooks/usePagination';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight, Grid2x2, Rows3 } from 'lucide-react';
+import { Grid2x2, Rows3 } from 'lucide-react';
+import { SpinnerCustom } from '@/components/common/SpinnerCustom';
 
 export default function NoteListView() {
-  const { data, fetchNextPage, isFetchingNextPage, hasNextPage } =
-    useGetAllNotes();
   const {
-    currentPageItems: currentPageNotes,
-    handleNext,
-    handlePrev,
-    canMoveNext,
-    canMovePrev
-  } = usePagination({ data, hasNextPage, fetchNextPage });
+    data,
+    fetchNextPage,
+    isFetchingNextPage,
+    hasNextPage,
+    isFetchNextPageError
+  } = useGetAllNotes();
+  const { observerTargetRef } = usePagination({
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError
+  });
 
   const [view, setView] = useState<'list' | 'grid'>('list');
   return (
@@ -42,11 +47,11 @@ export default function NoteListView() {
       </nav>
 
       <div className="min-h-0 flex-1 overflow-y-scroll">
-        {currentPageNotes.length === 0 ? (
+        {data.length === 0 ? (
           <div>파일을 업로드해보세요!</div>
         ) : view === 'list' ? (
           <div className="flex flex-col gap-2">
-            {currentPageNotes.map((item) => (
+            {data.map((item) => (
               <NoteListRowItem
                 key={item.id}
                 note={item}
@@ -55,7 +60,7 @@ export default function NoteListView() {
           </div>
         ) : (
           <div className="grid grid-cols-4 gap-2">
-            {currentPageNotes.map((item) => (
+            {data.map((item) => (
               <NoteListGridItem
                 key={item.id}
                 note={item}
@@ -63,27 +68,30 @@ export default function NoteListView() {
             ))}
           </div>
         )}
-      </div>
 
-      <div className="flex w-full items-center justify-center gap-2">
-        <Button
-          variant="outline"
-          onClick={handlePrev}
-          disabled={!canMovePrev}
-          className="px-3 py-5"
-        >
-          <ArrowLeft />
-          이전 페이지
-        </Button>
-        <Button
-          variant="outline"
-          onClick={handleNext}
-          disabled={!canMoveNext || isFetchingNextPage}
-          className="px-3 py-5"
-        >
-          다음 페이지
-          <ArrowRight />
-        </Button>
+        {hasNextPage && (
+          <>
+            {isFetchNextPageError && (
+              <div className="flex w-full flex-col items-center justify-center gap-2 py-5">
+                <p className="text-brand-gray-600">노트 추가 조회 실패</p>
+                <button
+                  onClick={() => fetchNextPage()}
+                  className="bg-tag-red-text text-brand-gray-0 text-typo-description cursor-pointer rounded-sm px-4 py-2"
+                >
+                  다시 시도하기
+                </button>
+              </div>
+            )}
+            {!isFetchNextPageError && (
+              <div
+                ref={observerTargetRef}
+                className="h-32"
+              >
+                {isFetchingNextPage && <SpinnerCustom />}
+              </div>
+            )}
+          </>
+        )}
       </div>
     </div>
   );

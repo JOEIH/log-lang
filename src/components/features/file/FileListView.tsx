@@ -5,23 +5,28 @@ import FileListRowItem from './FileListRowItem';
 import FileListGridItem from './FileListGridItem';
 import { useGetAllFile } from '@/hooks/file/useGetAllFile';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight, Grid2x2, Rows3 } from 'lucide-react';
+import { Grid2x2, Rows3 } from 'lucide-react';
 import { usePagination } from '@/hooks/usePagination';
+import { SpinnerCustom } from '@/components/common/SpinnerCustom';
 
 export default function FileListView() {
-  const { data, fetchNextPage, isFetchingNextPage, hasNextPage } =
-    useGetAllFile();
   const {
-    currentPageItems: currentPageFiles,
-    handleNext,
-    handlePrev,
-    canMoveNext,
-    canMovePrev
-  } = usePagination({ data, hasNextPage, fetchNextPage });
+    data,
+    fetchNextPage,
+    isFetchingNextPage,
+    hasNextPage,
+    isFetchNextPageError
+  } = useGetAllFile();
+  const { observerTargetRef } = usePagination({
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError
+  });
   const [view, setView] = useState<'list' | 'grid'>('list');
 
   return (
-    <div className="flex h-full w-full flex-col gap-4 py-9">
+    <div className="flex h-full w-full flex-col gap-4 pt-9">
       <p className="text-[26px]">저장된 파일</p>
       <nav className="flex w-full justify-end gap-1">
         <Button
@@ -41,12 +46,12 @@ export default function FileListView() {
         </Button>
       </nav>
 
-      <div className="min-h-0 flex-1 overflow-y-scroll">
-        {currentPageFiles.length === 0 ? (
+      <div className="min-h-0 flex-1 overflow-y-scroll pb-18">
+        {data.length === 0 ? (
           <div>파일을 업로드해보세요!</div>
         ) : view === 'list' ? (
           <div className="flex flex-col gap-2">
-            {currentPageFiles.map((item) => (
+            {data.map((item) => (
               <FileListRowItem
                 key={item.id}
                 file={item}
@@ -55,7 +60,7 @@ export default function FileListView() {
           </div>
         ) : (
           <div className="grid grid-cols-4 gap-4">
-            {currentPageFiles.map((item) => (
+            {data.map((item) => (
               <FileListGridItem
                 key={item.id}
                 file={item}
@@ -63,27 +68,32 @@ export default function FileListView() {
             ))}
           </div>
         )}
-      </div>
 
-      <div className="flex w-full items-center justify-center gap-2">
-        <Button
-          variant="outline"
-          onClick={handlePrev}
-          disabled={!canMovePrev}
-          className="px-3 py-5"
-        >
-          <ArrowLeft />
-          이전 페이지
-        </Button>
-        <Button
-          variant="outline"
-          onClick={handleNext}
-          disabled={!canMoveNext || isFetchingNextPage}
-          className="px-3 py-5"
-        >
-          다음 페이지
-          <ArrowRight />
-        </Button>
+        {hasNextPage && (
+          <>
+            {isFetchNextPageError && (
+              <div className="flex w-full flex-col items-center justify-center gap-2 py-5">
+                <p className="text-brand-gray-600">
+                  저장된 파일 추가 조회 실패
+                </p>
+                <button
+                  onClick={() => fetchNextPage()}
+                  className="bg-tag-red-text text-brand-gray-0 text-typo-description cursor-pointer rounded-sm px-4 py-2"
+                >
+                  다시 시도하기
+                </button>
+              </div>
+            )}
+            {!isFetchNextPageError && (
+              <div
+                ref={observerTargetRef}
+                className="h-32"
+              >
+                {isFetchingNextPage && <SpinnerCustom />}
+              </div>
+            )}
+          </>
+        )}
       </div>
     </div>
   );

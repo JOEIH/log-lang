@@ -15,5 +15,6 @@ export const getAllNotesQueryOptions = () => {
 };
 
 export const useGetAllNotes = () => {
-  return useSuspenseInfiniteQuery(getAllNotesQueryOptions());
+  const { data, ...rest } = useSuspenseInfiniteQuery(getAllNotesQueryOptions());
+  return { data: data.pages.flat(), ...rest };
 };

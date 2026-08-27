@@ -15,5 +15,6 @@ export const getAllFilesQueryOptions = () => {
 };
 
 export const useGetAllFile = () => {
-  return useSuspenseInfiniteQuery(getAllFilesQueryOptions());
+  const { data, ...rest } = useSuspenseInfiniteQuery(getAllFilesQueryOptions());
+  return { data: data.pages.flat(), ...rest };
 };
