@@ -8,12 +8,13 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 export default async function NotePage() {
   const queryClient = getQueryClient();
   await queryClient.prefetchInfiniteQuery({
-    queryKey: ['file', 'list'],
+    queryKey: ['note', 'list'],
     queryFn: ({ pageParam }) => getAllNotes(pageParam),
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage: OverviewNote[]) =>
       lastPage.length < 15 ? undefined : lastPage[lastPage.length - 1].createdAt
   });
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <QuerySuspenseBoundary>
