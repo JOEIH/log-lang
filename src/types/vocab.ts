@@ -7,4 +7,5 @@ export interface Vocab {
   createdAt: string;
   noteId: string;
   wordPositionId: string;
+  isKnow: boolean;
 }
