@@ -26,7 +26,7 @@ export default function NoteListView() {
 
   const [view, setView] = useState<'list' | 'grid'>('list');
   return (
-    <div className="flex h-full w-full flex-col gap-4 py-9">
+    <div className="flex h-full w-full flex-col gap-4 pt-9">
       <p className="text-[26px]">노트</p>
       <nav className="flex w-full justify-end gap-1">
         <Button
@@ -46,7 +46,7 @@ export default function NoteListView() {
         </Button>
       </nav>
 
-      <div className="min-h-0 flex-1 overflow-y-scroll">
+      <div className="min-h-0 flex-1 overflow-y-scroll pb-18">
         {data.length === 0 ? (
           <div>파일을 업로드해보세요!</div>
         ) : view === 'list' ? (
