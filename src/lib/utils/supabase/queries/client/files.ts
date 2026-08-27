@@ -45,7 +45,7 @@ export async function insertFile({
 export async function getAllFiles(
   cursor: string | null
 ): Promise<FileListItem[]> {
-  const supabase = await createBrowserSupabaseClient();
+  const supabase = createBrowserSupabaseClient();
   const {
     data: { user }
   } = await supabase.auth.getUser();

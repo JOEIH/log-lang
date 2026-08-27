@@ -7,7 +7,7 @@ import { toCamelKey } from '@/lib/utils/toCamelCase';
 export async function getAllNotes(
   cursor: string | null
 ): Promise<OverviewNote[]> {
-  const supabase = await createBrowserSupabaseClient();
+  const supabase = createBrowserSupabaseClient();
   const {
     data: { user }
   } = await supabase.auth.getUser();
