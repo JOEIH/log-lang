@@ -28,11 +28,16 @@ export default function VocabList() {
         {data.length === 0 ? (
           <div>단어를 저장해보세요!</div>
         ) : (
-          data.map((vocab) => (
-            <VocabItem
-              key={vocab.id}
-              props={vocab}
-            />
+          data.map((group) => (
+            <div key={group.dateLabel}>
+              <div>{group.dateLabel}</div>
+              {group.items.map((vocab) => (
+                <VocabItem
+                  key={vocab.id}
+                  props={vocab}
+                />
+              ))}
+            </div>
           ))
         )}
         {hasNextPage && (
