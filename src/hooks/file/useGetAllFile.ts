@@ -1,4 +1,6 @@
 import { getAllFiles } from '@/lib/utils/supabase/queries/client/files';
+import { Cursor } from '@/types/common';
+import { FileListItem } from '@/types/file';
 import {
   infiniteQueryOptions,
   useSuspenseInfiniteQuery
@@ -8,9 +10,12 @@ export const getAllFilesQueryOptions = () => {
   return infiniteQueryOptions({
     queryKey: ['file', 'list'],
     queryFn: async ({ pageParam }) => await getAllFiles(pageParam),
-    initialPageParam: null as string | null, // 첫 페이지는 커서 없이 조회
-    getNextPageParam: (lastPage) =>
-      lastPage.length < 15 ? undefined : lastPage[lastPage.length - 1].createdAt
+    initialPageParam: null as Cursor | null, // 첫 페이지는 커서 없이 조회
+    getNextPageParam: (lastPage: FileListItem[]) => {
+      if (lastPage.length < 15) return undefined;
+      const lastItem: FileListItem = lastPage[lastPage.length - 1];
+      return { createdAt: lastItem.createdAt, id: lastItem.id };
+    }
   });
 };
 

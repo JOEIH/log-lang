@@ -2,9 +2,10 @@ import { toCamelKey } from '@/lib/utils/toCamelCase';
 import { createServerSupabaseClient } from '../../server';
 import { Vocab } from '@/types/vocab';
 import { ErrorClass } from '@/lib/error';
+import { Cursor } from '@/types/common';
 
 // 단어장 조회
-export async function getVocabs(cursor: string | null): Promise<Vocab[]> {
+export async function getVocabs(cursor: Cursor | null): Promise<Vocab[]> {
   const supabase = await createServerSupabaseClient();
   const {
     data: { user }
@@ -15,7 +16,7 @@ export async function getVocabs(cursor: string | null): Promise<Vocab[]> {
   let query = supabase
     .from('user_vocabs')
     .select(
-      'id, file_id, source_text, translated_text, target_lang, created_at, note_id, word_position_id'
+      'id, file_id, source_text, translated_text, target_lang, created_at, note_id, word_position_id, is_know'
     )
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
@@ -23,7 +24,9 @@ export async function getVocabs(cursor: string | null): Promise<Vocab[]> {
     .limit(30);
 
   if (cursor) {
-    query = query.lt('created_at', cursor);
+    query = query.or(
+      `created_at.lt.${cursor.createdAt},and(created_at.eq.${cursor.createdAt},id.lt.${cursor.id})`
+    );
   }
 
   const { data, error } = await query;
