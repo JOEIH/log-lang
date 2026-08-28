@@ -5,6 +5,7 @@ import Providers from './providers';
 import { Geist } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toast';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -31,8 +32,10 @@ export default function RootLayout({
     >
       <body className="flex h-screen w-screen">
         <Providers>
-          <main className="w-full">{children}</main>
-          <Toaster />
+          <TooltipProvider>
+            <main className="w-full">{children}</main>
+            <Toaster />
+          </TooltipProvider>
         </Providers>
       </body>
     </html>
