@@ -111,7 +111,7 @@ export default function PdfViewer({
       </nav>
 
       {/* PDF 렌더링 영역 */}
-      <div className="min-h-0 w-full flex-1 overflow-y-scroll">
+      <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-start overflow-y-scroll bg-black/20">
         <PdfMainView
           fileUrl={fileUrl}
           fileId={fileId}
