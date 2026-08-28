@@ -1,13 +1,13 @@
 import { WordPosition } from '@/types/word';
-import { useRef } from 'react';
+import { RefObject } from 'react';
 
 /**
  *
  * @returns 문서에서 드래그된 위치(비율로 계산)
  */
-export const useHighlightPosition = () => {
-  const pageRef = useRef<HTMLDivElement>(null);
-
+export const useHighlightPosition = (
+  pageRef: RefObject<HTMLDivElement | null>
+) => {
   const calculatePosition = (
     pageNumber: number,
     selectedRect: DOMRect
@@ -24,5 +24,5 @@ export const useHighlightPosition = () => {
     };
   };
 
-  return { pageRef, calculatePosition };
+  return { calculatePosition };
 };

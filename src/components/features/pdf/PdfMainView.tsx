@@ -2,6 +2,11 @@ import { Document, Page } from 'react-pdf';
 import TranslationPopOver from '../translation/TranslationPopOver';
 import { useTextSelection } from '@/hooks/useTextSelection';
 import { useHighlightPosition } from '@/hooks/useHighlightPosition';
+import { useGetHighlight } from '@/hooks/file/useGetHighlight';
+import PageHighlight from '../file/PageHighlight';
+import { useMemo } from 'react';
+import { Highlight } from '@/types/word';
+import { useGetPdfViewSize } from '@/hooks/file/useGetPdfViewSize';
 
 interface PdfMainViewProps {
   fileUrl: string;
@@ -18,7 +23,26 @@ export default function PdfMainView({
 }: PdfMainViewProps) {
   const { selectedText, selectedRect, handleMouseDown, handleMouseUp, clear } =
     useTextSelection();
-  const { pageRef, calculatePosition } = useHighlightPosition();
+  const { data: highlight } = useGetHighlight(fileId);
+  const { size, pageRef: pdfSizeRef, setSize } = useGetPdfViewSize();
+  const { calculatePosition } = useHighlightPosition(pdfSizeRef);
+
+  const onPageRenderSuccess = () => {
+    if (pdfSizeRef.current) {
+      const rect = pdfSizeRef.current.getBoundingClientRect();
+      setSize({ width: rect.width, height: rect.height });
+    }
+  };
+
+  const highlightByPage = useMemo(() => {
+    if (!highlight) return new Map<number, Highlight[]>();
+    return highlight.reduce((map, item) => {
+      const page = item.position.page;
+      if (!map.has(page)) map.set(page, []);
+      map.get(page)!.push(item);
+      return map;
+    }, new Map<number, Highlight[]>());
+  }, [highlight]);
 
   // 문서에서 단어의 위치
   const wordPosition = selectedRect
@@ -35,7 +59,7 @@ export default function PdfMainView({
         onLoadSuccess={onLoadSuccessFunc}
       >
         <div
-          ref={pageRef}
+          ref={pdfSizeRef}
           style={{ position: 'relative' }}
         >
           <Page
@@ -44,7 +68,15 @@ export default function PdfMainView({
             pageNumber={pageNumber}
             renderTextLayer={true}
             renderAnnotationLayer={false}
+            onRenderSuccess={onPageRenderSuccess}
           />
+          {size.width > 0 && (
+            <PageHighlight
+              highlights={highlightByPage.get(pageNumber) ?? []}
+              pageWidth={size.width}
+              pageHeight={size.height}
+            />
+          )}
         </div>
       </Document>
 
