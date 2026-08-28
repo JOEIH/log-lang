@@ -6,7 +6,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useDeleteFile } from '@/hooks/file/useDeleteFile';
 import { useModalStore } from '@/lib/store/useModalStore';
-import { Ellipsis } from 'lucide-react';
+import { Ellipsis, Trash2 } from 'lucide-react';
 
 interface FileActionMenuProps {
   fileId: string;
@@ -33,6 +33,7 @@ export default function FileActionMenu({
             open({
               type: 'confirm',
               props: {
+                icon: <Trash2 />,
                 title: '파일 삭제',
                 description: `'${fileName}'\n 파일을 정말 삭제하시겠어요?`,
                 confirmButtonText: '삭제',
