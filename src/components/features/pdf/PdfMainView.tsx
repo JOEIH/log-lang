@@ -13,13 +13,15 @@ interface PdfMainViewProps {
   fileId: string;
   onLoadSuccessFunc: ({ numPages }: { numPages: number }) => void;
   pageNumber: number;
+  scale: number;
 }
 
 export default function PdfMainView({
   fileUrl,
   fileId,
   onLoadSuccessFunc,
-  pageNumber
+  pageNumber,
+  scale
 }: PdfMainViewProps) {
   const { selectedText, selectedRect, handleMouseDown, handleMouseUp, clear } =
     useTextSelection();
@@ -63,7 +65,7 @@ export default function PdfMainView({
           style={{ position: 'relative' }}
         >
           <Page
-            scale={1.2}
+            scale={scale}
             width={800}
             pageNumber={pageNumber}
             renderTextLayer={true}
