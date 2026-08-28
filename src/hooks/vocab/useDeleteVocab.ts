@@ -9,6 +9,7 @@ export const useDeleteVocab = () => {
     onSuccess: () => {
       toast.add({ type: 'success', description: '단어가 삭제되었습니다.' });
       queryClient.invalidateQueries({ queryKey: ['vocab'] });
+      queryClient.invalidateQueries({ queryKey: ['file'] });
     }
   });
 };
