@@ -84,7 +84,9 @@ export async function getFile(fileId: string): Promise<FileItem> {
 
   const { data, error } = await supabase
     .from('files')
-    .select('file_id, file_name, file_size, file_type, expires_at, created_at')
+    .select(
+      'file_id, file_name, file_size, file_type, expires_at, created_at, notes(id)'
+    )
     .eq('file_id', fileId)
     .eq('user_id', user.id)
     .single();

@@ -6,4 +6,5 @@ export interface FileItem {
   fileType: string;
   expiresAt: string | null;
   createdAt: string;
+  notes: { id: string }[];
 }
