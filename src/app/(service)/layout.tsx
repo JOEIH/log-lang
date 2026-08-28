@@ -25,7 +25,9 @@ export default async function ServiceLayout({
       <SidebarProvider>
         <AppSideBar />
         <SidebarTrigger className="fixed top-4 left-4 z-50 cursor-pointer" />
-        <main className="mx-auto h-full w-full max-w-300 px-8">{children}</main>
+        <main className="h-full w-full min-w-0 overflow-y-auto">
+          {children}
+        </main>
       </SidebarProvider>
     </div>
   );
