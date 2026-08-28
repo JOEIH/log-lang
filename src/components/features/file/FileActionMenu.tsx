@@ -27,9 +27,13 @@ export default function FileActionMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem
+          onClick={() => open({ type: 'file-info', props: { fileId: fileId } })}
+        >
+          파일 정보
+        </DropdownMenuItem>
+        <DropdownMenuItem
           className="cursor-pointer"
-          onClick={(e) => {
-            e.stopPropagation();
+          onClick={() => {
             open({
               type: 'confirm',
               props: {
