@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { BookA, NotebookPen, Paperclip, Plus, User2 } from 'lucide-react';
+import { BookA, Home, NotebookPen, Paperclip, Plus, User2 } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -31,6 +31,12 @@ export default function AppSideBar() {
       </SidebarHeader>
       <SidebarContent className="px-4 py-2">
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton render={<Link href={'/home'} />}>
+              <Home />
+              <span>홈</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/documents'} />}>
               <Paperclip />
