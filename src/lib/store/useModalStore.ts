@@ -3,7 +3,8 @@ import { create } from 'zustand';
 
 type ModalPayload =
   | { type: 'file-upload' }
-  | { type: 'confirm'; props: ConfirmModalProps };
+  | { type: 'confirm'; props: ConfirmModalProps }
+  | { type: 'file-info'; props: { fileId: string } };
 
 interface ModalState {
   modal: ModalPayload | null;
