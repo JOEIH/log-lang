@@ -2,7 +2,7 @@
 
 import { usePagination } from '@/hooks/usePagination';
 import { useGetVocabs } from '@/hooks/vocab/useGetVocabs';
-import { SpinnerCustom } from '../common/SpinnerCustom';
+import { SpinnerCustom } from '../../common/SpinnerCustom';
 import VocabItem from './VocabItem';
 
 export default function VocabList() {
