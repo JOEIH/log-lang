@@ -16,7 +16,7 @@ export async function getVocabs(cursor: Cursor | null): Promise<Vocab[]> {
   let query = supabase
     .from('user_vocabs')
     .select(
-      'id, file_id, source_text, translated_text, target_lang, created_at, note_id, word_position_id, is_know'
+      'id, file_id, source_text, translated_text, target_lang, created_at, note_id, is_know'
     )
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
