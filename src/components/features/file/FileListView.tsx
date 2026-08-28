@@ -53,7 +53,7 @@ export default function FileListView() {
           <div className="flex flex-col gap-2">
             {data.map((item) => (
               <FileListRowItem
-                key={item.id}
+                key={item.fileId}
                 file={item}
               />
             ))}
@@ -62,7 +62,7 @@ export default function FileListView() {
           <div className="grid grid-cols-4 gap-4">
             {data.map((item) => (
               <FileListGridItem
-                key={item.id}
+                key={item.fileId}
                 file={item}
               />
             ))}

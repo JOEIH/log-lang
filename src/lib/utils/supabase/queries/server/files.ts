@@ -1,12 +1,11 @@
-import { FileItem, FileListItem, FileListRow, FileRow } from '@/types/file';
+import { FileItem } from '@/types/file';
 import { createServerSupabaseClient } from '../../server';
 import { ErrorClass } from '@/lib/error';
 import { Cursor } from '@/types/common';
+import { toCamelKey } from '@/lib/utils/toCamelCase';
 
 // 파일 목록 조회
-export async function getAllFiles(
-  cursor: Cursor | null
-): Promise<FileListItem[]> {
+export async function getAllFiles(cursor: Cursor | null): Promise<FileItem[]> {
   const supabase = await createServerSupabaseClient();
   const {
     data: { user }
@@ -32,14 +31,7 @@ export async function getAllFiles(
 
   if (error) throw new ErrorClass('파일 목록 호출에 실패했습니다.');
 
-  return (data ?? []).map((row: FileListRow) => ({
-    id: row.file_id,
-    fileName: row.file_name,
-    fileSize: row.file_size,
-    fileType: row.file_type,
-    expiresAt: row.expires_at,
-    createdAt: row.created_at
-  }));
+  return toCamelKey(data) ?? [];
 }
 
 // 개별 파일 조회
@@ -49,27 +41,20 @@ export async function getFile(fileId: string): Promise<FileItem> {
     data: { user }
   } = await supabase.auth.getUser();
 
-  if (!user) throw new Error('로그인이 필요합니다.');
+  if (!user) throw new ErrorClass('로그인이 필요합니다.');
 
   const { data, error } = await supabase
     .from('files')
-    .select('*')
+    .select('file_id, file_name, file_size, file_type, expires_at, created_at')
     .eq('file_id', fileId)
     .eq('user_id', user.id)
-    .single<FileRow>();
+    .single();
 
-  if (error) throw error;
-
-  return {
-    id: data.file_id,
-    userId: data.user_id,
-    fileName: data.file_name,
-    fileSize: data.file_size,
-    fileType: data.file_type,
-    r2Key: data.r2_key,
-    expiresAt: data.expires_at,
-    createdAt: data.created_at
-  };
+  if (error || !data) {
+    console.error('❌ 파일 조회 실패: ', error);
+    throw new Error('파일 조회에 실패했습니다.');
+  }
+  return toCamelKey(data);
 }
 
 // DB에서 파일 삭제
