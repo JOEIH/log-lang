@@ -1,7 +1,9 @@
-import PdfViewerWrapper from '@/components/features/pdf/PdfViewerWrapper';
-import { getGetPresignedUrl } from '@/lib/r2';
-import { formatDate } from '@/lib/utils/date';
+import QuerySuspenseBoundary from '@/components/common/QuerySuspenseBoundary';
+import FileDetailView from '@/components/features/file/FileDetailView';
+import { BaseGetFileDetailOption } from '@/hooks/file/useGetFileDetail';
+import { getQueryClient } from '@/lib/utils/getQueryClient';
 import { getFile } from '@/lib/utils/supabase/queries/server/files';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 
 export default async function PdfFile({
   params
@@ -9,20 +11,17 @@ export default async function PdfFile({
   params: Promise<{ fileId: string }>;
 }) {
   const { fileId } = await params;
-  const data = await getFile(fileId);
-  const presignedUrl = await getGetPresignedUrl(data.r2Key);
+  const queryClient = getQueryClient();
+  await queryClient.prefetchQuery({
+    ...BaseGetFileDetailOption(fileId),
+    queryFn: () => getFile(fileId)
+  });
 
   return (
-    <div>
-      <header>
-        <p>{data.fileName}</p>
-        <p>생성일: {formatDate(data.createdAt)}</p>
-        <p>만료일: {data.expiresAt ? formatDate(data.expiresAt) : '만료됨'}</p>
-      </header>
-      <PdfViewerWrapper
-        fileUrl={presignedUrl}
-        fileId={fileId}
-      />
-    </div>
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <QuerySuspenseBoundary>
+        <FileDetailView fileId={fileId} />
+      </QuerySuspenseBoundary>
+    </HydrationBoundary>
   );
 }
