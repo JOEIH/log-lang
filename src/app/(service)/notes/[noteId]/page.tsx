@@ -1,4 +1,9 @@
+import QuerySuspenseBoundary from '@/components/common/QuerySuspenseBoundary';
+import NoteDetailView from '@/components/features/note/NoteDetailView';
+import { BaseGetNoteDetailOption } from '@/hooks/note/useGetNoteDetail';
+import { getQueryClient } from '@/lib/utils/getQueryClient';
 import { getNoteDetail } from '@/lib/utils/supabase/queries/server/note';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 
 export default async function Note({
   params
@@ -6,22 +11,17 @@ export default async function Note({
   params: Promise<{ noteId: string }>;
 }) {
   const { noteId } = await params;
-  const data = await getNoteDetail(noteId);
+  const queryClient = getQueryClient();
+  await queryClient.prefetchQuery({
+    ...BaseGetNoteDetailOption(noteId),
+    queryFn: () => getNoteDetail(noteId)
+  });
 
   return (
-    <div>
-      <div>{data.note.title}</div>
-      <div>
-        {data.vocabs.map((voca) => (
-          <div
-            key={voca.id}
-            className="flex gap-4"
-          >
-            <span>{voca.sourceText}</span>
-            <span>{voca.translatedText}</span>
-          </div>
-        ))}
-      </div>
-    </div>
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <QuerySuspenseBoundary>
+        <NoteDetailView noteId={noteId} />
+      </QuerySuspenseBoundary>
+    </HydrationBoundary>
   );
 }

@@ -1,4 +1,5 @@
 import { updateIsKnow } from '@/lib/utils/supabase/queries/client/vocab';
+import { NoteDetail, NoteVocab } from '@/types/note';
 import { Vocab } from '@/types/vocab';
 import {
   useMutation,
@@ -18,10 +19,15 @@ export const useUpdateIsKnow = () => {
     }) => await updateIsKnow(vocabId, isKnow),
     onMutate: async ({ vocabId, isKnow }) => {
       await queryClient.cancelQueries({ queryKey: ['vocab', 'list'] });
-      const previous = queryClient.getQueryData<InfiniteData<Vocab[]>>([
-        'vocab',
-        'list'
-      ]);
+      await queryClient.cancelQueries({ queryKey: ['note', 'detail'] });
+
+      const previousVocabList = queryClient.getQueryData<InfiniteData<Vocab[]>>(
+        ['vocab', 'list']
+      );
+      const previousNoteVocab = queryClient.getQueriesData({
+        queryKey: ['note', 'detail']
+      });
+
       queryClient.setQueryData<InfiniteData<Vocab[]>>(
         ['vocab', 'list'],
         (old) => {
@@ -36,15 +42,33 @@ export const useUpdateIsKnow = () => {
           };
         }
       );
-      return { previous };
+
+      queryClient.setQueriesData(
+        { queryKey: ['note', 'detail'] },
+        (old: NoteDetail) => {
+          if (!old) return old;
+          return {
+            ...old,
+            vocabs: old.vocabs.map((vocab: NoteVocab) =>
+              vocab.id === vocabId ? { ...vocab, isKnow } : vocab
+            )
+          };
+        }
+      );
+
+      return { previousVocabList, previousNoteVocab };
     },
     onError: (_error, _variables, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(['vocab', 'list'], context.previous);
+      if (context?.previousVocabList) {
+        queryClient.setQueryData(['vocab', 'list'], context.previousVocabList);
       }
+      context?.previousNoteVocab.forEach(([queryKey, data]) => {
+        queryClient.setQueryData(queryKey, data);
+      });
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['vocab', 'list'] });
+      queryClient.invalidateQueries({ queryKey: ['note', 'detail'] });
     }
   });
 };

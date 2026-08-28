@@ -1,4 +1,4 @@
-import { OverviewNote } from '@/types/note';
+import { NoteDetail, OverviewNote } from '@/types/note';
 import { createBrowserSupabaseClient } from '../../client';
 import { ErrorClass } from '@/lib/error';
 import { toCamelKey } from '@/lib/utils/toCamelCase';
@@ -59,4 +59,25 @@ export async function deleteNote(noteId: string): Promise<null> {
     throw new ErrorClass('노트 삭제에 실패했습니다.');
   }
   return null;
+}
+
+// 노트 상세 조회
+export async function getNoteDetail(noteId: string): Promise<NoteDetail> {
+  const supabase = await createBrowserSupabaseClient();
+  const {
+    data: { user }
+  } = await supabase.auth.getUser();
+
+  if (!user) throw new Error('로그인이 필요합니다.');
+
+  const { data, error } = await supabase.rpc('get_note_detail', {
+    p_note_id: noteId
+  });
+
+  if (error) {
+    console.error('❌ 노트 상세 조회 실패: ', error);
+    throw new Error('노트 상세 조회에 실패했습니다.');
+  }
+
+  return toCamelKey(data) ?? {};
 }

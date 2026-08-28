@@ -14,7 +14,10 @@ export const useSaveWord = () => {
       }
 
       queryClient.invalidateQueries({
-        queryKey: ['highlighted', variables.fileId]
+        queryKey: ['file', 'detail', variables.fileId]
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['highlight', variables.fileId]
       });
       queryClient.invalidateQueries({ queryKey: ['vocab'] });
     },

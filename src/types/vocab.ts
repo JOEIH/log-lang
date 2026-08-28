@@ -6,6 +6,5 @@ export interface Vocab {
   targetLang: string;
   createdAt: string;
   noteId: string;
-  wordPositionId: string;
   isKnow: boolean;
 }

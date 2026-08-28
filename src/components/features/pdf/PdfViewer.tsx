@@ -5,6 +5,8 @@ import { pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import PdfMainView from './PdfMainView';
+import { Button } from '@/components/ui/button';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -69,41 +71,54 @@ export default function PdfViewer({
   };
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-center gap-4 p-4">
+    <div className="relative flex h-full w-full flex-1 flex-col items-center gap-3 p-4">
       {/* PDF Viewer 상단 고정 컨트롤 바 */}
-      <nav className="w-full">
-        <button
-          disabled={pageNumber <= 1}
-          onClick={goPrevPage}
-        >
-          이전 페이지
-        </button>
-        <input
-          type="number"
-          min={1}
-          max={numPages || 1}
-          value={inputValue}
-          onChange={handlePageInput}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') handleSubmitPageInput();
-          }}
-        />
-        <span>{numPages}</span>
-        <button
-          disabled={!numPages || pageNumber >= numPages}
-          onClick={goNextPage}
-        >
-          다음 페이지
-        </button>
+      <nav className="z-10 flex w-full flex-none items-center py-2">
+        <div className="flex flex-1 items-center gap-2">
+          <Button
+            variant="outline"
+            disabled={pageNumber <= 1}
+            onClick={goPrevPage}
+          >
+            <ArrowLeft />
+          </Button>
+          <span>
+            {inputValue} / {numPages}
+          </span>
+          <Button
+            variant="outline"
+            disabled={!numPages || pageNumber >= numPages}
+            onClick={goNextPage}
+          >
+            <ArrowRight />
+          </Button>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <input
+            type="number"
+            min={1}
+            className="focus:text-primary justify-end text-gray-400"
+            max={numPages || 1}
+            value={inputValue}
+            onChange={handlePageInput}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleSubmitPageInput();
+            }}
+          />{' '}
+          <span className="text-sm text-gray-400">페이지로 이동</span>
+        </div>
       </nav>
 
       {/* PDF 렌더링 영역 */}
-      <PdfMainView
-        fileUrl={fileUrl}
-        fileId={fileId}
-        onLoadSuccessFunc={onDocumentLoadSuccess}
-        pageNumber={pageNumber}
-      />
+      <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-start overflow-y-scroll bg-black/20">
+        <PdfMainView
+          fileUrl={fileUrl}
+          fileId={fileId}
+          onLoadSuccessFunc={onDocumentLoadSuccess}
+          pageNumber={pageNumber}
+        />
+      </div>
     </div>
   );
 }

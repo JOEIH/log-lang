@@ -1,13 +1,14 @@
 import { formatDate } from '@/lib/utils/date';
-import { FileListItem } from '@/types/file';
+
 import Link from 'next/link';
 import FileActionMenu from './FileActionMenu';
+import { FileItem } from '@/types/file';
 
-export default function FileListGridItem({ file }: { file: FileListItem }) {
+export default function FileListGridItem({ file }: { file: FileItem }) {
   return (
     <div className="relative flex min-h-32 w-full justify-between gap-4 rounded-md border p-4">
       <Link
-        href={`/documents/${file.id}`}
+        href={`/documents/${file.fileId}`}
         className="absolute inset-0"
         aria-label={file.fileName}
       />
@@ -22,7 +23,7 @@ export default function FileListGridItem({ file }: { file: FileListItem }) {
       <div className="relative z-10">
         <FileActionMenu
           fileName={file.fileName}
-          fileId={file.id}
+          fileId={file.fileId}
         />
       </div>
     </div>

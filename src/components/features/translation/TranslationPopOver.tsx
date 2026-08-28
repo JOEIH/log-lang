@@ -91,7 +91,7 @@ export default function TranslationPopOver({
                   fileId: fileId,
                   sourceText: selectedText,
                   translatedText: displayResult.translatedText,
-                  targetLang: displayResult.detectedSourceLang,
+                  targetLang: displayResult.forLang,
                   position: wordPosition
                 }}
               />
