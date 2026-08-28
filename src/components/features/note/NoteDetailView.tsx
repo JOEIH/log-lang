@@ -10,12 +10,16 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
   return (
     <div>
       <NoteHeader note={note.note} />
-      {note.vocabs.map((voca) => (
-        <NoteVocabItem
-          key={voca.id}
-          vocab={voca}
-        />
-      ))}
+      {note.vocabs.length > 0 ? (
+        note.vocabs.map((voca) => (
+          <NoteVocabItem
+            key={voca.id}
+            vocab={voca}
+          />
+        ))
+      ) : (
+        <div>저장한 단어가 없습니다.</div>
+      )}
     </div>
   );
 }
