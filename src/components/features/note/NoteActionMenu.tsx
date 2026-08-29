@@ -7,6 +7,7 @@ import {
 import { useDeleteNote } from '@/hooks/note/useDeleteNote';
 import { useModalStore } from '@/lib/store/useModalStore';
 import { Ellipsis, Trash2 } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
 
 interface NoteActionMenuProps {
   noteId: string;
@@ -19,6 +20,21 @@ export default function NoteActionMenu({
 }: NoteActionMenuProps) {
   const { open } = useModalStore();
   const { mutateAsync: deleteNote } = useDeleteNote();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleDelete = async () => {
+    const isDetailPage =
+      pathname.startsWith('/notes/') && pathname !== '/notes';
+
+    await deleteNote(noteId, {
+      onSuccess: () => {
+        if (isDetailPage) {
+          router.replace('/notes');
+        }
+      }
+    });
+  };
 
   return (
     <DropdownMenu>
@@ -37,9 +53,7 @@ export default function NoteActionMenu({
                 description: `'${noteName}'\n 노트를 정말 삭제하시겠어요?`,
                 confirmButtonText: '삭제',
                 confirmButtonPendingText: '삭제중...',
-                onConfirmAction: async () => {
-                  await deleteNote(noteId);
-                },
+                onConfirmAction: handleDelete,
                 isCancel: true
               }
             });
