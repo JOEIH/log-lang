@@ -38,18 +38,20 @@ export default function NoteHeader({ note }: { note: OverviewNote }) {
         <span className="flex-1 pr-2.5 text-sm">
           {formatDate(note.createdAt)}
         </span>
-        <div className="h-3 w-px bg-gray-400" />
         {note.fileId && (
-          <Button
-            variant="link"
-            disabled={!note.fileId}
-            className="hover:text-accent flex cursor-pointer gap-0.5 text-gray-400"
-            onClick={() => router.push(`/documents/${note.fileId}`)}
-            aria-label="파일로 이동"
-          >
-            파일로 이동
-            <ArrowUpRight />
-          </Button>
+          <>
+            <div className="h-3 w-px bg-gray-400" />
+            <Button
+              variant="link"
+              disabled={!note.fileId}
+              className="hover:text-accent flex cursor-pointer gap-0.5 text-gray-400"
+              onClick={() => router.push(`/documents/${note.fileId}`)}
+              aria-label="파일로 이동"
+            >
+              파일로 이동
+              <ArrowUpRight />
+            </Button>
+          </>
         )}
       </div>
     </header>
