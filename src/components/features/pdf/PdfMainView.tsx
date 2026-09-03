@@ -148,7 +148,7 @@ export default function PdfMainView({
         ref={scrollRef}
         onMouseUp={handleMouseUp}
         onMouseDown={handleMouseDown}
-        className="items-center-s flex h-full w-full flex-col justify-center-safe overflow-auto"
+        className="items-center-s flex h-full w-full flex-col justify-center-safe overflow-auto overscroll-contain"
       >
         <div className="m-auto w-fit flex-none">
           <Document
