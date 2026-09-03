@@ -1,12 +1,24 @@
 import { Document, Page } from 'react-pdf';
 import TranslationPopOver from '../translation/TranslationPopOver';
 import { useTextSelection } from '@/hooks/useTextSelection';
-import { useHighlightPosition } from '@/hooks/useHighlightPosition';
 import { useGetHighlight } from '@/hooks/file/useGetHighlight';
 import PageHighlight from '../file/PageHighlight';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Highlight } from '@/types/word';
 import { useGetPdfViewSize } from '@/hooks/file/useGetPdfViewSize';
+import {
+  autoUpdate,
+  flip,
+  FloatingTree,
+  offset,
+  shift,
+  size,
+  useDismiss,
+  useFloating,
+  useFloatingNodeId,
+  useInteractions
+} from '@floating-ui/react';
+import SelectedTextDrag from '../file/SelectedTextDrag';
 
 interface PdfMainViewProps {
   fileUrl: string;
@@ -23,11 +35,95 @@ export default function PdfMainView({
   pageNumber,
   scale
 }: PdfMainViewProps) {
-  const { selectedText, selectedRect, handleMouseDown, handleMouseUp, clear } =
-    useTextSelection();
   const { data: highlight } = useGetHighlight(fileId);
-  const { size, pageRef: pdfSizeRef, setSize } = useGetPdfViewSize();
-  const { calculatePosition } = useHighlightPosition(pdfSizeRef);
+  const { size: pdfSize, pageRef: pdfSizeRef, setSize } = useGetPdfViewSize();
+  const {
+    selectedRangeRef,
+    selectedText,
+    selectedRect,
+    handleMouseDown,
+    handleMouseUp,
+    isOpenPopOver,
+    closePopOver,
+    wordPosition
+  } = useTextSelection({ pdfSizeRef, pageNumber });
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const nodeId = useFloatingNodeId();
+  const { refs, floatingStyles, context, update } = useFloating({
+    nodeId,
+    open: isOpenPopOver,
+    strategy: 'fixed',
+    onOpenChange: (open) => {
+      if (!open) closePopOver();
+    },
+    placement: 'bottom',
+    middleware: [
+      offset(8),
+      flip({ fallbackPlacements: ['top'] }),
+      shift({ padding: 8 }),
+      size({
+        apply({ availableHeight, elements }) {
+          Object.assign(elements.floating.style, {
+            maxHeight: `${Math.max(availableHeight - 16, 90)}px` // 여백 16px, 최소 100px
+          });
+        },
+        padding: 8
+      })
+    ],
+    whileElementsMounted: autoUpdate
+  });
+
+  const dismiss = useDismiss(context, {
+    outsidePress: (e) => {
+      const target = e.target as HTMLElement;
+      return !target.closest('[data-lang-list]');
+    }
+  });
+  const { getFloatingProps } = useInteractions([dismiss]);
+
+  useEffect(() => {
+    if (!selectedRect || selectedRect.length === 0 || !pdfSizeRef.current)
+      return;
+
+    refs.setPositionReference({
+      getBoundingClientRect: () => {
+        const currRects = Array.from(
+          selectedRangeRef.current?.getClientRects() ?? []
+        ).filter((r) => r.width > 0 && r.height > 0);
+
+        if (currRects.length === 0) return new DOMRect();
+
+        const rectsBox = {
+          left: Math.min(...currRects.map((r) => r.left)),
+          right: Math.max(...currRects.map((r) => r.right)),
+          top: Math.min(...currRects.map((r) => r.top)),
+          bottom: Math.max(...currRects.map((r) => r.bottom))
+        };
+        return {
+          ...rectsBox,
+          x: rectsBox.left,
+          y: rectsBox.top,
+          width: rectsBox.right - rectsBox.left,
+          height: rectsBox.bottom - rectsBox.top
+        };
+      },
+      contextElement: pdfSizeRef.current
+    });
+
+    update();
+  }, [selectedRect, refs, update, pdfSizeRef, selectedRangeRef]);
+
+  useEffect(() => {
+    const scrollElement = scrollRef.current;
+    if (!scrollElement || !isOpenPopOver) return;
+
+    const prevOverflow = scrollElement.style.overflow;
+    scrollElement.style.overflow = 'hidden';
+    return () => {
+      scrollElement.style.overflow = prevOverflow;
+    };
+  }, [isOpenPopOver, scrollRef]);
 
   const onPageRenderSuccess = () => {
     if (pdfSizeRef.current) {
@@ -46,52 +142,68 @@ export default function PdfMainView({
     }, new Map<number, Highlight[]>());
   }, [highlight]);
 
-  // 문서에서 단어의 위치
-  const wordPosition = selectedRect
-    ? calculatePosition(pageNumber, selectedRect)
-    : null;
-
   return (
-    <div
-      onMouseUp={handleMouseUp}
-      onMouseDown={handleMouseDown}
-    >
-      <Document
-        file={fileUrl}
-        onLoadSuccess={onLoadSuccessFunc}
+    <FloatingTree>
+      <div
+        ref={scrollRef}
+        onMouseUp={handleMouseUp}
+        onMouseDown={handleMouseDown}
+        className="items-center-s flex h-full w-full flex-col justify-center-safe overflow-auto"
       >
-        <div
-          ref={pdfSizeRef}
-          style={{ position: 'relative' }}
-        >
-          <Page
-            scale={scale}
-            width={800}
-            pageNumber={pageNumber}
-            renderTextLayer={true}
-            renderAnnotationLayer={false}
-            onRenderSuccess={onPageRenderSuccess}
-          />
-          {size.width > 0 && (
-            <PageHighlight
-              highlights={highlightByPage.get(pageNumber) ?? []}
-              pageWidth={size.width}
-              pageHeight={size.height}
-            />
-          )}
-        </div>
-      </Document>
+        <div className="m-auto w-fit flex-none">
+          <Document
+            file={fileUrl}
+            onLoadSuccess={onLoadSuccessFunc}
+          >
+            <div
+              ref={pdfSizeRef}
+              style={{ position: 'relative' }}
+            >
+              <Page
+                scale={scale}
+                width={800}
+                pageNumber={pageNumber}
+                renderTextLayer={true}
+                renderAnnotationLayer={false}
+                onRenderSuccess={onPageRenderSuccess}
+              />
+              {pdfSize.width > 0 && (
+                <>
+                  <PageHighlight
+                    highlights={highlightByPage.get(pageNumber) ?? []}
+                    pageWidth={pdfSize.width}
+                    pageHeight={pdfSize.height}
+                  />
 
-      {selectedRect && selectedText && wordPosition && (
-        <TranslationPopOver
-          key={selectedText}
-          fileId={fileId}
-          selectedRect={selectedRect}
-          selectedText={selectedText}
-          wordPosition={wordPosition}
-          onClose={clear}
-        />
-      )}
-    </div>
+                  {isOpenPopOver &&
+                    selectedText &&
+                    selectedRect &&
+                    wordPosition && (
+                      <SelectedTextDrag
+                        position={wordPosition.rects ?? []}
+                        pageWidth={pdfSize.width}
+                        pageHeight={pdfSize.height}
+                      />
+                    )}
+                </>
+              )}
+              {isOpenPopOver && (
+                <TranslationPopOver
+                  key={selectedText}
+                  nodeId={nodeId}
+                  fileId={fileId}
+                  selectedText={selectedText}
+                  wordPosition={wordPosition}
+                  onClose={closePopOver}
+                  floatingRef={refs.setFloating}
+                  floatingStyles={floatingStyles}
+                  getFloatingProps={getFloatingProps}
+                />
+              )}
+            </div>
+          </Document>
+        </div>
+      </div>
+    </FloatingTree>
   );
 }
