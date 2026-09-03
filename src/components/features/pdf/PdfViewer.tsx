@@ -113,16 +113,14 @@ export default function PdfViewer({
       </nav>
 
       {/* PDF 렌더링 영역 */}
-      <div className="relative flex min-h-0 w-full flex-1 flex-col overflow-auto bg-black/20">
-        <div className="m-auto">
-          <PdfMainView
-            fileUrl={fileUrl}
-            fileId={fileId}
-            onLoadSuccessFunc={onDocumentLoadSuccess}
-            pageNumber={pageNumber}
-            scale={scale}
-          />
-        </div>
+      <div className="relative flex min-h-0 w-full flex-1 flex-col bg-black/20">
+        <PdfMainView
+          fileUrl={fileUrl}
+          fileId={fileId}
+          onLoadSuccessFunc={onDocumentLoadSuccess}
+          pageNumber={pageNumber}
+          scale={scale}
+        />
       </div>
       <div className="absolute right-9 bottom-9 z-10 flex flex-col gap-2">
         <Button
