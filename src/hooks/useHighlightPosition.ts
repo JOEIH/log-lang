@@ -1,4 +1,5 @@
-import { WordPosition } from '@/types/word';
+import { PositionWithPage } from '@/types/word';
+import { Rect } from '@floating-ui/react';
 import { RefObject } from 'react';
 
 /**
@@ -10,17 +11,21 @@ export const useHighlightPosition = (
 ) => {
   const calculatePosition = (
     pageNumber: number,
-    selectedRect: DOMRect
-  ): WordPosition | null => {
+    selectedRect: DOMRect[]
+  ): PositionWithPage | null => {
     const pageRect = pageRef.current?.getBoundingClientRect();
-    if (!pageRect) return null;
+    if (!pageRect || selectedRect.length === 0) return null;
+
+    const rects: Rect[] = selectedRect.map((rect) => ({
+      x: (rect.left - pageRect.left) / pageRect.width,
+      y: (rect.top - pageRect.top) / pageRect.height,
+      width: rect.width / pageRect.width,
+      height: rect.height / pageRect.height
+    }));
 
     return {
       page: pageNumber,
-      x: (selectedRect.left - pageRect.left) / pageRect.width,
-      y: (selectedRect.top - pageRect.top) / pageRect.height,
-      width: selectedRect.width / pageRect.width,
-      height: selectedRect.height / pageRect.height
+      rects
     };
   };
 
