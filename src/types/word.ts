@@ -1,10 +1,8 @@
-// file 내에서 번역 단어 위치
-export interface WordPosition {
+import { Rect } from '@floating-ui/react';
+
+export interface PositionWithPage {
   page: number;
-  x: number; // 페이지 너비 대비 비율(0-1)
-  y: number; // 페이지 높이 대비 비율
-  width: number; // 비율
-  height: number; // 비율
+  rects: Rect[];
 }
 
 // 하이라이트 위치 및 번역 결과 조회
@@ -13,7 +11,7 @@ export interface Highlight {
   sourceText: string;
   translatedText: string;
   targetLang: string;
-  position: WordPosition;
+  position: PositionWithPage;
   createdAt: string;
 }
 
@@ -23,7 +21,7 @@ export interface SaveWordParams {
   sourceText: string;
   translatedText: string;
   targetLang: string;
-  position: WordPosition;
+  position: PositionWithPage;
   saveToNote: boolean;
 }
 
