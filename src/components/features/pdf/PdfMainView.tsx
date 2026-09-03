@@ -59,7 +59,7 @@ export default function PdfMainView({
     },
     placement: 'bottom',
     middleware: [
-      offset(8),
+      offset(4),
       flip({ fallbackPlacements: ['top'] }),
       shift({ padding: 8 }),
       size({
