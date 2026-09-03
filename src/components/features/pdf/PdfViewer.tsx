@@ -6,7 +6,8 @@ import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import PdfMainView from './PdfMainView';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react';
+import { useZoomInOut } from '@/hooks/file/useZoomInOut';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -23,6 +24,7 @@ export default function PdfViewer({
   const [numPages, setNumPages] = useState<number | null>(null);
   const [inputValue, setInputValue] = useState<string>('1');
   const [pageNumber, setPageNumber] = useState<number>(1);
+  const { scale, zoomIn, zoomOut } = useZoomInOut();
 
   // 문서 렌더링 함수
   const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
@@ -111,13 +113,32 @@ export default function PdfViewer({
       </nav>
 
       {/* PDF 렌더링 영역 */}
-      <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-start overflow-y-scroll bg-black/20">
+      <div className="relative flex min-h-0 w-full flex-1 flex-col bg-black/20">
         <PdfMainView
           fileUrl={fileUrl}
           fileId={fileId}
           onLoadSuccessFunc={onDocumentLoadSuccess}
           pageNumber={pageNumber}
+          scale={scale}
         />
+      </div>
+      <div className="absolute right-9 bottom-9 z-10 flex flex-col gap-2">
+        <Button
+          aria-label="확대"
+          variant="outline"
+          className="cursor-pointer rounded-none"
+          onClick={zoomIn}
+        >
+          <Plus />
+        </Button>
+        <Button
+          aria-label="축소"
+          variant="outline"
+          className="cursor-pointer rounded-none"
+          onClick={zoomOut}
+        >
+          <Minus />
+        </Button>
       </div>
     </div>
   );

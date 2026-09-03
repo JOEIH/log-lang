@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,6 +8,7 @@ import {
 import { useDeleteFile } from '@/hooks/file/useDeleteFile';
 import { useModalStore } from '@/lib/store/useModalStore';
 import { Ellipsis, Trash2 } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
 
 interface FileActionMenuProps {
   fileId: string;
@@ -19,12 +21,34 @@ export default function FileActionMenu({
 }: FileActionMenuProps) {
   const { open } = useModalStore();
   const { mutateAsync: deleteFile } = useDeleteFile();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleDelete = async () => {
+    const isDetailPage =
+      pathname.startsWith('/documents/') && pathname !== '/documents';
+
+    await deleteFile(fileId, {
+      onSuccess: () => {
+        if (isDetailPage) {
+          router.replace('/documents');
+        }
+      }
+    });
+  };
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="hover: hover:bg-surface-strong flex cursor-pointer items-center rounded-full">
-        <Ellipsis />
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="outline"
+            className="cursor-pointer"
+          >
+            <Ellipsis />
+          </Button>
+        }
+      />
       <DropdownMenuContent>
         <DropdownMenuItem
           onClick={() => open({ type: 'file-info', props: { fileId: fileId } })}
@@ -42,7 +66,7 @@ export default function FileActionMenu({
                 description: `'${fileName}'\n 파일을 정말 삭제하시겠어요?`,
                 confirmButtonText: '삭제',
                 confirmButtonPendingText: '삭제중...',
-                onConfirmAction: () => deleteFile(fileId),
+                onConfirmAction: handleDelete,
                 isCancel: true
               }
             });
