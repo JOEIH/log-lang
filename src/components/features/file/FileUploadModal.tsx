@@ -93,6 +93,10 @@ export default function FileUploadModal() {
       <ul className="text-secondary list-disc px-5 text-sm">
         <li>10MB 이하의 파일만 업로드 가능합니다.</li>
         <li>PDF 형식의 파일만 업로드 가능합니다.</li>
+        <li>
+          PDF 파일의 해상도가 낮거나, 단색 배경이 아닌 경우 번역이 어려울 수
+          있습니다.
+        </li>
       </ul>
 
       {/* 업로드 폼 */}
