@@ -7,6 +7,7 @@ import SaveWordForm from '../save-word/SaveWordForm';
 import { Button } from '@/components/ui/button';
 import { Languages } from 'lucide-react';
 import { Spinner } from '@/components/ui/spinner';
+import { ErrorClass } from '@/lib/error';
 
 interface TranslationPopOverProps {
   nodeId: string | undefined;
@@ -37,7 +38,7 @@ export default function TranslationPopOver({
     detectedSourceLang: string;
     forLang: string; // 어떤 targetLang에 관한 결과인지 저장
   } | null>(null);
-  const { mutateAsync, isPending, isError } = useTranslate();
+  const { mutateAsync, isPending } = useTranslate();
   const displayResult = result?.forLang === targetLang ? result : null;
 
   const [isOpenLangList, setIsOpenLangList] = useState<boolean>(false);
@@ -52,8 +53,21 @@ export default function TranslationPopOver({
       return setError({ field: 'lang', message: '검색 언어를 설정해주세요.' });
     if (!selectedText)
       return setError({ field: 'lang', message: '번역할 대상이 없습니다.' });
-    const data = await mutateAsync({ sourceText: selectedText, targetLang });
-    setResult({ ...data, forLang: targetLang });
+
+    try {
+      setError(null);
+      const data = await mutateAsync({ sourceText: selectedText, targetLang });
+      setResult({ ...data, forLang: targetLang });
+    } catch (error) {
+      if (error instanceof ErrorClass) {
+        setError({ field: 'translate', message: error.message });
+      } else {
+        setError({
+          field: 'translate',
+          message: '알 수 없는 오류가 발생했습니다.'
+        });
+      }
+    }
   };
 
   return (
@@ -99,12 +113,7 @@ export default function TranslationPopOver({
                 닫기
               </Button>
               <Button
-                disabled={
-                  isPending ||
-                  isError ||
-                  !query ||
-                  result?.forLang === targetLang
-                }
+                disabled={isPending || !query || result?.forLang === targetLang}
                 onClick={handleSubmit}
                 className="flex h-full flex-4 cursor-pointer items-center gap-1 rounded-sm"
                 aria-label="번역하기"
@@ -122,10 +131,8 @@ export default function TranslationPopOver({
                 )}
               </Button>
             </div>
-            {isError && (
-              <div className="flex flex-col gap-2 text-red-500">
-                오류가 발생했습니다. 다시 시도해주세요.
-              </div>
+            {error?.field === 'translate' && (
+              <div className="ml-0.5 text-sm text-red-600">{error.message}</div>
             )}
           </div>
 
