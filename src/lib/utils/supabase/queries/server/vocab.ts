@@ -38,3 +38,28 @@ export async function getVocabs(cursor: Cursor | null): Promise<Vocab[]> {
 
   return toCamelKey(data) ?? [];
 }
+
+// 홈 화면 단어 조회
+export async function getHomeVocabs(): Promise<Vocab[]> {
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { user }
+  } = await supabase.auth.getUser();
+
+  if (!user) throw new ErrorClass('로그인이 필요합니다.');
+
+  const { data, error } = await supabase
+    .from('user_vocabs')
+    .select('id, source_text, translated_text, created_at')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .limit(20);
+
+  if (error) {
+    console.error('❌ 단어장 조회 실패: ', error);
+    throw new ErrorClass('단어장 조회에 실패했습니다.');
+  }
+
+  return toCamelKey(data) ?? [];
+}
