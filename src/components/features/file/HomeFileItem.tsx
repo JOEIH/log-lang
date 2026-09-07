@@ -15,7 +15,7 @@ export default function HomeFileItem({ file }: { file: FileItem }) {
       />
       <div className="flex-1 rounded-sm bg-white p-3">{file.fileName}</div>
 
-      <div className="flex justify-between">
+      <div className="relative z-10 flex justify-between">
         <span>{file.expiresAt ? calculateDDay(file.expiresAt) : '만료됨'}</span>
         <FileActionMenu
           fileId={file.fileId}
