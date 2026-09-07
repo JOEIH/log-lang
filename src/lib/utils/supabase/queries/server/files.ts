@@ -96,7 +96,7 @@ export async function getHomeFiles(): Promise<FileItem[]> {
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .order('file_id', { ascending: false })
-    .limit(8);
+    .limit(6);
 
   if (error) {
     console.error('❌ 파일 조회 실패: ', error);
