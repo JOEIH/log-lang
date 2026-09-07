@@ -10,6 +10,7 @@ export const useDeleteNote = () => {
     onSuccess: () => {
       toast.add({ type: 'success', description: '노트가 삭제되었습니다.' });
       queryClient.invalidateQueries({ queryKey: ['note', 'list'] });
+      queryClient.invalidateQueries({ queryKey: ['note', 'home'] });
     }
   });
 };
