@@ -1,16 +1,17 @@
 'use client';
 
 import { useGetHomeFiles } from '@/hooks/file/useGetHomeFiles';
-import { Plus } from 'lucide-react';
+import { ChevronRight, Plus } from 'lucide-react';
 import HomeFileItem from './HomeFileItem';
 import { useModalStore } from '@/lib/store/useModalStore';
+import Link from 'next/link';
 
 export default function HomeFiles() {
   const { data: files } = useGetHomeFiles();
   const { open } = useModalStore();
 
   return (
-    <div className="flex max-h-120 items-center gap-3 bg-gray-300 p-4">
+    <div className="flex max-h-120 items-center gap-3 bg-gray-100 p-4">
       <button
         aria-label="새 파일 추가"
         className="flex h-40 w-40 flex-none cursor-pointer flex-col items-center justify-center gap-2 rounded-sm border border-gray-200 bg-white p-4"
@@ -31,6 +32,18 @@ export default function HomeFiles() {
           />
         ))}
       </div>
+
+      <Link
+        href={'/documents'}
+        aria-label="파일 목록 페이지로 이동"
+        className="flex flex-col items-center justify-center gap-1 rounded-full p-2 hover:bg-gray-200"
+      >
+        <ChevronRight
+          size={40}
+          strokeWidth={1}
+        />
+        <span>더 보기</span>
+      </Link>
     </div>
   );
 }
