@@ -17,7 +17,7 @@ export async function getAllNotes(
 
   let query = supabase
     .from('notes')
-    .select('id, title, file_id, created_at, updated_at')
+    .select('id, title, created_at, updated_at')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
