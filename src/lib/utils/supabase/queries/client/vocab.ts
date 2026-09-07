@@ -1,4 +1,4 @@
-import { Vocab } from '@/types/vocab';
+import { HomeVocabItemType, Vocab } from '@/types/vocab';
 import { createBrowserSupabaseClient } from '../../client';
 import { ErrorClass } from '@/lib/error';
 import { toCamelKey } from '@/lib/utils/toCamelCase';
@@ -86,7 +86,7 @@ export async function updateIsKnow(vocabId: string, isKnow: boolean) {
 }
 
 // 홈 화면 단어 조회
-export async function getHomeVocabs(): Promise<Vocab[]> {
+export async function getHomeVocabs(): Promise<HomeVocabItemType[]> {
   const supabase = createBrowserSupabaseClient();
   const {
     data: { user }
@@ -100,7 +100,7 @@ export async function getHomeVocabs(): Promise<Vocab[]> {
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
-    .limit(20);
+    .limit(15);
 
   if (error) {
     console.error('❌ 단어장 조회 실패: ', error);
