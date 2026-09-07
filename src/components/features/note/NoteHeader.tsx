@@ -1,11 +1,11 @@
 import { Button } from '@/components/ui/button';
 import { formatDate } from '@/lib/utils/date';
-import { OverviewNote } from '@/types/note';
+import { NoteDetailType } from '@/types/note';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import NoteActionMenu from './NoteActionMenu';
 
-export default function NoteHeader({ note }: { note: OverviewNote }) {
+export default function NoteHeader({ note }: { note: NoteDetailType }) {
   const router = useRouter();
 
   return (

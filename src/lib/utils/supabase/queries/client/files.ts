@@ -75,7 +75,7 @@ export async function getAllFiles(cursor: Cursor | null): Promise<FileItem[]> {
 
 // 개별 파일 조회
 export async function getFile(fileId: string): Promise<FileItem> {
-  const supabase = await createBrowserSupabaseClient();
+  const supabase = createBrowserSupabaseClient();
   const {
     data: { user }
   } = await supabase.auth.getUser();
@@ -96,4 +96,29 @@ export async function getFile(fileId: string): Promise<FileItem> {
     throw new Error('파일 조회에 실패했습니다.');
   }
   return toCamelKey(data);
+}
+
+// 홈 화면 최근 업로드한 파일 8개 조회
+export async function getHomeFiles(): Promise<FileItem[]> {
+  const supabase = createBrowserSupabaseClient();
+  const {
+    data: { user }
+  } = await supabase.auth.getUser();
+
+  if (!user) throw new ErrorClass('로그인이 필요합니다.');
+
+  const { data, error } = await supabase
+    .from('files')
+    .select('file_id, file_name, file_size, file_type, expires_at, created_at')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false })
+    .order('file_id', { ascending: false })
+    .limit(6);
+
+  if (error) {
+    console.error('❌ 파일 조회 실패: ', error);
+    throw new ErrorClass('파일 호출에 실패했습니다.');
+  }
+
+  return toCamelKey(data) ?? [];
 }

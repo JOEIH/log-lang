@@ -13,6 +13,7 @@ export const useDeleteFile = () => {
     onSuccess: () => {
       toast.add({ type: 'success', description: '파일이 삭제되었습니다.' });
       queryClient.invalidateQueries({ queryKey: ['file', 'list'] });
+      queryClient.invalidateQueries({ queryKey: ['file', 'home'] });
     }
   });
 };

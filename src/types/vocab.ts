@@ -8,3 +8,8 @@ export interface Vocab {
   noteId: string;
   isKnow: boolean;
 }
+
+export type HomeVocabItemType = Omit<
+  Vocab,
+  'fileId' | 'targetLang' | 'noteId' | 'isKnow'
+>;

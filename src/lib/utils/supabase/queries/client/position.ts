@@ -5,7 +5,7 @@ import { toCamelKey } from '@/lib/utils/toCamelCase';
 
 // 하이라이트 조회
 export async function getHighlight(fileId: string): Promise<Highlight[]> {
-  const supabase = await createBrowserSupabaseClient();
+  const supabase = createBrowserSupabaseClient();
   const {
     data: { user }
   } = await supabase.auth.getUser();
@@ -30,7 +30,7 @@ export async function getHighlight(fileId: string): Promise<Highlight[]> {
 
 // 단어 삭제 시 사용 - 경고용 개수 확인
 export async function getHighlightCount(vocabId: string): Promise<number> {
-  const supabase = await createBrowserSupabaseClient();
+  const supabase = createBrowserSupabaseClient();
   const {
     data: { user }
   } = await supabase.auth.getUser();

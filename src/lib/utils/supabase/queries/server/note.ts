@@ -17,7 +17,7 @@ export async function getAllNotes(
 
   let query = supabase
     .from('notes')
-    .select('id, title, file_id, created_at, updated_at')
+    .select('id, title, created_at, updated_at')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
@@ -58,4 +58,29 @@ export async function getNoteDetail(noteId: string): Promise<NoteDetail> {
   }
 
   return toCamelKey(data) ?? {};
+}
+
+// 홈 화면 노트 조회
+export async function getHomeNotes(): Promise<OverviewNote[]> {
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { user }
+  } = await supabase.auth.getUser();
+
+  if (!user) throw new ErrorClass('로그인이 필요합니다.');
+
+  const { data, error } = await supabase
+    .from('notes')
+    .select('id, title, created_at, updated_at')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .limit(8);
+
+  if (error) {
+    console.error('❌ 노트 조회 실패: ', error);
+    throw new ErrorClass('노트 조회에 실패했습니다.');
+  }
+
+  return toCamelKey(data) ?? [];
 }
