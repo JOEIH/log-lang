@@ -14,18 +14,23 @@ export default function HomeNotes() {
         <Link
           href={'/notes'}
           className="cursor-pointer rounded-full p-1 hover:bg-gray-200"
+          title="노트 페이지로"
         >
           <ChevronRight size={18} />
         </Link>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-6">
-        {notes.map((note) => (
-          <HomeNoteItem
-            key={note.id}
-            note={note}
-          />
-        ))}
+        {notes.length > 0 ? (
+          notes.map((note) => (
+            <HomeNoteItem
+              key={note.id}
+              note={note}
+            />
+          ))
+        ) : (
+          <div>생성된 노트가 없습니다.</div>
+        )}
       </div>
     </div>
   );

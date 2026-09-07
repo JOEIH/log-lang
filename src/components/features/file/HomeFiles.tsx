@@ -25,18 +25,23 @@ export default function HomeFiles() {
       </button>
 
       <div className="flex h-full min-w-0 flex-1 overflow-x-auto">
-        {files.map((file) => (
-          <HomeFileItem
-            key={file.fileId}
-            file={file}
-          />
-        ))}
+        {files.length > 0 ? (
+          files.map((file) => (
+            <HomeFileItem
+              key={file.fileId}
+              file={file}
+            />
+          ))
+        ) : (
+          <div>저장한 파일이 없습니다.</div>
+        )}
       </div>
 
       <Link
         href={'/documents'}
         aria-label="파일 목록 페이지로 이동"
         className="flex flex-col items-center justify-center gap-1 rounded-full p-2 hover:bg-gray-200"
+        title="파일 페이지로"
       >
         <ChevronRight
           size={40}
