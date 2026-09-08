@@ -7,8 +7,9 @@ export default function LogOutButton() {
   const { handleLogout } = useHandleLogout();
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       onClick={handleLogout}
+      className="h-10 min-w-60 cursor-pointer"
     >
       로그아웃
     </Button>
