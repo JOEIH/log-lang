@@ -1,14 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { BookA, Home, NotebookPen, Paperclip, Plus, User2 } from 'lucide-react';
+import {
+  BadgeCheck,
+  BookA,
+  ChevronsUpDown,
+  Home,
+  LogOut,
+  NotebookPen,
+  Paperclip,
+  User2
+} from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuAction,
   SidebarMenuButton,
   SidebarMenuItem
 } from '../ui/sidebar';
@@ -20,9 +28,11 @@ import {
   DropdownMenuTrigger
 } from '../ui/dropdown-menu';
 import { useHandleLogout } from '@/hooks/auth/useHandleLogout';
+import { useGetUserInfo } from '@/hooks/user/useGetUserInfo';
 
 export default function AppSideBar() {
   const { handleLogout } = useHandleLogout();
+  const { data: userInfo } = useGetUserInfo();
 
   return (
     <Sidebar>
@@ -57,23 +67,42 @@ export default function AppSideBar() {
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
+
+      {/* 유저 버튼 */}
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton>
-              <User2 /> Username
-            </SidebarMenuButton>
-
             <DropdownMenu>
-              <DropdownMenuTrigger render={<SidebarMenuAction />}>
-                <Plus />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem render={<Link href={'/user'} />}>
-                  내 정보
-                </DropdownMenuItem>
+              <DropdownMenuTrigger
+                render={
+                  <SidebarMenuButton className="flex h-12 justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <User2 /> {userInfo?.maskedEmail}
+                    </div>
+
+                    <ChevronsUpDown />
+                  </SidebarMenuButton>
+                }
+                className="cursor-pointer"
+              />
+
+              {/* 메뉴 버튼 */}
+              <DropdownMenuContent
+                side="right"
+                className="w-40"
+              >
+                <DropdownMenuItem
+                  render={
+                    <Link
+                      href={'/user'}
+                      className="flex items-center"
+                    >
+                      <BadgeCheck color="black" />내 정보
+                    </Link>
+                  }
+                />
                 <DropdownMenuItem onClick={handleLogout}>
-                  로그아웃
+                  <LogOut color="black" /> 로그아웃
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
