@@ -19,6 +19,7 @@ export interface Highlight {
 export interface SaveWordParams {
   fileId: string;
   sourceText: string;
+  sourceLang: string;
   translatedText: string;
   targetLang: string;
   position: PositionWithPage;
