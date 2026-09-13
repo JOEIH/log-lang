@@ -9,7 +9,4 @@ export interface Vocab {
   isKnow: boolean;
 }
 
-export type HomeVocabItemType = Omit<
-  Vocab,
-  'fileId' | 'targetLang' | 'noteId' | 'isKnow'
->;
+export type HomeVocabItemType = Omit<Vocab, 'fileId' | 'noteId' | 'isKnow'>;
