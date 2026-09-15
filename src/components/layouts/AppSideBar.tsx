@@ -94,7 +94,7 @@ export default function AppSideBar() {
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
-                  <SidebarMenuButton className="flex h-12 items-center justify-between group-data-[collapsible=icon]:justify-center">
+                  <SidebarMenuButton className="group-data-[collapsible=icon]:bg-accent group-data-[collapsible=icon]:text-background group-data-[collapsible=icon]:hover:text-background flex h-12 items-center justify-between group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:hover:bg-[color-mix(in_oklch,var(--accent),var(--foreground)_5%)] group-data-[collapsible=icon]:hover:brightness-94">
                     <div className="flex items-center gap-2.5">
                       <User2 />
                       <div className="group-data-[collapsible=icon]:hidden">
