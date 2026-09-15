@@ -29,7 +29,7 @@ export default function GlobalModal() {
 
   return (
     <div
-      className="fixed inset-0 z-1000 flex h-full w-full items-center justify-center bg-[rgba(38,38,38,0.5)]"
+      className="fixed inset-0 z-1000 flex h-full w-full items-center justify-center bg-[rgba(38,38,38,0.5)] backdrop-blur-[2px]"
       onMouseDown={handleMouseDown}
       onMouseUp={handleMouseUp}
     >
