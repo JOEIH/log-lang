@@ -18,8 +18,7 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarTrigger
+  SidebarMenuItem
 } from '../ui/sidebar';
 import AddFileButton from '../features/file/AddFileButton';
 import {
@@ -40,14 +39,27 @@ export default function AppSideBar() {
       collapsible="icon"
       className="border-r-line"
     >
-      <SidebarHeader className="flex flex-row items-center justify-between gap-2 px-2.5 py-4">
-        <SidebarTrigger className="text-muted cursor-pointer" />
+      <SidebarHeader className="flex flex-row items-center gap-3 py-3">
+        <div className="bg-deep text-background flex h-8 w-8 flex-none items-center justify-center rounded-md font-serif">
+          L
+        </div>
+        <Link
+          href="/home"
+          className="font-serif text-lg font-semibold group-data-[collapsible=icon]:hidden"
+        >
+          LogLang
+        </Link>
       </SidebarHeader>
 
-      <SidebarContent className="gap-4 p-2">
-        <AddFileButton />
+      <div className="px-3">
+        <hr className="bg-line h-px w-full border-transparent" />
+      </div>
 
-        <SidebarMenu className="gap-1">
+      <SidebarContent className="items-center gap-3">
+        <AddFileButton />
+        <hr className="bg-line h-px w-full border-transparent" />
+
+        <SidebarMenu className="gap-2">
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/home'} />}>
               <Home />
@@ -76,13 +88,13 @@ export default function AppSideBar() {
       </SidebarContent>
 
       {/* 유저 버튼 */}
-      <SidebarFooter className="p-2">
+      <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
-                  <SidebarMenuButton className="flex h-12 items-center justify-between">
+                  <SidebarMenuButton className="flex h-12 items-center justify-between group-data-[collapsible=icon]:justify-center">
                     <div className="flex items-center gap-2.5">
                       <User2 />
                       <div className="group-data-[collapsible=icon]:hidden">
@@ -92,7 +104,7 @@ export default function AppSideBar() {
                     <ChevronsUpDown className="text-muted group-data-[collapsible=icon]:hidden" />
                   </SidebarMenuButton>
                 }
-                className="border-line cursor-pointer rounded-lg border p-3"
+                className="border-line cursor-pointer rounded-lg border p-3 group-data-[collapsible=icon]:rounded-full"
               />
 
               {/* 메뉴 버튼 */}

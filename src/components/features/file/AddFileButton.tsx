@@ -7,7 +7,7 @@ export default function AddFileButton() {
   return (
     <Button
       variant="secondary"
-      className="flex h-14.5 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 group-data-[collapsible=icon]:h-8 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:rounded-md"
+      className="flex h-14.5 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-3 group-data-[collapsible=icon]:h-8.5 group-data-[collapsible=icon]:w-8.5 group-data-[collapsible=icon]:rounded-md"
       onClick={() => open({ type: 'file-upload' })}
     >
       <FilePlusCorner />
