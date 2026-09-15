@@ -1,17 +1,19 @@
 import { Button } from '@/components/ui/button';
 import { useModalStore } from '@/lib/store/useModalStore';
-import { Plus } from 'lucide-react';
+import { FilePlusCorner } from 'lucide-react';
 
 export default function AddFileButton() {
   const { open } = useModalStore();
   return (
     <Button
-      variant="outline"
-      className="mt-4 cursor-pointer rounded-sm px-3 py-6"
+      variant="secondary"
+      className="flex h-14.5 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 group-data-[collapsible=icon]:h-8 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:rounded-md"
       onClick={() => open({ type: 'file-upload' })}
     >
-      <Plus />
-      새로운 파일 추가
+      <FilePlusCorner />
+      <span className="group-data-[collapsible=icon]:hidden">
+        새로운 파일 추가
+      </span>
     </Button>
   );
 }
