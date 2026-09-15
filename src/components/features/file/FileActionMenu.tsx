@@ -13,11 +13,17 @@ import { usePathname, useRouter } from 'next/navigation';
 interface FileActionMenuProps {
   fileId: string;
   fileName: string;
+  buttonVariant?: 'default' | 'outline' | 'ghost' | 'hover';
+  btnCustom?: string;
+  btnSize?: 'default' | 'xs' | 'sm' | 'lg' | 'icon';
 }
 
 export default function FileActionMenu({
   fileId,
-  fileName
+  fileName,
+  buttonVariant = 'outline',
+  btnCustom,
+  btnSize = 'default'
 }: FileActionMenuProps) {
   const { open } = useModalStore();
   const { mutateAsync: deleteFile } = useDeleteFile();
@@ -42,8 +48,9 @@ export default function FileActionMenu({
       <DropdownMenuTrigger
         render={
           <Button
-            variant="outline"
-            className="cursor-pointer"
+            variant={buttonVariant}
+            className={`cursor-pointer ${btnCustom}`}
+            size={btnSize}
           >
             <Ellipsis />
           </Button>
