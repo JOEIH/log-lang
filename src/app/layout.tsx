@@ -2,12 +2,21 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { pretendard } from '../lib/fonts';
 import Providers from './providers';
-import { Geist } from 'next/font/google';
+import { Geist, Geist_Mono, Noto_Serif_KR } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono'
+});
+const notoSerif = Noto_Serif_KR({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-serif'
+});
 
 export const metadata: Metadata = {
   title: 'LogLang',
@@ -27,13 +36,15 @@ export default function RootLayout({
         'antialiased',
         pretendard.variable,
         'font-sans',
-        geist.variable
+        geist.variable,
+        geistMono.variable,
+        notoSerif.variable
       )}
     >
-      <body className="flex h-screen w-screen">
+      <body className="h-dvh w-screen overflow-hidden">
         <Providers>
           <TooltipProvider>
-            <main className="w-full">{children}</main>
+            <main className="h-full w-full">{children}</main>
             <Toaster />
           </TooltipProvider>
         </Providers>
