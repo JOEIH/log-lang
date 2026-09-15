@@ -18,7 +18,8 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem
+  SidebarMenuItem,
+  SidebarTrigger
 } from '../ui/sidebar';
 import AddFileButton from '../features/file/AddFileButton';
 import {
@@ -35,12 +36,18 @@ export default function AppSideBar() {
   const { data: userInfo } = useGetUserInfo();
 
   return (
-    <Sidebar>
-      <SidebarHeader className="px-4 pt-12">
-        <AddFileButton />
+    <Sidebar
+      collapsible="icon"
+      className="border-r-line"
+    >
+      <SidebarHeader className="flex flex-row items-center justify-between gap-2 px-2.5 py-4">
+        <SidebarTrigger className="text-muted cursor-pointer" />
       </SidebarHeader>
-      <SidebarContent className="px-4 py-2">
-        <SidebarMenu>
+
+      <SidebarContent className="gap-4 p-2">
+        <AddFileButton />
+
+        <SidebarMenu className="gap-1">
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/home'} />}>
               <Home />
@@ -69,21 +76,23 @@ export default function AppSideBar() {
       </SidebarContent>
 
       {/* 유저 버튼 */}
-      <SidebarFooter>
+      <SidebarFooter className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
-                  <SidebarMenuButton className="flex h-12 justify-between">
+                  <SidebarMenuButton className="flex h-12 items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <User2 /> {userInfo?.maskedEmail}
+                      <User2 />
+                      <div className="group-data-[collapsible=icon]:hidden">
+                        {userInfo?.maskedEmail}
+                      </div>
                     </div>
-
-                    <ChevronsUpDown />
+                    <ChevronsUpDown className="text-muted group-data-[collapsible=icon]:hidden" />
                   </SidebarMenuButton>
                 }
-                className="cursor-pointer"
+                className="border-line cursor-pointer rounded-lg border p-3"
               />
 
               {/* 메뉴 버튼 */}
