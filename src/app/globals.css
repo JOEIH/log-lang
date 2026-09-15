@@ -10,6 +10,8 @@
   --font-pretendard: var(--font-pretendard);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,6 +41,8 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-line: var(--line);
+  --color-deep: var(--deep);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -52,11 +56,15 @@
   --color-secondary: var(--secondary);
   --color-accent: var(--accent); /* accent 500 */
   --color-accent-strong: var(--accent-strong);
-  --color-surface: var(--surface); /* 카드, 섹션 배경 - 기존 톤보다 살짝 밝게 */
+  --color-surface: var(
+    --surface
+  ); /* 카드, 섹션 배경 - 기존 톤보다 살짝 밝게 
+  */
   --color-surface-strong: var(
     --surface-strong
   ); /* 강조 카드, hover 등 - 원래 색 그대로 */
   --color-text: var(--text);
+  --color-ink: var(--ink);
 }
 
 body {
@@ -93,39 +101,42 @@ input[type='number'] {
 
 :root {
   /* base */
-  --background: #fafafa;
-  --foreground: #2e2c27;
-  --text: #032a2f; /* 다크 틸 */
-  --text-secondary: #2f3c42; /* 다크 슬레이트 */
+  --background: #fbfbf9;
+  --foreground: #252d2f;
+  --text: #252d2f;
+  --text-secondary: #313b26;
 
   /* brand */
-  --primary: #032a2f; /* 다크 틸 - 헤더, 주요 텍스트/버튼 */
+  --primary: #252d2f; /* 헤더, 주요 텍스트/버튼 */
   --primary-foreground: #ede8ef;
-  --secondary: #2f3c42; /* 다크 슬레이트 - 보조 요소 */
+  --secondary: #313b26; /* 보조 요소 */
   --secondary-foreground: #dbd5dd;
-  --accent: #cd5322; /* 번트오렌지 - 메인 강조색(CTA 등) */
-  --accent-foreground: #fff3ec;
-  --accent-strong: #f79236; /* 앰버 - 보조 강조색(hover, 뱃지 등) */
+  --accent: #c1864a; /* 메인 강조색(CTA 등) */
+  --on-accent: FFFFFF;
+  --accent-foreground: #c4c2b5;
+  --accent-strong: #c1864a; /* 보조 강조색(hover, 뱃지 등) */
   --accent-strong-foreground: #4a2c05;
 
   /* surfaces */
-  --surface: #ededed;
+  --surface: #f1f0e8;
   --surface-strong: #e3e3e3;
 
   /* sidebar */
-  --sidebar: #f2f2f2;
+  --sidebar: #f1f0e8;
   --sidebar-foreground: #032a2f;
-  --sidebar-primary: #cd5322;
+  --sidebar-primary: #5d4e34;
   --sidebar-primary-foreground: #fff3ec;
-  --sidebar-accent: #d8d7d9; /* hover */
+  --sidebar-accent: #dedcd1; /* hover */
   --sidebar-accent-foreground: #032a2f;
-  --sidebar-border: #cdccce;
+  --sidebar-border: #dcdacb;
   --sidebar-ring: #f79236;
 
-  --muted: #ededed;
+  --deep: #313b26;
+  --on-deep: #f3f2e9;
+  --muted: #8e8b79;
   --muted-foreground: #2f3c42;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #cdccce;
+  --border: #fbfbf9;
   --input: #cdccce;
   --ring: #f79236;
   --chart-1: #cd5322;
@@ -134,8 +145,11 @@ input[type='number'] {
   --chart-4: #2f3c42;
   --chart-5: #9a9a9a;
   --radius: 0.625rem;
+  --line: #dcdacb;
 
-  --card: #ededed;
+  --warn: #b4553c;
+  --ink: #4a4436;
+  --card: #ffffff;
   --card-foreground: #032a2f;
   --popover: #fafafa;
   --popover-foreground: #032a2f;
