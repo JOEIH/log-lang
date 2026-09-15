@@ -50,8 +50,9 @@ export async function getHomeVocabs(): Promise<HomeVocabItemType[]> {
 
   const { data, error } = await supabase
     .from('user_vocabs')
-    .select('id, source_text, target_lang, translated_text, created_at')
-    .eq('is_know', false)
+    .select(
+      'id, source_text, source_lang, target_lang, translated_text, created_at, is_know'
+    )
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
