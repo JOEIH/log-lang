@@ -19,7 +19,6 @@ export default function FileUploadModal() {
     fileInfo,
     error,
     isPending,
-    inputRef,
     close
   } = useUploadFile();
 
@@ -75,7 +74,6 @@ export default function FileUploadModal() {
             >
               {/* {fileInfo.url && <div>{fileInfo.name} 미리보기 첫표지</div>} */}
               <input
-                ref={inputRef}
                 type="file"
                 id="file-upload"
                 className="hidden"

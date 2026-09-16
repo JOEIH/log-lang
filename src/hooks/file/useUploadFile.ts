@@ -1,4 +1,4 @@
-import { ChangeEvent, DragEvent, useRef, useState } from 'react';
+import { ChangeEvent, DragEvent, useState } from 'react';
 import { useFileUpload } from '../useFileUpload';
 import { MAX_SIZE } from '@/lib/constants/file';
 import { toast } from '@/components/ui/toast';
@@ -8,7 +8,6 @@ import { useModalStore } from '@/lib/store/useModalStore';
 export const useUploadFile = () => {
   const router = useRouter();
   const [dragging, setDragging] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
   const [fileInfo, setFileInfo] = useState<{
     name: string;
     url: string | null;
@@ -61,12 +60,6 @@ export const useUploadFile = () => {
 
     const file = e.dataTransfer.files?.[0];
     checkValidFile(file);
-
-    if (inputRef.current) {
-      const dataTransfer = new DataTransfer();
-      dataTransfer.items.add(file);
-      inputRef.current.files = dataTransfer.files;
-    }
   };
 
   // 일반 input으로 업로드 시
@@ -116,7 +109,6 @@ export const useUploadFile = () => {
     fileInfo,
     error,
     isPending,
-    inputRef,
     close
   };
 };
