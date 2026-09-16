@@ -164,7 +164,7 @@ export default function FileUploadModal() {
         <button
           type="submit"
           form="submit-file"
-          className={`flex min-w-28 cursor-pointer items-center justify-center gap-1 rounded-lg px-4 py-3 text-sm font-bold ${fileInfo.file ? 'bg-deep text-background hover:bg-primary/80' : 'bg-muted/50 text-muted'}`}
+          className={`flex min-w-28 cursor-pointer items-center justify-center gap-1 rounded-lg px-4 py-3 text-sm font-bold ${fileInfo.file ? 'bg-deep text-background hover:bg-deep/80' : 'bg-muted/50 text-muted'}`}
           disabled={isPending || !fileInfo.file}
         >
           {isPending ? (

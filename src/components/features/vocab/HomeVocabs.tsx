@@ -35,7 +35,7 @@ export default function HomeVocabs() {
             </p>
             <button
               onClick={() => open({ type: 'file-upload' })}
-              className="text-background bg-deep hover:brightness-1.15 cursor-pointer rounded-lg px-2.5 py-3.5 text-sm font-semibold"
+              className="text-background bg-deep hover:bg-deep/80 cursor-pointer rounded-lg px-2.5 py-3.5 text-sm font-semibold"
             >
               파일 올려서 시작하기
             </button>
