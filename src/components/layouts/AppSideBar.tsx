@@ -40,9 +40,12 @@ export default function AppSideBar() {
       className="border-r-line"
     >
       <SidebarHeader className="flex flex-row items-center gap-3 py-3">
-        <div className="bg-deep text-background flex h-8 w-8 flex-none items-center justify-center rounded-md font-serif">
+        <Link
+          href="/home"
+          className="bg-deep text-background flex h-8 w-8 flex-none cursor-pointer items-center justify-center rounded-md font-serif"
+        >
           L
-        </div>
+        </Link>
         <Link
           href="/home"
           className="font-serif text-lg font-semibold group-data-[collapsible=icon]:hidden"
