@@ -102,7 +102,7 @@ export async function getHomeVocabs(): Promise<HomeVocabItemType[]> {
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
-    .limit(15);
+    .limit(10);
 
   if (error) {
     console.error('❌ 단어장 조회 실패: ', error);
