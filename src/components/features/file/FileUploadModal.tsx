@@ -1,75 +1,27 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { toast } from '@/components/ui/toast';
-import { useFileUpload } from '@/hooks/useFileUpload';
-import { MAX_SIZE } from '@/lib/constants/file';
-import { useModalStore } from '@/lib/store/useModalStore';
 import { CircleX, File, Plus, X } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { ChangeEvent, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Guidelines from './Guidelines';
 import { Spinner } from '@/components/ui/spinner';
+import { useUploadFile } from '@/hooks/file/useUploadFile';
 
 export default function FileUploadModal() {
-  const router = useRouter();
-  const { close } = useModalStore();
-  const [fileInfo, setFileInfo] = useState<{
-    name: string;
-    url: string | null;
-    file?: File;
-  }>({
-    name: '',
-    url: '',
-    file: undefined
-  });
-  const [error, setError] = useState<string | null>(null);
-  const { mutateAsync: fileUploadMutation, isPending } = useFileUpload();
-
-  // 선택한 파일명, 첫 표지 미리보기
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setError(null);
-    const file = e.target.files?.[0];
-
-    if (file && file.type === 'application/pdf') {
-      // 파일 교체 시 이전에 선택된 파일 해제
-      if (fileInfo.url) URL.revokeObjectURL(fileInfo.url);
-
-      const url = URL.createObjectURL(file);
-      setFileInfo({ name: file.name, url: url, file: file });
-    } else {
-      setError('PDF 형식의 파일만 업로드 가능합니다.');
-    }
-  };
-
-  // 파일 전송(업로드)
-  const handleSubmitFile = async (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError(null);
-
-    if (!fileInfo.file) return setError('업로드한 파일을 확인해주세요.');
-    if (fileInfo.file.size >= MAX_SIZE)
-      return setError('10MB 이상의 파일은 업로드할 수 없습니다.');
-
-    try {
-      const fileId = await fileUploadMutation(fileInfo.file);
-      if (fileId) {
-        close(); // 현재 파일 업로드 모달 닫기
-        toast.add({
-          type: 'success',
-          description: '파일 업로드 성공!'
-        });
-        router.push(`/documents/${fileId}`);
-      }
-    } catch (error) {
-      console.error('❌ 파일 업로드 실패', error);
-      toast.add({
-        type: 'error',
-        description: '파일 업로드에 실패했습니다.',
-        priority: 'high'
-      });
-    }
-  };
+  const {
+    handleFileChange,
+    handleSubmitFile,
+    handleDragEnter,
+    handleDragLeave,
+    handleDragOver,
+    handleDrop,
+    dragging,
+    fileInfo,
+    error,
+    isPending,
+    inputRef,
+    close
+  } = useUploadFile();
 
   // 모달이 닫힐 때 마지막 url 해제
   useEffect(() => {
@@ -111,12 +63,19 @@ export default function FileUploadModal() {
           onSubmit={handleSubmitFile}
           id="submit-file"
         >
-          <div className="flex w-full flex-1 flex-col gap-1">
+          <div
+            className="flex w-full flex-1 flex-col gap-1"
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+            onDragEnter={handleDragEnter}
+          >
             <label
-              className={`bg-surface border-line hover:border-accent flex w-full flex-1 cursor-pointer flex-col items-center justify-center gap-2.5 rounded-lg border-[1.5px] border-dashed px-8 py-9 text-sm ${fileInfo.file ? 'text-deep' : 'hover:text-accent text-muted'}`}
+              className={`bg-surface border-line hover:border-accent flex w-full flex-1 cursor-pointer flex-col items-center justify-center gap-2.5 rounded-lg border-[1.5px] border-dashed px-8 py-9 text-sm ${fileInfo.file ? 'text-deep' : 'hover:text-accent text-muted'} ${dragging ? 'border-accent text-accent' : ''}`}
             >
               {/* {fileInfo.url && <div>{fileInfo.name} 미리보기 첫표지</div>} */}
               <input
+                ref={inputRef}
                 type="file"
                 id="file-upload"
                 className="hidden"
