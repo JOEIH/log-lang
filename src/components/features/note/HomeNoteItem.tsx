@@ -7,7 +7,7 @@ import Link from 'next/link';
 
 export default function HomeNoteItem({ note }: { note: OverviewNote }) {
   return (
-    <div className="border-line hover:bg-surface relative flex cursor-pointer gap-3.5 border-b px-4 py-3.75">
+    <div className="border-line hover:bg-surface relative flex cursor-pointer gap-3.5 border-b px-4 py-3.75 last:border-b-0">
       <Link
         href={`/notes/${note.id}`}
         className="absolute inset-0"
