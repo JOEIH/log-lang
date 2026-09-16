@@ -2,6 +2,7 @@ export interface Vocab {
   id: string;
   fileId: string;
   sourceText: string;
+  sourceLang: string;
   translatedText: string;
   targetLang: string;
   createdAt: string;
@@ -9,7 +10,4 @@ export interface Vocab {
   isKnow: boolean;
 }
 
-export type HomeVocabItemType = Omit<
-  Vocab,
-  'fileId' | 'targetLang' | 'noteId' | 'isKnow'
->;
+export type HomeVocabItemType = Omit<Vocab, 'fileId' | 'noteId'>;

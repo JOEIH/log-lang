@@ -1,7 +1,8 @@
 import QuerySuspenseBoundary from '@/components/common/QuerySuspenseBoundary';
 import AppSideBar from '@/components/layouts/AppSideBar';
+import Header from '@/components/layouts/Header';
 import GlobalModal from '@/components/modal/GlobalModal';
-import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { BaseGetUserInfoOption } from '@/hooks/user/useGetUserInfo';
 import { getQueryClient } from '@/lib/utils/getQueryClient';
 import { getUserInfo } from '@/lib/utils/supabase/queries/server/user';
@@ -31,20 +32,21 @@ export default async function ServiceLayout({
   });
 
   return (
-    <div className="flex h-screen w-screen">
+    <SidebarProvider className="h-full min-h-0">
       <GlobalModal />
-
-      <SidebarProvider>
-        <HydrationBoundary state={dehydrate(queryClient)}>
-          <QuerySuspenseBoundary>
-            <AppSideBar />
-          </QuerySuspenseBoundary>
-        </HydrationBoundary>
-        <SidebarTrigger className="fixed top-4 left-4 z-50 cursor-pointer" />
-        <main className="h-full w-full min-w-0 overflow-y-auto">
-          {children}
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <QuerySuspenseBoundary>
+          <AppSideBar />
+        </QuerySuspenseBoundary>
+      </HydrationBoundary>
+      <SidebarInset>
+        <main className="flex h-full min-h-0 w-full min-w-0 flex-1 flex-col">
+          <Header />
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-none">
+            {children}
+          </div>
         </main>
-      </SidebarProvider>
-    </div>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

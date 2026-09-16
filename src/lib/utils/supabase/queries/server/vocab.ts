@@ -50,12 +50,13 @@ export async function getHomeVocabs(): Promise<HomeVocabItemType[]> {
 
   const { data, error } = await supabase
     .from('user_vocabs')
-    .select('id, source_text, translated_text, created_at')
-    .eq('is_know', false)
+    .select(
+      'id, source_text, source_lang, target_lang, translated_text, created_at, is_know'
+    )
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
-    .limit(15);
+    .limit(10);
 
   if (error) {
     console.error('❌ 단어장 조회 실패: ', error);

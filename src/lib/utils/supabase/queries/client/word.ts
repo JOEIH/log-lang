@@ -17,6 +17,7 @@ export async function saveWord({
   const { data, error } = await supabase.rpc('save_word', {
     p_file_id: params.fileId,
     p_source_text: params.sourceText,
+    p_source_lang: params.sourceLang,
     p_translated_text: params.translatedText,
     p_target_lang: params.targetLang,
     p_position: params.position,

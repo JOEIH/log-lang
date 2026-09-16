@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,11 +13,17 @@ import { usePathname, useRouter } from 'next/navigation';
 interface NoteActionMenuProps {
   noteId: string;
   noteName: string;
+  buttonVariant?: 'default' | 'outline' | 'ghost' | 'hover';
+  btnCustom?: string;
+  btnSize?: 'default' | 'xs' | 'sm' | 'lg' | 'icon';
 }
 
 export default function NoteActionMenu({
   noteId,
-  noteName
+  noteName,
+  buttonVariant = 'default',
+  btnCustom,
+  btnSize = 'default'
 }: NoteActionMenuProps) {
   const { open } = useModalStore();
   const { mutateAsync: deleteNote } = useDeleteNote();
@@ -38,9 +45,17 @@ export default function NoteActionMenu({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="hover: hover:bg-surface-strong flex cursor-pointer items-center rounded-full">
-        <Ellipsis />
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant={buttonVariant}
+            className={`cursor-pointer ${btnCustom}`}
+            size={btnSize}
+          >
+            <Ellipsis />
+          </Button>
+        }
+      />
       <DropdownMenuContent>
         <DropdownMenuItem
           className="cursor-pointer"
