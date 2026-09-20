@@ -1,5 +1,3 @@
-import { FileItem } from '@/types/file';
-
 export const formatDate = (timestamp: string): string => {
   const date = new Date(timestamp);
 
@@ -18,10 +16,10 @@ export const calculateDDay = (expiresAt: string): string => {
   return `D-${dDay}`;
 };
 
-export const getExpireSoon = (data: FileItem) => {
+export const getExpireSoon = (expireDate: string) => {
   const URGENT_DAY_MS = 3 * 24 * 60 * 60 * 1000; // 3일을 밀리초로 환산
   const now = new Date();
-  const expiresAt = new Date(data.expiresAt ?? '');
+  const expiresAt = new Date(expireDate ?? '');
   const diff = expiresAt.getTime() - now.getTime();
 
   return diff >= 0 && diff <= URGENT_DAY_MS;

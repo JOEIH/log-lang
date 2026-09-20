@@ -27,7 +27,9 @@ export default function FileListView() {
   });
   const [view, setView] = useState<'list' | 'grid'>('list');
   const expireSoonCount = useMemo(() => {
-    const soon = data.files.filter((item) => getExpireSoon(item));
+    const soon = data.files.filter((item) =>
+      getExpireSoon(item.expiresAt ?? '')
+    );
     return soon.length;
   }, [data.files]);
 
