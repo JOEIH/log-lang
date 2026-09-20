@@ -5,6 +5,7 @@ import { useGetFileDetail } from '@/hooks/file/useGetFileDetail';
 import { ArrowLeft, NotebookPen } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import FileActionMenu from './FileActionMenu';
+import { SidebarTrigger } from '@/components/ui/sidebar';
 
 export default function FileHeader({ fileId }: { fileId: string }) {
   const router = useRouter();
@@ -13,33 +14,39 @@ export default function FileHeader({ fileId }: { fileId: string }) {
   const noteId = file?.notes[0]?.id ?? null;
 
   return (
-    <header className="flex h-16 flex-none items-center justify-between bg-white px-4">
-      <button
+    <header className="bg-background border-line flex h-16 flex-none items-center justify-between gap-2.5 border-b px-4">
+      <SidebarTrigger className="border-line hover:bg-surface text-deep h-8 w-8 cursor-pointer rounded-md border" />
+      <hr className="bg-line ml-1 h-5 w-px border-transparent" />
+      <Button
+        variant="ghost"
         onClick={() => router.back()}
         aria-label="뒤로가기"
-        className="hover:text-primary box-border cursor-pointer rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100"
+        className="hover:text-primary text-ink box-border cursor-pointer px-2 transition-colors"
       >
-        <ArrowLeft
-          size={24}
-          strokeWidth={1.5}
-        />
-      </button>
+        <ArrowLeft size={24} />
+      </Button>
 
-      <p>{file.fileName}</p>
+      <p className="-ml-0.5 w-full truncate font-serif text-[17px]">
+        {file.fileName}
+      </p>
 
       <div className="flex items-center gap-1">
         <Button
           variant="outline"
           disabled={!noteId}
-          className="cursor-pointer"
+          className="text-deep flex cursor-pointer gap-2 rounded-md border px-3 py-4"
           onClick={() => router.push(`/notes/${noteId}`)}
         >
-          <NotebookPen size={32} />
+          <NotebookPen />
+          노트 보기
         </Button>
 
         <FileActionMenu
           fileId={fileId}
           fileName={file.fileName}
+          buttonVariant="outline"
+          btnCustom="px-3 py-4"
+          btnSize="sm"
         />
       </div>
     </header>

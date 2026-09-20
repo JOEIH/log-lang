@@ -73,47 +73,59 @@ export default function PdfViewer({
   };
 
   return (
-    <div className="relative flex h-full w-full flex-1 flex-col items-center gap-3 p-4">
+    <div className="relative flex h-full w-full flex-1 flex-col items-center">
       {/* PDF Viewer 상단 고정 컨트롤 바 */}
-      <nav className="z-10 flex w-full flex-none items-center py-2">
-        <div className="flex flex-1 items-center gap-2">
+      <nav className="border-line z-10 flex w-full flex-none items-center border-b py-3 pr-4 pl-2.5">
+        <div className="flex flex-1 items-center gap-2 text-sm">
           <Button
-            variant="outline"
+            variant="ghost"
             disabled={pageNumber <= 1}
             onClick={goPrevPage}
+            className="cursor-pointer"
           >
             <ArrowLeft />
           </Button>
-          <span>
+          <span className="font-mono">
             {inputValue} / {numPages}
           </span>
           <Button
-            variant="outline"
+            variant="ghost"
             disabled={!numPages || pageNumber >= numPages}
             onClick={goNextPage}
+            className="cursor-pointer"
           >
             <ArrowRight />
           </Button>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3 text-sm">
+          <span className="text-muted">페이지 이동</span>
           <input
             type="number"
             min={1}
-            className="focus:text-primary justify-end text-gray-400"
+            className="text-deep outline-line bg-card focus:outline-accent w-14 justify-end rounded-md py-1 text-center font-mono outline"
             max={numPages || 1}
             value={inputValue}
             onChange={handlePageInput}
             onKeyDown={(e) => {
               if (e.key === 'Enter') handleSubmitPageInput();
             }}
-          />{' '}
-          <span className="text-sm text-gray-400">페이지로 이동</span>
+          />
+          <span className="text-muted">/</span>
+          <span className="text-muted">{numPages}</span>
+          <Button
+            aria-label="페이지 이동 버튼"
+            variant="outline"
+            onClick={() => handleSubmitPageInput()}
+            className="text-deep cursor-pointer rounded-md"
+          >
+            이동
+          </Button>
         </div>
       </nav>
 
       {/* PDF 렌더링 영역 */}
-      <div className="relative flex min-h-0 w-full flex-1 flex-col bg-black/20">
+      <div className="relative flex min-h-0 w-full flex-1 flex-col bg-[#22251C]/80">
         <PdfMainView
           fileUrl={fileUrl}
           fileId={fileId}
