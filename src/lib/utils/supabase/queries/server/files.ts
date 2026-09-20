@@ -19,7 +19,7 @@ export async function getAllFiles(cursor: Cursor | null): Promise<FileList> {
   let query = supabase
     .from('files')
     .select(
-      'file_id, file_name, file_size, file_type, expires_at, created_at',
+      'file_id, file_name, file_size, file_type, expires_at, created_at, notes(id)',
       isFirstPage ? { count: 'exact' } : undefined
     )
     .eq('user_id', user.id)
