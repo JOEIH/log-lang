@@ -19,7 +19,10 @@ export default function FileHeader({ fileId }: { fileId: string }) {
       <hr className="bg-line ml-1 h-5 w-px border-transparent" />
       <Button
         variant="ghost"
-        onClick={() => router.back()}
+        onClick={() => {
+          if (window.history.length > 1) router.back();
+          else router.push('/documents');
+        }}
         aria-label="뒤로가기"
         className="hover:text-primary text-ink box-border cursor-pointer px-2 transition-colors"
       >
@@ -30,10 +33,10 @@ export default function FileHeader({ fileId }: { fileId: string }) {
 
       <div className="flex items-center gap-1">
         <Button
-          variant="link"
+          variant="ghost"
           aria-label="파일 목록 페이지로 이동"
           onClick={() => router.push('/documents')}
-          className="hover:text-deep cursor-pointer text-gray-500"
+          className="text-muted h-9 cursor-pointer"
         >
           파일 목록으로
         </Button>
