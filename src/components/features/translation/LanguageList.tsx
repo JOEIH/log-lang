@@ -12,14 +12,13 @@ import {
   useFloatingNodeId,
   useFloatingParentNodeId
 } from '@floating-ui/react';
-import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
-import React, { useMemo } from 'react';
+import { Check, ChevronDown, ChevronUp, Search, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
 
 interface LanguageListProps {
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  query: string;
-  setQuery: React.Dispatch<React.SetStateAction<string>>;
+  onChangeQuery: React.Dispatch<React.SetStateAction<string>>;
   setError: React.Dispatch<
     React.SetStateAction<{ field: string; message: string } | null>
   >;
@@ -28,8 +27,7 @@ interface LanguageListProps {
 export default function LanguageList({
   isOpen,
   setIsOpen,
-  query,
-  setQuery,
+  onChangeQuery,
   setError
 }: LanguageListProps) {
   const parentId = useFloatingParentNodeId();
@@ -38,7 +36,7 @@ export default function LanguageList({
     nodeId,
     open: isOpen,
     onOpenChange: setIsOpen,
-    placement: 'bottom-start',
+    placement: 'bottom',
     middleware: [
       offset(4),
       flip(),
@@ -46,112 +44,150 @@ export default function LanguageList({
       size({
         apply({ rects, elements }) {
           Object.assign(elements.floating.style, {
-            width: `${rects.reference.width}px`
+            width: `${rects.reference.width + 150}px`
           });
         }
       })
     ],
     whileElementsMounted: autoUpdate
   });
-  const { setTargetLang } = useTranslationStore();
+  const { setTargetLang, targetLang, targetLangName } = useTranslationStore();
   const { data, isPending } = useGetLanguage();
+  const [text, setText] = useState(targetLangName);
 
   const filteredTargetLangs = useMemo(() => {
     const targetLanguages = data?.targetLanguages ?? [];
+    if (text.length === 0) return targetLanguages;
     return targetLanguages.filter((lang) =>
-      lang.name.toLowerCase().includes(query.toLowerCase())
+      lang.name.toLowerCase().includes(text.toLowerCase())
     );
-  }, [data?.targetLanguages, query]);
+  }, [data?.targetLanguages, text]);
 
-  const handleSearchLang = (lang: string) => {
-    if (query.length === 0) return;
-    setQuery(lang);
+  const handleSearchLang = (searchText: string) => {
+    if (searchText.trim().length === 0) return;
+    setText(searchText);
   };
 
   return (
     <FloatingNode id={nodeId}>
-      <div
-        className="relative flex w-full flex-col items-center gap-0.5"
-        onClick={(e) => e.stopPropagation()}
+      <button
+        aria-label="언어 리스트 모달 열기"
+        onClick={(e) => {
+          e.stopPropagation();
+          setIsOpen(!isOpen);
+        }}
+        ref={(node) => refs.setReference(node)}
+        className={`flex cursor-pointer items-center justify-between gap-1 rounded-lg px-2 py-1 ${isOpen ? 'bg-surface' : ''} h-8.5 w-full transition-colors`}
       >
-        <p className="w-full pl-1 align-baseline text-sm text-gray-400">
-          번역할 언어:
-        </p>
-        <div
-          className="flex w-full flex-1 items-center border-b p-2"
-          ref={(node) => refs.setReference(node)}
-        >
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="언어 검색"
-            onFocus={() => {
-              setIsOpen(true);
-              setError(null);
-            }}
-            className="flex-1 focus:ring-0 focus:outline-none"
+        <span className="text-muted mr-1 font-mono text-[10px]">
+          {targetLang}
+        </span>
+        <span className="truncate text-sm">{targetLangName}</span>
+        {isOpen ? (
+          <ChevronUp
+            size={16}
+            className="flex-none text-gray-500"
+            strokeWidth={1.7}
           />
-          <div className="flex items-center gap-1">
-            {query.length > 0 && (
-              <>
-                <button
-                  onClick={() => setQuery('')}
-                  aria-label="검색어 지우기"
-                  className="hover:text-primary cursor-pointer text-gray-400"
-                >
-                  <X size={16} />
-                </button>
-                <div className="h-2.5 w-px bg-gray-300" />
-              </>
-            )}
-            <button
-              className="hover:text-primary cursor-pointer text-gray-400"
-              aria-label="언어 목록 열기"
-              onClick={() => setIsOpen(!isOpen)}
-            >
-              {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-            </button>
-            <div className="mr-0.5 h-2.5 w-px bg-gray-300" />
-            <button
-              onClick={() => handleSearchLang(query)}
-              aria-label="검색하기"
-              className="hover:text-primary cursor-pointer text-gray-400"
-            >
-              <Search size={16} />
-            </button>
-          </div>
-        </div>
+        ) : (
+          <ChevronDown
+            size={16}
+            className="flex-none text-gray-500"
+            strokeWidth={1.7}
+          />
+        )}
+      </button>
 
-        {isOpen && (
-          <FloatingPortal>
+      {isOpen && (
+        <FloatingPortal>
+          <div
+            className="bg-card border-line z-1000 flex min-h-0 w-full max-w-[min(248px,calc(100vw-32px))] flex-1 flex-col gap-1 overflow-hidden rounded-lg border p-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.2)]"
+            style={floatingStyles}
+            ref={(node) => refs.setFloating(node)}
+          >
+            <div className="border-line flex w-full flex-none items-center rounded-sm border px-2.25">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleSearchLang(text);
+                }}
+                aria-label="검색하기"
+                className="text-muted cursor-pointer"
+              >
+                <Search size={14} />
+              </button>
+              <input
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                placeholder="언어 검색"
+                onFocus={() => {
+                  setError(null);
+                }}
+                onClick={(e) => e.stopPropagation()}
+                className="text-deep focus:border-accent placeholder-ink min-h-0 min-w-0 flex-1 px-2.25 py-1 text-sm transition-colors focus:ring-0 focus:outline-none"
+              />
+              <div className="text-muted flex items-center gap-1">
+                {text.length > 0 && (
+                  <>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setText('');
+                      }}
+                      aria-label="검색어 지우기"
+                      className="hover:text-primary cursor-pointer"
+                    >
+                      <X size={14} />
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
             <ul
-              ref={(node) => refs.setFloating(node)}
-              style={floatingStyles}
-              className="z-1000 max-h-48 w-full overflow-y-auto rounded-sm border border-neutral-200 bg-white"
+              className="flex max-h-60 min-h-0 w-full flex-1 flex-col gap-0.5 overflow-y-auto rounded-sm border border-neutral-200 bg-white px-1 py-1"
               data-lang-list
               onClick={(e) => e.stopPropagation()}
             >
               {!isPending ? (
-                filteredTargetLangs.map((lang) => (
-                  <li
-                    key={lang.lang}
-                    onClick={() => {
-                      setTargetLang(lang);
-                      setQuery(lang.name);
-                      setIsOpen(false);
-                    }}
-                    className="cursor-pointer px-2 py-2.5 hover:bg-gray-300"
-                  >
-                    {lang.name}
-                  </li>
-                ))
+                filteredTargetLangs.length !== 0 ? (
+                  filteredTargetLangs.map((lang) => (
+                    <li
+                      key={lang.lang}
+                      className={`flex ${targetLang === lang.lang ? 'bg-surface font-medium' : ''} hover:bg-surface/50 cursor-pointer items-center justify-between rounded-sm px-1 text-sm`}
+                      onClick={() => {
+                        setTargetLang(lang);
+                        onChangeQuery(lang.name);
+                        setText(lang.name);
+                        setIsOpen(false);
+                      }}
+                    >
+                      <div className="text-deep ml-2 flex items-center">
+                        {lang.name}
+                        <span className="text-muted ml-2 font-mono text-[10px] font-semibold">
+                          {lang.lang}
+                        </span>
+                      </div>
+                      {targetLang === lang.lang && (
+                        <Check
+                          size={16}
+                          strokeWidth={3}
+                          className="text-accent"
+                        />
+                      )}
+                    </li>
+                  ))
+                ) : (
+                  <div className="text-muted flex items-center justify-center px-1 py-3 text-sm">
+                    언어가 존재하지 않습니다.
+                  </div>
+                )
               ) : (
                 <div>로딩중...</div>
               )}
             </ul>
-          </FloatingPortal>
-        )}
-      </div>
+          </div>
+        </FloatingPortal>
+      )}
     </FloatingNode>
   );
 }

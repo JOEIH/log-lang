@@ -23,7 +23,7 @@ import {
   TooltipContent,
   TooltipTrigger
 } from '@/components/ui/tooltip';
-import { Menu } from 'lucide-react';
+import { PanelLeft } from 'lucide-react';
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -275,7 +275,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <Menu
+      <PanelLeft
         style={{ width: 20, height: 20 }}
         strokeWidth={1.5}
       />

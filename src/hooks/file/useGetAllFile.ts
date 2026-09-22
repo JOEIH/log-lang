@@ -1,6 +1,6 @@
 import { getAllFiles } from '@/lib/utils/supabase/queries/client/files';
 import { Cursor } from '@/types/common';
-import { FileItem } from '@/types/file';
+import { FileItem, FileList } from '@/types/file';
 import {
   infiniteQueryOptions,
   useSuspenseInfiniteQuery
@@ -9,9 +9,9 @@ import {
 export const BaseGetAllFilesOptions = {
   queryKey: ['file', 'list'],
   initialPageParam: null as Cursor | null, // 첫 페이지는 커서 없이 조회
-  getNextPageParam: (lastPage: FileItem[]) => {
-    if (lastPage.length < 15) return undefined;
-    const lastItem: FileItem = lastPage[lastPage.length - 1];
+  getNextPageParam: (lastPage: FileList) => {
+    if (lastPage.files.length < 15) return undefined;
+    const lastItem: FileItem = lastPage.files[lastPage.files.length - 1];
     return { createdAt: lastItem.createdAt, id: lastItem.fileId };
   }
 };
@@ -23,5 +23,11 @@ export const useGetAllFile = () => {
       queryFn: async ({ pageParam }) => await getAllFiles(pageParam)
     })
   );
-  return { data: data.pages.flat(), ...rest };
+  return {
+    data: {
+      files: data.pages.flatMap((page) => page.files),
+      totalCount: data.pages[0].totalCount ?? 0
+    },
+    ...rest
+  };
 };

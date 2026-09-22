@@ -1,11 +1,11 @@
-import { FileItem } from '@/types/file';
+import { FileItem, FileList } from '@/types/file';
 import { createServerSupabaseClient } from '../../server';
 import { ErrorClass } from '@/lib/error';
 import { Cursor } from '@/types/common';
 import { toCamelKey } from '@/lib/utils/toCamelCase';
 
 // 파일 목록 조회
-export async function getAllFiles(cursor: Cursor | null): Promise<FileItem[]> {
+export async function getAllFiles(cursor: Cursor | null): Promise<FileList> {
   const supabase = await createServerSupabaseClient();
   const {
     data: { user }
@@ -13,9 +13,15 @@ export async function getAllFiles(cursor: Cursor | null): Promise<FileItem[]> {
 
   if (!user) throw new ErrorClass('로그인이 필요합니다.');
 
+  // 커서가 없는 첫 페이지에서만 총 개수 조회
+  const isFirstPage = !cursor;
+
   let query = supabase
     .from('files')
-    .select('file_id, file_name, file_size, file_type, expires_at, created_at')
+    .select(
+      'file_id, file_name, file_size, file_type, expires_at, created_at, notes(id)',
+      isFirstPage ? { count: 'exact' } : undefined
+    )
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .order('file_id', { ascending: false })
@@ -27,11 +33,11 @@ export async function getAllFiles(cursor: Cursor | null): Promise<FileItem[]> {
     );
   }
 
-  const { data, error } = await query;
+  const { data, error, count } = await query;
 
   if (error) throw new ErrorClass('파일 목록 호출에 실패했습니다.');
 
-  return toCamelKey(data) ?? [];
+  return { files: toCamelKey(data) ?? [], totalCount: count ?? 0 };
 }
 
 // 개별 파일 조회

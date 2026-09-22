@@ -4,6 +4,7 @@ import { FileItem } from '@/types/file';
 import FileActionMenu from './FileActionMenu';
 import { calculateDDay } from '@/lib/utils/date';
 import Link from 'next/link';
+import Tag from '@/components/common/Tag';
 
 export default function HomeFileItem({ file }: { file: FileItem }) {
   return (
@@ -15,9 +16,7 @@ export default function HomeFileItem({ file }: { file: FileItem }) {
       />
 
       <div className="flex min-h-0 w-full flex-1 flex-col gap-2 p-3.5">
-        <div className="bg-surface text-muted w-fit rounded-sm px-1.25 py-0.5 text-[9.5px]">
-          {file.fileType.split('/')[1].toUpperCase()}
-        </div>
+        <Tag item={file.fileType.split('/')[1].toUpperCase() ?? 'PDF'} />
         <div className="overflow-hidden font-medium">{file.fileName}</div>
       </div>
 

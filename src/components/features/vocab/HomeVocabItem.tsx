@@ -37,7 +37,7 @@ export default function HomeVocabItem({ vocab }: { vocab: HomeVocabItemType }) {
       <Button
         aria-label="번역 보기"
         onClick={() => setIsTranslatedOpen(!isTranslatedOpen)}
-        className="bg-deep hover:brightness-1.15 ml-4 cursor-pointer rounded-md"
+        className="ml-4 cursor-pointer rounded-md"
       >
         {!isTranslatedOpen ? '번역 보기' : '접기'}
       </Button>

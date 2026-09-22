@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 interface HomeSectionHeaderProps {
@@ -20,10 +21,15 @@ export default function HomeSectionHeader({
       </h2>
       <Link
         href={link}
-        className="flex flex-none items-center gap-1 text-sm hover:underline"
         title={title}
+        className="text-mute hover:text-deep hover:bg-surface group -mr-1.5 flex flex-none items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] no-underline transition-colors hover:no-underline"
       >
-        <span className="opacity-50">{linkTitle} &rarr;</span>
+        {linkTitle}
+        <ArrowRight
+          size={14}
+          strokeWidth={1.8}
+          className="transition-transform group-hover:translate-x-0.5"
+        />
       </Link>
     </header>
   );

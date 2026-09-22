@@ -8,3 +8,8 @@ export interface FileItem {
   createdAt: string;
   notes: { id: string }[];
 }
+
+export interface FileList {
+  files: FileItem[];
+  totalCount: number;
+}

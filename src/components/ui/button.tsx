@@ -8,15 +8,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/80',
+        default:
+          'bg-deep text-on-deep hover:brightness-115 active:brightness-92',
         outline:
-          'border-border bg-background hover:bg-muted hover:text-background aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
+          'border border-line bg-transparent text-deep hover:bg-surface hover:border-mute hover:text-deep aria-expanded:bg-surface aria-expanded:border-mute dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
         secondary:
           'bg-accent text-background hover:brightness-94  hover:text-background hover:bg-[color-mix(in_oklch,var(--accent),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
         ghost:
-          'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
+          'text-ink bg-transparent hover:bg-surface hover:text-deep active:bg-line aria-expanded:bg-surface aria-expanded:text-deep dark:hover:bg-muted/50',
         destructive:
-          'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
+          'bg-warn text-white hover:bg-warn/80 focus-visible:border-warn/40 focus-visible:ring-warn/20 dark:bg-warn/20 dark:hover:bg-warn/30 dark:focus-visible:ring-warn/40',
         link: 'text-primary underline-offset-4 hover:underline',
         hover: 'text-muted hover:text-primary hover:bg-muted/40'
       },
