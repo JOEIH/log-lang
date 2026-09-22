@@ -43,6 +43,7 @@
   --color-card: var(--card);
   --color-line: var(--line);
   --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
