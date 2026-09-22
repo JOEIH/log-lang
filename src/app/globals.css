@@ -65,6 +65,7 @@
   ); /* 강조 카드, hover 등 - 원래 색 그대로 */
   --color-text: var(--text);
   --color-ink: var(--ink);
+  --color-warn: #b4553c;
 }
 
 body {
