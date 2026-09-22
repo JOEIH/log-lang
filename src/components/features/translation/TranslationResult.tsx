@@ -178,7 +178,7 @@ export default function TranslationResult({
           <div className="bg-surface text-muted mb-2 flex items-center justify-center rounded-lg p-3">
             <Languages size={20} />
           </div>
-          <p className="text-deep font-semibold">최근 번역 항목이 없어요</p>
+          <p className="text-deep font-semibold">번역 결과가 없어요</p>
           <div className="text-muted text-center text-sm">
             본문에서 텍스트를 드래그해서 번역하면
             <br />
