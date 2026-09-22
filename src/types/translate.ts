@@ -1,4 +1,5 @@
 import { TranslationItem } from './deepl';
+import { PositionWithPage } from './word';
 
 export type textType = 'word' | 'sentence';
 
@@ -22,4 +23,13 @@ export interface DictionaryRow {
 export interface DictionaryInsertParams extends DictionaryLookupParams {
   sourceLang: string;
   translationResult: TranslationItem;
+}
+
+// 번역 결과
+export interface TranslatedResult {
+  translatedText: string;
+  detectedSourceLang: string;
+  forLang: string; // 어떤 targetLang에 관한 결과인지 저장
+  wordPosition: PositionWithPage | null;
+  sourceText: string;
 }
