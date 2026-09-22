@@ -10,6 +10,7 @@ import { getExpireSoon } from '@/lib/utils/date';
 import FileListRowView from './FileListRowView';
 import FileListGridView from './FileListGridView';
 import { Spinner } from '@/components/ui/spinner';
+import { cn } from '@/lib/utils';
 
 export default function FileListView() {
   const {
@@ -56,16 +57,36 @@ export default function FileListView() {
           <Button
             variant="ghost"
             onClick={() => setView('list')}
-            className={`flex cursor-pointer items-center gap-1.75 rounded-lg px-2.5 text-sm ${view === 'list' ? 'bg-background font-semibold' : 'text-muted'}`}
+            aria-pressed={view === 'list'}
+            className={cn(
+              'flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-[13px] transition-colors',
+              view === 'list'
+                ? 'bg-card text-deep hover:bg-card font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                : 'text-mute hover:text-ink font-normal hover:bg-transparent'
+            )}
           >
-            <Rows3 size={18} /> 행 보기
+            <Rows3
+              size={16}
+              strokeWidth={1.8}
+            />
+            행 보기
           </Button>
+
           <Button
             variant="ghost"
             onClick={() => setView('grid')}
-            className={`flex cursor-pointer items-center gap-1.75 rounded-lg px-2.5 text-sm ${view === 'grid' ? 'bg-background font-semibold' : 'text-muted'}`}
+            aria-pressed={view === 'grid'}
+            className={cn(
+              'flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-[13px] transition-colors',
+              view === 'grid'
+                ? 'bg-card text-deep hover:bg-card font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                : 'text-mute hover:text-ink font-normal hover:bg-transparent'
+            )}
           >
-            <Grid2x2 size={18} />
+            <Grid2x2
+              size={16}
+              strokeWidth={1.8}
+            />
             그리드 보기
           </Button>
         </nav>
