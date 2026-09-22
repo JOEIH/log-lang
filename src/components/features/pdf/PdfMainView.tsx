@@ -19,6 +19,7 @@ import {
   useInteractions
 } from '@floating-ui/react';
 import SelectedTextDrag from '../file/SelectedTextDrag';
+import { TranslatedResult } from '@/types/translate';
 
 interface PdfMainViewProps {
   fileUrl: string;
@@ -26,6 +27,8 @@ interface PdfMainViewProps {
   onLoadSuccessFunc: ({ numPages }: { numPages: number }) => void;
   pageNumber: number;
   scale: number;
+  result: TranslatedResult | null;
+  onResult: (payload: TranslatedResult) => void;
 }
 
 export default function PdfMainView({
@@ -33,7 +36,9 @@ export default function PdfMainView({
   fileId,
   onLoadSuccessFunc,
   pageNumber,
-  scale
+  scale,
+  result,
+  onResult
 }: PdfMainViewProps) {
   const { data: highlight } = useGetHighlight(fileId);
   const { size: pdfSize, pageRef: pdfSizeRef, setSize } = useGetPdfViewSize();
@@ -65,7 +70,7 @@ export default function PdfMainView({
       size({
         apply({ availableHeight, elements }) {
           Object.assign(elements.floating.style, {
-            maxHeight: `${Math.max(availableHeight - 16, 90)}px` // 여백 16px, 최소 100px
+            maxHeight: `${Math.max(availableHeight - 16, 300)}px`
           });
         },
         padding: 8
@@ -166,6 +171,7 @@ export default function PdfMainView({
                 renderTextLayer={true}
                 renderAnnotationLayer={false}
                 onRenderSuccess={onPageRenderSuccess}
+                className="shadow-[0_8px_28px_rgba(0,0,0,0.09)]"
               />
               {pdfSize.width > 0 && (
                 <>
@@ -175,18 +181,16 @@ export default function PdfMainView({
                     pageHeight={pdfSize.height}
                   />
 
-                  {isOpenPopOver &&
-                    selectedText &&
-                    selectedRect &&
-                    wordPosition && (
-                      <SelectedTextDrag
-                        position={wordPosition.rects ?? []}
-                        pageWidth={pdfSize.width}
-                        pageHeight={pdfSize.height}
-                      />
-                    )}
+                  {selectedText && selectedRect && wordPosition && (
+                    <SelectedTextDrag
+                      position={wordPosition.rects ?? []}
+                      pageWidth={pdfSize.width}
+                      pageHeight={pdfSize.height}
+                    />
+                  )}
                 </>
               )}
+
               {isOpenPopOver && (
                 <TranslationPopOver
                   key={selectedText}
@@ -198,6 +202,8 @@ export default function PdfMainView({
                   floatingRef={refs.setFloating}
                   floatingStyles={floatingStyles}
                   getFloatingProps={getFloatingProps}
+                  result={result}
+                  onResult={onResult}
                 />
               )}
             </div>

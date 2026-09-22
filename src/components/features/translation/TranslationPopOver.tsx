@@ -1,45 +1,43 @@
 import { useTranslate } from '@/hooks/useTranslate';
-import { FloatingNode, Rect } from '@floating-ui/react';
+import { FloatingNode } from '@floating-ui/react';
 import React, { useState } from 'react';
 import LanguageList from './LanguageList';
 import { useTranslationStore } from '@/lib/store/useTranslationStore';
-import SaveWordForm from '../save-word/SaveWordForm';
 import { Button } from '@/components/ui/button';
-import { Languages } from 'lucide-react';
+import { CircleX, Languages, X } from 'lucide-react';
 import { Spinner } from '@/components/ui/spinner';
 import { ErrorClass } from '@/lib/error';
+import { TranslatedResult } from '@/types/translate';
+import { PositionWithPage } from '@/types/word';
 
 interface TranslationPopOverProps {
   nodeId: string | undefined;
   fileId: string;
   selectedText: string | null;
-  wordPosition: { page: number; rects: Rect[] } | null;
+  wordPosition: PositionWithPage | null;
   onClose: () => void;
   floatingRef: (node: HTMLElement | null) => void;
   floatingStyles: React.CSSProperties;
   getFloatingProps: (
     userProps?: React.HTMLProps<HTMLElement>
   ) => Record<string, unknown>;
+  result: TranslatedResult | null;
+  onResult: (payload: TranslatedResult) => void;
 }
 
 export default function TranslationPopOver({
   nodeId,
-  fileId,
   selectedText,
   wordPosition,
   onClose,
   floatingRef,
   floatingStyles,
-  getFloatingProps
+  getFloatingProps,
+  result,
+  onResult
 }: TranslationPopOverProps) {
   const { targetLang } = useTranslationStore();
-  const [result, setResult] = useState<{
-    translatedText: string;
-    detectedSourceLang: string;
-    forLang: string; // 어떤 targetLang에 관한 결과인지 저장
-  } | null>(null);
-  const { mutateAsync, isPending } = useTranslate();
-  const displayResult = result?.forLang === targetLang ? result : null;
+  const { mutateAsync, isPending: isTranslatePending } = useTranslate();
 
   const [isOpenLangList, setIsOpenLangList] = useState<boolean>(false);
   const { targetLangName } = useTranslationStore();
@@ -57,7 +55,7 @@ export default function TranslationPopOver({
     try {
       setError(null);
       const data = await mutateAsync({ sourceText: selectedText, targetLang });
-      setResult({ ...data, forLang: targetLang });
+      onResult({ ...data, forLang: targetLang, wordPosition: wordPosition });
     } catch (error) {
       if (error instanceof ErrorClass) {
         setError({ field: 'translate', message: error.message });
@@ -76,96 +74,81 @@ export default function TranslationPopOver({
         ref={floatingRef}
         style={floatingStyles}
         data-popover
-        className="bg-primary-foreground z-100 max-w-300 overflow-y-scroll rounded-lg"
+        className="bg-card border-line z-100 flex max-h-none max-w-[min(460px,100%)] min-w-70 flex-col items-center gap-2 rounded-lg border p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.3)]"
         {...getFloatingProps()}
         onClick={(e) => {
           e.stopPropagation();
           setIsOpenLangList(false);
         }}
       >
-        <div className="flex max-h-none w-88 flex-col gap-3 rounded-xl border border-neutral-200 p-2 dark:border-neutral-700 dark:bg-neutral-800">
-          <div className="flex h-full flex-1 flex-col gap-4 rounded-md border border-gray-300 bg-white p-2">
-            <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-2 text-neutral-500 dark:border-neutral-700 dark:bg-neutral-900">
-              {selectedText}
-            </div>
-
-            {/* 번역 언어 선택 */}
-            <div className="flex flex-col gap-1">
-              <LanguageList
-                isOpen={isOpenLangList}
-                setIsOpen={setIsOpenLangList}
-                query={query}
-                setQuery={setQuery}
-                setError={setError}
+        {/* 선택된 텍스트 영역 */}
+        <div className="flex w-full flex-col gap-1">
+          <div className="flex items-center justify-between">
+            <p className="text-muted ml-px w-full text-sm font-semibold">
+              선택된 부분
+            </p>
+            <button
+              onClick={onClose}
+              aria-label="파일 업로드 모달 닫기"
+              className="text-muted hover:text-deep cursor-pointer"
+            >
+              <X
+                size={18}
+                strokeWidth={1.7}
               />
-              {error?.field === 'lang' && (
-                <p className="ml-0.5 text-sm text-red-600">{error.message}</p>
-              )}
-            </div>
+            </button>
+          </div>
+          <div className="text-deep bg-surface max-h-12 w-full overflow-y-scroll rounded-lg px-2.5 py-3 dark:border-neutral-700 dark:bg-neutral-900">
+            {selectedText}
+          </div>
+        </div>
 
-            <div className="-mt-2 flex h-10 w-full flex-none items-center gap-1">
-              <Button
-                variant="ghost"
-                onClick={onClose}
-                className="h-full flex-1 cursor-pointer rounded-sm"
-                aria-label="번역 모달 닫기"
-              >
-                닫기
-              </Button>
-              <Button
-                disabled={isPending || !query || result?.forLang === targetLang}
-                onClick={handleSubmit}
-                className="flex h-full flex-4 cursor-pointer items-center gap-1 rounded-sm"
-                aria-label="번역하기"
-              >
-                {isPending ? (
-                  <>
-                    <Spinner />
-                    번역중
-                  </>
-                ) : (
-                  <>
-                    <Languages />
-                    번역하기
-                  </>
-                )}
-              </Button>
-            </div>
+        <div className="flex w-full items-center gap-1">
+          {/* 번역 언어 선택 */}
+          <div className="flex flex-1 flex-col gap-1">
+            <LanguageList
+              isOpen={isOpenLangList}
+              setIsOpen={setIsOpenLangList}
+              onChangeQuery={setQuery}
+              setError={setError}
+            />
+          </div>
+
+          <Button
+            disabled={
+              isTranslatePending ||
+              !query ||
+              result?.sourceText === selectedText
+            }
+            onClick={handleSubmit}
+            className="bg-secondary flex h-8.5 w-23 cursor-pointer items-center gap-1 rounded-lg font-semibold"
+            aria-label="번역하기"
+          >
+            {isTranslatePending ? (
+              <>
+                <Spinner />
+                번역중
+              </>
+            ) : (
+              <>
+                <Languages />
+                번역하기
+              </>
+            )}
+          </Button>
+        </div>
+
+        {error && (
+          <div className="bg-destructive/8 text-destructive flex w-full items-center gap-1 rounded-sm px-3 py-2 text-right text-sm">
+            <CircleX size={14} />
+            {error?.field === 'lang' && (
+              <p className="ml-0.5 text-sm text-red-600">{error.message}</p>
+            )}
             {error?.field === 'translate' && (
               <div className="ml-0.5 text-sm text-red-600">{error.message}</div>
             )}
           </div>
-
-          {displayResult && (
-            <>
-              <div className="flex min-h-16 flex-none flex-col gap-1 rounded-md border border-gray-300 bg-white p-2">
-                <div className="flex items-center gap-1 text-[12px] text-neutral-400">
-                  <span>번역 결과</span>
-                  <span>
-                    &#91;감지된 언어: {displayResult.detectedSourceLang}&#93;
-                  </span>
-                </div>
-                <span className="text-lg leading-snug font-medium text-neutral-900 dark:text-neutral-100">
-                  {displayResult.translatedText}
-                </span>
-                <div className="flex justify-end">
-                  {selectedText && wordPosition && (
-                    <SaveWordForm
-                      params={{
-                        fileId: fileId,
-                        sourceText: selectedText,
-                        sourceLang: displayResult.detectedSourceLang,
-                        translatedText: displayResult.translatedText,
-                        targetLang: displayResult.forLang,
-                        position: wordPosition
-                      }}
-                    />
-                  )}
-                </div>
-              </div>
-            </>
-          )}
-        </div>
+        )}
       </div>
     </FloatingNode>
   );

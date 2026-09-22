@@ -6,8 +6,11 @@ import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import PdfMainView from './PdfMainView';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Languages, Minus, Plus } from 'lucide-react';
 import { useZoomInOut } from '@/hooks/file/useZoomInOut';
+import { useTranslationStore } from '@/lib/store/useTranslationStore';
+import { TranslatedResult } from '@/types/translate';
+import TranslationResult from '../translation/TranslationResult';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -25,6 +28,16 @@ export default function PdfViewer({
   const [inputValue, setInputValue] = useState<string>('1');
   const [pageNumber, setPageNumber] = useState<number>(1);
   const { scale, zoomIn, zoomOut } = useZoomInOut();
+  const [panelOpen, setPanelOpen] = useState(false);
+
+  // 번역 결과
+  const { targetLang } = useTranslationStore();
+  const [result, setResult] = useState<TranslatedResult | null>(null);
+  const displayResult = result?.forLang === targetLang ? result : null;
+  const handleResult = (payload: TranslatedResult) => {
+    setResult(payload);
+    setPanelOpen(true);
+  };
 
   // 문서 렌더링 함수
   const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
@@ -121,36 +134,65 @@ export default function PdfViewer({
           >
             이동
           </Button>
+
+          {/* 번역 패널 버튼 */}
+          <Button
+            variant="outline"
+            onClick={() => setPanelOpen(!panelOpen)}
+            aria-label="번역 패널 열고 닫기"
+            className={`text-deep hover:border-accent hover:bg-surface cursor-pointer rounded-md ${panelOpen ? 'border-accent bg-accent/5 hover:text-deep hover:bg-accent/10' : 'hover:text-deep'}`}
+          >
+            <Languages />
+            번역
+          </Button>
         </div>
       </nav>
 
       {/* PDF 렌더링 영역 */}
-      <div className="relative flex min-h-0 w-full flex-1 flex-col bg-[#22251C]/80">
-        <PdfMainView
-          fileUrl={fileUrl}
-          fileId={fileId}
-          onLoadSuccessFunc={onDocumentLoadSuccess}
-          pageNumber={pageNumber}
-          scale={scale}
-        />
-      </div>
-      <div className="absolute right-9 bottom-9 z-10 flex flex-col gap-2">
-        <Button
-          aria-label="확대"
-          variant="outline"
-          className="cursor-pointer rounded-none"
-          onClick={zoomIn}
-        >
-          <Plus />
-        </Button>
-        <Button
-          aria-label="축소"
-          variant="outline"
-          className="cursor-pointer rounded-none"
-          onClick={zoomOut}
-        >
-          <Minus />
-        </Button>
+      <div className="flex min-h-0 w-full flex-1 overflow-hidden">
+        <div className="relative flex min-h-0 w-full flex-1 flex-col bg-[#22251C]/80">
+          <PdfMainView
+            fileUrl={fileUrl}
+            fileId={fileId}
+            onLoadSuccessFunc={onDocumentLoadSuccess}
+            pageNumber={pageNumber}
+            scale={scale}
+            result={result}
+            onResult={handleResult}
+          />
+          <div className="absolute right-9 bottom-9 z-10 flex flex-col">
+            <Button
+              aria-label="확대"
+              variant="outline"
+              className="text-deep box-border h-9.5 w-9.5 cursor-pointer rounded-none rounded-t-lg border-b-0 active:not-aria-[haspopup]:translate-y-0"
+              onClick={zoomIn}
+            >
+              <Plus />
+            </Button>
+            <Button
+              aria-label="축소"
+              variant="outline"
+              className="text-deep box-border h-9.5 w-9.5 cursor-pointer rounded-none rounded-b-lg active:not-aria-[haspopup]:translate-y-0"
+              onClick={zoomOut}
+            >
+              <Minus />
+            </Button>
+          </div>
+        </div>
+
+        {panelOpen && (
+          <>
+            <div
+              className="fixed inset-0 z-100 bg-black/40 md:hidden"
+              onClick={() => setPanelOpen(false)}
+            />
+            <TranslationResult
+              fileId={fileId}
+              result={displayResult}
+              onClose={setPanelOpen}
+            />
+          </>
+        )}
       </div>
     </div>
   );
