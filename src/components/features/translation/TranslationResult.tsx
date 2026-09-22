@@ -85,7 +85,7 @@ export default function TranslationResult({
         <>
           <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4">
             {/* 원문 */}
-            <div className="mb-8 flex items-start justify-between pt-4 text-sm text-neutral-400">
+            <div className="mb-6 flex items-start justify-between pt-4 text-sm text-neutral-400">
               <div className="text-muted mr-2.75">{result.sourceText}</div>
               <Tag item={`${result.detectedSourceLang} → ${result.forLang}`} />
             </div>

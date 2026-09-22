@@ -36,8 +36,8 @@ export default function FileListView() {
 
   return (
     <div className="bg-background flex h-full min-h-0 w-full flex-col gap-4">
-      <div className="mx-auto flex w-full max-w-230 flex-none flex-col gap-4 px-8 pt-7">
-        <div className="flex justify-between">
+      <div className="mx-auto flex w-full max-w-230 flex-none flex-col gap-6 px-8 pt-7">
+        <div className="flex items-end justify-between">
           <div className="flex w-full flex-1 flex-col gap-1">
             <p className="text-deep font-serif text-[27px] font-semibold">
               저장된 파일
