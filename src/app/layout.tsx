@@ -2,7 +2,12 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { pretendard } from '../lib/fonts';
 import Providers from './providers';
-import { Geist, Geist_Mono, Noto_Serif_KR } from 'next/font/google';
+import {
+  Geist,
+  Geist_Mono,
+  IBM_Plex_Mono,
+  Noto_Serif_KR
+} from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -16,6 +21,11 @@ const notoSerif = Noto_Serif_KR({
   subsets: ['latin'],
   weight: ['400', '700'],
   variable: '--font-serif'
+});
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-mono'
 });
 
 export const metadata: Metadata = {
@@ -38,7 +48,8 @@ export default function RootLayout({
         'font-sans',
         geist.variable,
         geistMono.variable,
-        notoSerif.variable
+        notoSerif.variable,
+        ibmPlexMono.variable
       )}
     >
       <body className="h-dvh w-screen overflow-hidden">
