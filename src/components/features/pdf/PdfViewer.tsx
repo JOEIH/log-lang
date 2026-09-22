@@ -150,7 +150,7 @@ export default function PdfViewer({
 
       {/* PDF 렌더링 영역 */}
       <div className="flex min-h-0 w-full flex-1 overflow-hidden">
-        <div className="relative flex min-h-0 w-full flex-1 flex-col bg-[#22251C]/80">
+        <div className="relative flex min-h-0 w-full min-w-0 flex-1 flex-col bg-[#22251C]/80">
           <PdfMainView
             fileUrl={fileUrl}
             fileId={fileId}
@@ -164,7 +164,7 @@ export default function PdfViewer({
             <Button
               aria-label="확대"
               variant="outline"
-              className="text-deep box-border h-9.5 w-9.5 cursor-pointer rounded-none rounded-t-lg border-b-0 active:not-aria-[haspopup]:translate-y-0"
+              className="bg-card box-border h-9.5 w-9.5 cursor-pointer rounded-none rounded-t-lg border-b-0 active:not-aria-[haspopup]:translate-y-0"
               onClick={zoomIn}
             >
               <Plus />
@@ -172,7 +172,7 @@ export default function PdfViewer({
             <Button
               aria-label="축소"
               variant="outline"
-              className="text-deep box-border h-9.5 w-9.5 cursor-pointer rounded-none rounded-b-lg active:not-aria-[haspopup]:translate-y-0"
+              className="bg-card box-border h-9.5 w-9.5 cursor-pointer rounded-none rounded-b-lg active:not-aria-[haspopup]:translate-y-0"
               onClick={zoomOut}
             >
               <Minus />
