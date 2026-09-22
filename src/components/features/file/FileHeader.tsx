@@ -26,11 +26,17 @@ export default function FileHeader({ fileId }: { fileId: string }) {
         <ArrowLeft size={24} />
       </Button>
 
-      <p className="-ml-0.5 w-full truncate font-serif text-[17px]">
-        {file.fileName}
-      </p>
+      <p className="-ml-0.5 w-full truncate text-[17px]">{file.fileName}</p>
 
       <div className="flex items-center gap-1">
+        <Button
+          variant="link"
+          aria-label="파일 목록 페이지로 이동"
+          onClick={() => router.push('/documents')}
+          className="hover:text-deep cursor-pointer text-gray-500"
+        >
+          파일 목록으로
+        </Button>
         <Button
           variant="outline"
           disabled={!noteId}
