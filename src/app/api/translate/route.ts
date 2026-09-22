@@ -127,6 +127,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       {
+        sourceText: text,
         translatedText,
         detectedSourceLang
       },
