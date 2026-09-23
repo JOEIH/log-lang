@@ -21,7 +21,7 @@ export default function HomeFiles() {
 
       <div className="flex h-full items-center gap-3.5">
         {files.length > 0 ? (
-          <>
+          <div className="flex h-full min-w-0 flex-1 gap-3.5 overflow-x-auto py-3">
             <button
               aria-label="새 파일 추가"
               className="hover:text-accent hover:border-accent text-muted border-line flex h-53.5 w-40 flex-none cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed p-8 font-medium"
@@ -34,15 +34,13 @@ export default function HomeFiles() {
               파일 추가
             </button>
 
-            <div className="flex h-full min-w-0 flex-1 gap-3.5 overflow-x-auto py-3">
-              {files.map((file) => (
-                <HomeFileItem
-                  key={file.fileId}
-                  file={file}
-                />
-              ))}
-            </div>
-          </>
+            {files.map((file) => (
+              <HomeFileItem
+                key={file.fileId}
+                file={file}
+              />
+            ))}
+          </div>
         ) : (
           <div className="bg-surface border-line flex w-full items-center gap-5.5 rounded-lg border-[1.5px] border-dashed px-8 py-7.5">
             <div className="border-line bg-card text-muted flex h-16.5 w-13.5 items-end justify-center rounded-lg border p-2.25 font-mono text-xs">
