@@ -1,4 +1,9 @@
-import { NoteDetail, NoteList, OverviewNote } from '@/types/note';
+import {
+  NoteDetail,
+  NoteList,
+  OverviewNote,
+  RowNoteListData
+} from '@/types/note';
 import { createServerSupabaseClient } from '../../server';
 import { toCamelKey } from '@/lib/utils/toCamelCase';
 import { ErrorClass } from '@/lib/error';
@@ -19,7 +24,7 @@ export async function getAllNotes(cursor: Cursor | null): Promise<NoteList> {
   let query = supabase
     .from('notes')
     .select(
-      'id, title, created_at, updated_at',
+      'id, title, created_at, updated_at, vocabCount:user_vocabs(count)',
       isFirstPage ? { count: 'exact' } : undefined
     )
     .eq('user_id', user.id)
@@ -40,7 +45,15 @@ export async function getAllNotes(cursor: Cursor | null): Promise<NoteList> {
     throw new ErrorClass('노트 조회에 실패했습니다.');
   }
 
-  return { notes: toCamelKey(data) ?? [], totalCount: count ?? 0 };
+  const notesData = (toCamelKey(data) ?? []) as RowNoteListData[];
+
+  return {
+    notes: notesData.map((note) => ({
+      ...note,
+      vocabCount: note.vocabCount?.[0]?.count ?? 0
+    })),
+    totalCount: count ?? 0
+  };
 }
 
 // 노트 상세 조회
