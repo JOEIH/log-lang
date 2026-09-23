@@ -2,15 +2,13 @@
 
 import { useMemo, useState } from 'react';
 import { useGetAllFile } from '@/hooks/file/useGetAllFile';
-import { Button } from '@/components/ui/button';
-import { Grid2x2, Rows3 } from 'lucide-react';
 import { usePagination } from '@/hooks/usePagination';
 import AddFileButton from './AddFileButton';
 import { getExpireSoon } from '@/lib/utils/date';
 import FileListRowView from './FileListRowView';
 import FileListGridView from './FileListGridView';
 import { Spinner } from '@/components/ui/spinner';
-import { cn } from '@/lib/utils';
+import ViewToggle, { ViewMode } from '@/components/common/ViewToggle';
 
 export default function FileListView() {
   const {
@@ -26,7 +24,7 @@ export default function FileListView() {
     isFetchingNextPage,
     isFetchNextPageError
   });
-  const [view, setView] = useState<'list' | 'grid'>('list');
+  const [view, setView] = useState<ViewMode>('list');
   const expireSoonCount = useMemo(() => {
     const soon = data.files.filter((item) =>
       getExpireSoon(item.expiresAt ?? '')
@@ -52,43 +50,12 @@ export default function FileListView() {
           </div>
         </div>
 
-        <nav className="bg-surface border-line flex w-fit gap-1 self-end rounded-lg border p-1">
+        <nav className="flex w-full justify-end">
           {/* 추후 정렬 기능 추가 */}
-          <Button
-            variant="ghost"
-            onClick={() => setView('list')}
-            aria-pressed={view === 'list'}
-            className={cn(
-              'flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-[13px] transition-colors',
-              view === 'list'
-                ? 'bg-card text-deep hover:bg-card font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
-                : 'text-mute hover:text-ink font-normal hover:bg-transparent'
-            )}
-          >
-            <Rows3
-              size={16}
-              strokeWidth={1.8}
-            />
-            행 보기
-          </Button>
-
-          <Button
-            variant="ghost"
-            onClick={() => setView('grid')}
-            aria-pressed={view === 'grid'}
-            className={cn(
-              'flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-[13px] transition-colors',
-              view === 'grid'
-                ? 'bg-card text-deep hover:bg-card font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
-                : 'text-mute hover:text-ink font-normal hover:bg-transparent'
-            )}
-          >
-            <Grid2x2
-              size={16}
-              strokeWidth={1.8}
-            />
-            그리드 보기
-          </Button>
+          <ViewToggle
+            view={view}
+            onViewToggle={setView}
+          />
         </nav>
       </div>
 
