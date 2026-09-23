@@ -5,20 +5,28 @@ import NoteActionMenu from './NoteActionMenu';
 
 export default function NoteListRowItem({ note }: { note: OverviewNote }) {
   return (
-    <div className="hover:bg-surface relative box-border flex w-full items-center gap-2 rounded-full border border-transparent px-4 py-2 transition-colors">
+    <div className="border-line hover:bg-surface relative col-span-full grid cursor-pointer grid-cols-subgrid items-center gap-2.5 border-b px-4.5 py-3.5">
       <Link
         href={`/notes/${note.id}`}
         className="absolute inset-0"
         aria-label={note.title}
       />
 
-      <p className="flex-1">{note.title}</p>
-      <p className="text-sm text-gray-400">{formatDate(note.createdAt)}</p>
+      <p className="min-w-0 truncate">{note.title}</p>
+      <p className="text-muted min-w-0 justify-self-center truncate font-mono text-sm">
+        {note.vocabCount}
+      </p>
+      <p className="text-muted min-w-0 justify-self-center font-mono text-sm">
+        {formatDate(note.updatedAt)}
+      </p>
 
-      <div className="relative z-10 ml-2">
+      <div className="relative z-10 min-w-0">
         <NoteActionMenu
           noteName={note.title}
           noteId={note.id}
+          buttonVariant="hover"
+          btnCustom="px-2 py-1"
+          btnSize="sm"
         />
       </div>
     </div>
