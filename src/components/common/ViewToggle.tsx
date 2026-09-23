@@ -20,7 +20,11 @@ export default function ViewToggle({
   onViewToggle: (view: ViewMode) => void;
 }) {
   return (
-    <div className="bg-surface border-line flex w-fit gap-1 rounded-lg border p-1">
+    <div
+      className="bg-surface border-line flex w-fit gap-1 rounded-lg border p-1"
+      role="group"
+      aria-label="보기 방식"
+    >
       {VIEW_OPTIONS.map(({ value, label, Icon }) => {
         const isActive = view === value;
         return (
@@ -39,6 +43,7 @@ export default function ViewToggle({
             <Icon
               size={16}
               strokeWidth={1.8}
+              aria-hidden
             />
             {label}
           </Button>
