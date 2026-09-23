@@ -1,13 +1,11 @@
-import { NoteDetail, OverviewNote } from '@/types/note';
+import { NoteDetail, NoteList, OverviewNote } from '@/types/note';
 import { createBrowserSupabaseClient } from '../../client';
 import { ErrorClass } from '@/lib/error';
 import { toCamelKey } from '@/lib/utils/toCamelCase';
 import { Cursor } from '@/types/common';
 
 // 노트 전체 조회
-export async function getAllNotes(
-  cursor: Cursor | null
-): Promise<OverviewNote[]> {
+export async function getAllNotes(cursor: Cursor | null): Promise<NoteList> {
   const supabase = createBrowserSupabaseClient();
   const {
     data: { user }
@@ -15,9 +13,14 @@ export async function getAllNotes(
 
   if (!user) throw new ErrorClass('로그인이 필요합니다.');
 
+  const isFirstPage = !cursor;
+
   let query = supabase
     .from('notes')
-    .select('id, title, created_at, updated_at')
+    .select(
+      'id, title, created_at, updated_at',
+      isFirstPage ? { count: 'exact' } : undefined
+    )
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
@@ -29,14 +32,14 @@ export async function getAllNotes(
     );
   }
 
-  const { data, error } = await query;
+  const { data, error, count } = await query;
 
   if (error) {
     console.error('❌ 노트 조회 실패: ', error);
     throw new ErrorClass('노트 조회에 실패했습니다.');
   }
 
-  return toCamelKey(data) ?? [];
+  return { notes: toCamelKey(data) ?? [], totalCount: count ?? 0 };
 }
 
 // 노트 삭제

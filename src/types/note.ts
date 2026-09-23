@@ -14,3 +14,8 @@ export interface NoteDetail {
   note: NoteDetailType;
   vocabs: NoteVocab[];
 }
+
+export interface NoteList {
+  notes: OverviewNote[];
+  totalCount: number;
+}
