@@ -15,10 +15,11 @@ export default function NoteListRowItem({ note }: { note: OverviewNote }) {
 
       <div className="flex flex-col justify-center gap-1">
         <p className="min-w-0 truncate">{note.title}</p>
-        <div className="text-muted flex items-center gap-1 text-sm md:hidden">
-          <div>
-            단어 <span className="font-medium">{note.vocabCount} ·</span>
-          </div>
+        <div className="text-muted flex items-center gap-1.5 text-sm md:hidden">
+          <span>
+            단어 <span className="font-medium">{note.vocabCount}</span>
+          </span>
+          <span>·</span>
           <span>{formattedUpdatedAt} 수정</span>
         </div>
       </div>
