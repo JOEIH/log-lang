@@ -14,14 +14,15 @@ import { cn } from '@/lib/utils';
 export default function NoteDetailView({ noteId }: { noteId: string }) {
   const { data: note } = useGetNoteDetail(noteId);
   const router = useRouter();
-  const scrollRef = useRef(null);
-  const titleRef = useRef(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
   const [showTitle, setShowTitle] = useState(false);
 
   useEffect(() => {
     const target = titleRef.current;
     if (!target) return;
     const io = new IntersectionObserver(
+      // titleRef가 스크롤 영역 밖으로 벗어나면 nav에 타이틀 표시
       ([entry]) => setShowTitle(!entry.isIntersecting),
       { root: scrollRef.current, threshold: 0 }
     );
