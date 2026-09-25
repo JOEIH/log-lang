@@ -4,6 +4,7 @@ import Link from 'next/link';
 import NoteActionMenu from './NoteActionMenu';
 
 export default function NoteListRowItem({ note }: { note: OverviewNote }) {
+  const formattedUpdatedAt = formatDate(note.updatedAt);
   return (
     <div className="border-line hover:bg-surface relative col-span-full grid cursor-pointer grid-cols-subgrid items-center gap-2.5 border-b px-4.5 py-3.5">
       <Link
@@ -12,15 +13,24 @@ export default function NoteListRowItem({ note }: { note: OverviewNote }) {
         aria-label={note.title}
       />
 
-      <p className="min-w-0 truncate">{note.title}</p>
-      <p className="text-muted min-w-0 justify-self-center truncate font-mono text-sm">
+      <div className="flex flex-col justify-center gap-1">
+        <p className="min-w-0 truncate">{note.title}</p>
+        <div className="text-muted flex items-center gap-1 text-sm md:hidden">
+          <div>
+            단어 <span className="font-medium">{note.vocabCount} ·</span>
+          </div>
+          <span>{formattedUpdatedAt} 수정</span>
+        </div>
+      </div>
+
+      <p className="text-muted hidden min-w-0 justify-self-center truncate font-mono text-sm md:block">
         {note.vocabCount}
       </p>
-      <p className="text-muted min-w-0 justify-self-center font-mono text-sm">
-        {formatDate(note.updatedAt)}
+      <p className="text-muted hidden min-w-0 justify-self-center font-mono text-sm md:block">
+        {formattedUpdatedAt}
       </p>
 
-      <div className="relative z-10 min-w-0">
+      <div className="relative z-10 min-w-0 self-start md:self-center">
         <NoteActionMenu
           noteName={note.title}
           noteId={note.id}
