@@ -12,7 +12,7 @@ export default function HomeVocabItem({ vocab }: { vocab: HomeVocabItemType }) {
       <div className="flex w-full flex-col gap-2 px-4">
         <div className="flex w-full items-center justify-between">
           <span className="bg-surface text-muted rounded-full px-1.5 py-0.5 text-xs">
-            {vocab.sourceLang ?? 'UNKNOWN'} &rarr; {vocab.targetLang}
+            {vocab.sourceLang ?? '??'} → {vocab.targetLang}
           </span>
           <div
             className={`h-2 w-2 rounded-full ${vocab.isKnow ? 'bg-green-600' : 'bg-destructive'}`}
