@@ -49,7 +49,7 @@ export default function NoteHeader({ note }: { note: NoteDetailType }) {
               <Button
                 variant="link"
                 disabled={!note.fileId}
-                className="text-ink hover:text-deep hover:bg-surface h-7 w-fit cursor-pointer gap-1 px-2 max-sm:-ml-2 sm:-ml-2"
+                className="text-ink hover:text-accent h-7.5x w-fit cursor-pointer gap-0 pr-0.75 pl-2 max-sm:-ml-2 sm:-ml-2"
                 onClick={() => router.push(`/documents/${note.fileId}`)}
                 aria-label="파일로 이동"
               >
