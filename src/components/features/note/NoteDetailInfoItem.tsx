@@ -6,9 +6,9 @@ export default function NoteDetailInfoItem({
   value: string | number;
 }) {
   return (
-    <div className="flex gap-2 text-sm">
-      <span className="text-muted">{label}</span>
-      <span className="text-ink">{value}</span>
+    <div className="flex items-center gap-2 text-sm">
+      <span className="text-muted min-w-0">{label}</span>
+      <span className="text-ink m-0">{value}</span>
     </div>
   );
 }
