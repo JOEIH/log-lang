@@ -31,7 +31,7 @@ export default function FileListRowItem({ file }: { file: FileItem }) {
         {formattedCreatedAt}
       </p>
 
-      <div className="relative z-10 min-w-0">
+      <div className="relative z-10 min-w-0 self-start md:self-center">
         <FileActionMenu
           fileName={file.fileName}
           fileId={file.fileId}
