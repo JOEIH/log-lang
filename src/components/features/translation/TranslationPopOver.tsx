@@ -54,8 +54,16 @@ export default function TranslationPopOver({
 
     try {
       setError(null);
-      const data = await mutateAsync({ sourceText: selectedText, targetLang });
-      onResult({ ...data, forLang: targetLang, wordPosition: wordPosition });
+      const data: TranslatedResult = await mutateAsync({
+        sourceText: selectedText,
+        targetLang
+      });
+      onResult({
+        ...data,
+        sourceText: data.sourceText ?? selectedText,
+        forLang: targetLang,
+        wordPosition: wordPosition
+      });
     } catch (error) {
       if (error instanceof ErrorClass) {
         setError({ field: 'translate', message: error.message });

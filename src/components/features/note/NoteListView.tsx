@@ -1,13 +1,12 @@
 'use client';
 
-import NoteListRowItem from './NoteListRowItem';
-import NoteListGridItem from './NoteListGridItem';
 import { useState } from 'react';
 import { useGetAllNotes } from '@/hooks/note/useGetAllNotes';
 import { usePagination } from '@/hooks/usePagination';
-import { Button } from '@/components/ui/button';
-import { Grid2x2, Rows3 } from 'lucide-react';
 import { SpinnerCustom } from '@/components/common/SpinnerCustom';
+import ViewToggle, { ViewMode } from '@/components/common/ViewToggle';
+import NoteListRowView from './NoteListRowView';
+import NoteListGridView from './NoteListGridView';
 
 export default function NoteListView() {
   const {
@@ -23,75 +22,65 @@ export default function NoteListView() {
     isFetchingNextPage,
     isFetchNextPageError
   });
+  const [view, setView] = useState<ViewMode>('list');
 
-  const [view, setView] = useState<'list' | 'grid'>('list');
   return (
-    <div className="flex h-full w-full flex-col gap-4 pt-9">
-      <p className="text-[26px]">노트</p>
-      <nav className="flex w-full justify-end gap-1">
-        <Button
-          variant="ghost"
-          onClick={() => setView('list')}
-          className="cursor-pointer"
-        >
-          <Rows3 size={18} /> 행 보기
-        </Button>
-        <Button
-          variant="ghost"
-          onClick={() => setView('grid')}
-          className="cursor-pointer"
-        >
-          <Grid2x2 size={18} />
-          그리드 보기
-        </Button>
-      </nav>
-
-      <div className="min-h-0 flex-1 overflow-y-scroll pb-18">
-        {data.length === 0 ? (
-          <div>파일을 업로드해보세요!</div>
-        ) : view === 'list' ? (
-          <div className="flex flex-col gap-2">
-            {data.map((item) => (
-              <NoteListRowItem
-                key={item.id}
-                note={item}
-              />
-            ))}
+    <div className="flex h-full min-h-0 w-full flex-col gap-4">
+      <div className="mx-auto flex w-full max-w-230 flex-none flex-col gap-6 px-8 pt-7">
+        <div className="flex items-end justify-between">
+          <div className="flex w-full flex-1 flex-col gap-1">
+            <p className="text-deep font-serif text-[27px] font-semibold">
+              노트
+            </p>
+            <p className="text-muted text-sm">{data.totalCount}개 노트</p>
           </div>
-        ) : (
-          <div className="grid grid-cols-4 gap-2">
-            {data.map((item) => (
-              <NoteListGridItem
-                key={item.id}
-                note={item}
-              />
-            ))}
-          </div>
-        )}
+        </div>
 
-        {hasNextPage && (
-          <>
-            {isFetchNextPageError && (
-              <div className="flex w-full flex-col items-center justify-center gap-2 py-5">
-                <p className="text-brand-gray-600">노트 추가 조회 실패</p>
-                <button
-                  onClick={() => fetchNextPage()}
-                  className="bg-tag-red-text text-brand-gray-0 text-typo-description cursor-pointer rounded-sm px-4 py-2"
+        <nav className="flex w-full justify-end">
+          {/* 추후 정렬 기능 추가 */}
+          <ViewToggle
+            view={view}
+            onViewToggle={setView}
+          />
+        </nav>
+      </div>
+
+      <div className="mx-auto w-full max-w-230 px-8 py-1">
+        <hr className="bg-line h-px border-transparent" />
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-y-scroll">
+        <div className="mx-auto w-full max-w-230 px-8 pb-18">
+          {view === 'list' ? (
+            <NoteListRowView data={data.notes} />
+          ) : (
+            <NoteListGridView data={data.notes} />
+          )}
+
+          {hasNextPage && (
+            <>
+              {isFetchNextPageError && (
+                <div className="flex w-full flex-col items-center justify-center gap-2 py-5">
+                  <p className="text-brand-gray-600">노트 추가 조회 실패</p>
+                  <button
+                    onClick={() => fetchNextPage()}
+                    className="bg-tag-red-text text-brand-gray-0 text-typo-description cursor-pointer rounded-sm px-4 py-2"
+                  >
+                    다시 시도하기
+                  </button>
+                </div>
+              )}
+              {!isFetchNextPageError && (
+                <div
+                  ref={observerTargetRef}
+                  className="h-32"
                 >
-                  다시 시도하기
-                </button>
-              </div>
-            )}
-            {!isFetchNextPageError && (
-              <div
-                ref={observerTargetRef}
-                className="h-32"
-              >
-                {isFetchingNextPage && <SpinnerCustom />}
-              </div>
-            )}
-          </>
-        )}
+                  {isFetchingNextPage && <SpinnerCustom />}
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

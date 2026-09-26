@@ -1,13 +1,16 @@
-import { NoteDetail, OverviewNote } from '@/types/note';
+import {
+  NoteDetail,
+  NoteList,
+  OverviewNote,
+  RawNoteListData
+} from '@/types/note';
 import { createServerSupabaseClient } from '../../server';
 import { toCamelKey } from '@/lib/utils/toCamelCase';
 import { ErrorClass } from '@/lib/error';
 import { Cursor } from '@/types/common';
 
 // 노트 전체 조회
-export async function getAllNotes(
-  cursor: Cursor | null
-): Promise<OverviewNote[]> {
+export async function getAllNotes(cursor: Cursor | null): Promise<NoteList> {
   const supabase = await createServerSupabaseClient();
   const {
     data: { user }
@@ -15,9 +18,15 @@ export async function getAllNotes(
 
   if (!user) throw new ErrorClass('로그인이 필요합니다.');
 
+  // 커서가 없는 첫 페이지에서만 총 개수 조회
+  const isFirstPage = !cursor;
+
   let query = supabase
     .from('notes')
-    .select('id, title, created_at, updated_at')
+    .select(
+      'id, title, created_at, updated_at, vocabCount:user_vocabs(count)',
+      isFirstPage ? { count: 'exact' } : undefined
+    )
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
@@ -29,14 +38,22 @@ export async function getAllNotes(
     );
   }
 
-  const { data, error } = await query;
+  const { data, error, count } = await query;
 
   if (error) {
     console.error('❌ 노트 조회 실패: ', error);
     throw new ErrorClass('노트 조회에 실패했습니다.');
   }
 
-  return toCamelKey(data) ?? [];
+  const notesData = (toCamelKey(data) ?? []) as RawNoteListData[];
+
+  return {
+    notes: notesData.map((note) => ({
+      ...note,
+      vocabCount: note.vocabCount?.[0]?.count ?? 0
+    })),
+    totalCount: count ?? 0
+  };
 }
 
 // 노트 상세 조회
