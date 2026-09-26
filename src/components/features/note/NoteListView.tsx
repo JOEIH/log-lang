@@ -29,7 +29,7 @@ export default function NoteListView() {
 
   return (
     <div className="flex h-full min-h-0 w-full flex-col gap-4">
-      <div className="mx-auto flex w-full max-w-230 flex-none flex-col gap-6 px-8 pt-7">
+      <div className="mx-auto flex w-full max-w-230 flex-none flex-col gap-6 px-6 pt-7">
         <div className="flex items-end justify-between">
           <div className="flex w-full flex-1 flex-col gap-1">
             <p className="text-deep font-serif text-[27px] font-semibold">
@@ -48,12 +48,12 @@ export default function NoteListView() {
         </nav>
       </div>
 
-      <div className="mx-auto w-full max-w-230 px-8 py-1">
+      <div className="mx-auto w-full max-w-230 px-6 py-1">
         <hr className="bg-line h-px border-transparent" />
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-scroll">
-        <div className="mx-auto w-full max-w-230 px-8 pb-18">
+        <div className="mx-auto w-full max-w-230 px-6 pb-18">
           {data.notes.length === 0 ? (
             <EmptyList
               icon={<Notebook size={20} />}
