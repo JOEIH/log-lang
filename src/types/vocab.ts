@@ -11,3 +11,8 @@ export interface Vocab {
 }
 
 export type HomeVocabItemType = Omit<Vocab, 'fileId' | 'noteId'>;
+
+export interface VocabList {
+  vocabs: Vocab[];
+  totalCount: number;
+}
