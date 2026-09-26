@@ -18,7 +18,7 @@ export async function getVocabs(cursor: Cursor | null): Promise<VocabList> {
   let query = supabase
     .from('user_vocabs')
     .select(
-      'id, file_id, source_text, translated_text, target_lang, created_at, note_id, is_know',
+      'id, file_id, source_text, source_lang, translated_text, target_lang, created_at, note_id, is_know',
       isFirstPage ? { count: 'exact' } : undefined
     )
     .eq('user_id', user.id)
