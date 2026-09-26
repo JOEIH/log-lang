@@ -12,7 +12,7 @@ export default function EmptyList({
   bottomContent
 }: EmptyListProps) {
   return (
-    <div className="border-line bg-card flex flex-col items-center gap-2 rounded-xl border border-dashed px-5 pt-20 pb-22">
+    <div className="border-line bg-card flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-5 py-20">
       <div className="bg-surface text-muted mb-2 flex items-center justify-center rounded-lg p-3">
         {icon}
       </div>

@@ -7,6 +7,9 @@ import { SpinnerCustom } from '@/components/common/SpinnerCustom';
 import ViewToggle, { ViewMode } from '@/components/common/ViewToggle';
 import NoteListRowView from './NoteListRowView';
 import NoteListGridView from './NoteListGridView';
+import EmptyList from '@/components/common/EmptyList';
+import { Notebook } from 'lucide-react';
+import Link from 'next/link';
 
 export default function NoteListView() {
   const {
@@ -51,7 +54,23 @@ export default function NoteListView() {
 
       <div className="min-h-0 flex-1 overflow-y-scroll">
         <div className="mx-auto w-full max-w-230 px-8 pb-18">
-          {view === 'list' ? (
+          {data.notes.length === 0 ? (
+            <EmptyList
+              icon={<Notebook size={20} />}
+              title="아직 생성된 노트가 없어요"
+              description={
+                '파일에서 문장을 드래그해 번역한 후\n노트에 저장 옵션을 선택하면 파일과 연결된 노트가 생성됩니다.'
+              }
+              bottomContent={
+                <Link
+                  href={'/documents'}
+                  className="text-background bg-deep hover:bg-deep/80 block cursor-pointer rounded-lg px-2.5 py-3.5 text-sm font-semibold"
+                >
+                  파일 페이지로 이동
+                </Link>
+              }
+            />
+          ) : view === 'list' ? (
             <NoteListRowView data={data.notes} />
           ) : (
             <NoteListGridView data={data.notes} />

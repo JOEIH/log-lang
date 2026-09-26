@@ -9,6 +9,8 @@ import FileListRowView from './FileListRowView';
 import FileListGridView from './FileListGridView';
 import { Spinner } from '@/components/ui/spinner';
 import ViewToggle, { ViewMode } from '@/components/common/ViewToggle';
+import { File } from 'lucide-react';
+import EmptyList from '@/components/common/EmptyList';
 
 export default function FileListView() {
   const {
@@ -65,7 +67,16 @@ export default function FileListView() {
 
       <div className="min-h-0 flex-1 overflow-y-scroll">
         <div className="mx-auto w-full max-w-230 px-8 pb-18">
-          {view === 'list' ? (
+          {data.files.length === 0 ? (
+            <EmptyList
+              icon={<File size={20} />}
+              title="아직 저장한 파일이 없어요"
+              description={
+                'PDF 파일에서 모르는 문장을 드래그하고 원하는 언어로 번역할 수 있어요.\n10MB 이하의 PDF 파일을 지원해요.'
+              }
+              bottomContent={<AddFileButton />}
+            />
+          ) : view === 'list' ? (
             <FileListRowView data={data.files} />
           ) : (
             <FileListGridView data={data.files} />
