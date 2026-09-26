@@ -27,7 +27,6 @@ interface PdfMainViewProps {
   onLoadSuccessFunc: ({ numPages }: { numPages: number }) => void;
   pageNumber: number;
   scale: number;
-  result: TranslatedResult | null;
   onResult: (payload: TranslatedResult) => void;
 }
 
@@ -37,7 +36,6 @@ export default function PdfMainView({
   onLoadSuccessFunc,
   pageNumber,
   scale,
-  result,
   onResult
 }: PdfMainViewProps) {
   const { data: highlight } = useGetHighlight(fileId);
@@ -202,7 +200,6 @@ export default function PdfMainView({
                   floatingRef={refs.setFloating}
                   floatingStyles={floatingStyles}
                   getFloatingProps={getFloatingProps}
-                  result={result}
                   onResult={onResult}
                 />
               )}

@@ -21,7 +21,6 @@ interface TranslationPopOverProps {
   getFloatingProps: (
     userProps?: React.HTMLProps<HTMLElement>
   ) => Record<string, unknown>;
-  result: TranslatedResult | null;
   onResult: (payload: TranslatedResult) => void;
 }
 
@@ -33,7 +32,6 @@ export default function TranslationPopOver({
   floatingRef,
   floatingStyles,
   getFloatingProps,
-  result,
   onResult
 }: TranslationPopOverProps) {
   const { targetLang } = useTranslationStore();
@@ -123,11 +121,7 @@ export default function TranslationPopOver({
           </div>
 
           <Button
-            disabled={
-              isTranslatePending ||
-              !query ||
-              result?.sourceText === selectedText
-            }
+            disabled={isTranslatePending || !query}
             onClick={handleSubmit}
             className="bg-secondary flex h-8.5 w-23 cursor-pointer items-center gap-1 rounded-lg font-semibold"
             aria-label="번역하기"
