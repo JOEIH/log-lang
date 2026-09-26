@@ -19,10 +19,12 @@ export const useConfirmDeleteVocab = (icon: ReactNode) => {
         type: 'confirm',
         props: {
           icon,
+          title: '단어 삭제',
           description:
             '이 단어는 여러 위치에 저장되어 있습니다.\n단어를 삭제하면 모든 파일에서 해당 단어가 삭제됩니다.\n정말 삭제하시겠어요?',
           confirmButtonText: '삭제',
           confirmButtonPendingText: '삭제중...',
+          confirmButtonVariant: 'destructive',
           onConfirmAction: async () => {
             await deleteVocab(vocabId);
           },
