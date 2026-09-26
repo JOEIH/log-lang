@@ -2,7 +2,7 @@ import {
   NoteDetail,
   NoteList,
   OverviewNote,
-  RowNoteListData
+  RawNoteListData
 } from '@/types/note';
 import { createBrowserSupabaseClient } from '../../client';
 import { ErrorClass } from '@/lib/error';
@@ -44,7 +44,7 @@ export async function getAllNotes(cursor: Cursor | null): Promise<NoteList> {
     throw new ErrorClass('노트 조회에 실패했습니다.');
   }
 
-  const notesData = (toCamelKey(data) ?? []) as RowNoteListData[];
+  const notesData = (toCamelKey(data) ?? []) as RawNoteListData[];
 
   return {
     notes: notesData.map((note) => ({

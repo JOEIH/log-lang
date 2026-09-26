@@ -1,7 +1,7 @@
 import { Vocab } from './vocab';
 
 // 노트 목록 반환받는 시점 row 데이터
-export interface RowNoteListData {
+export interface RawNoteListData {
   id: string;
   title: string;
   createdAt: string;
