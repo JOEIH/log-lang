@@ -9,7 +9,7 @@ export default function LogOutButton() {
     <Button
       variant="outline"
       onClick={handleLogout}
-      className="h-10 min-w-60 cursor-pointer"
+      className="bg-card h-10 min-w-60 cursor-pointer"
     >
       로그아웃
     </Button>

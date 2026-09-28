@@ -16,7 +16,7 @@ export default function FileHeader({ fileId }: { fileId: string }) {
   return (
     <header className="bg-background border-line flex h-16 flex-none items-center justify-between gap-2.5 border-b px-4">
       <SidebarTrigger className="border-line hover:bg-surface text-deep h-8 w-8 cursor-pointer rounded-md border" />
-      <hr className="bg-line ml-1 h-5 w-px border-transparent" />
+      <hr className="bg-line ml-1 hidden h-5 w-px border-transparent md:block" />
       <Button
         variant="ghost"
         onClick={() => {
@@ -38,7 +38,7 @@ export default function FileHeader({ fileId }: { fileId: string }) {
           onClick={() => router.push('/documents')}
           className="text-muted h-9 cursor-pointer"
         >
-          파일 목록으로
+          파일 목록
         </Button>
         <Button
           variant="outline"
@@ -47,7 +47,7 @@ export default function FileHeader({ fileId }: { fileId: string }) {
           onClick={() => router.push(`/notes/${noteId}`)}
         >
           <NotebookPen />
-          노트 보기
+          노트
         </Button>
 
         <FileActionMenu

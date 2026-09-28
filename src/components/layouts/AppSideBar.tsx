@@ -8,8 +8,7 @@ import {
   Home,
   LogOut,
   NotebookPen,
-  Paperclip,
-  User2
+  Paperclip
 } from 'lucide-react';
 import {
   Sidebar,
@@ -18,7 +17,8 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem
+  SidebarMenuItem,
+  useSidebar
 } from '../ui/sidebar';
 import AddFileButton from '../features/file/AddFileButton';
 import {
@@ -29,10 +29,22 @@ import {
 } from '../ui/dropdown-menu';
 import { useHandleLogout } from '@/hooks/auth/useHandleLogout';
 import { useGetUserInfo } from '@/hooks/user/useGetUserInfo';
+import { UserAvatar } from '../features/user/UserAvatar';
+import { cn } from '@/lib/utils';
+import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function AppSideBar() {
+  const pathname = usePathname();
   const { handleLogout } = useHandleLogout();
   const { data: userInfo } = useGetUserInfo();
+  const { setOpenMobile, isMobile } = useSidebar();
+
+  useEffect(() => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  }, [pathname, isMobile, setOpenMobile]);
 
   return (
     <Sidebar
@@ -65,25 +77,25 @@ export default function AppSideBar() {
         <SidebarMenu className="gap-2">
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/home'} />}>
-              <Home />
+              <Home className="text-ink" />
               <span>홈</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/documents'} />}>
-              <Paperclip />
+              <Paperclip className="text-ink" />
               <span>저장한 파일</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/notes'} />}>
-              <NotebookPen />
+              <NotebookPen className="text-ink" />
               <span>노트</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/vocab'} />}>
-              <BookA />
+              <BookA className="text-ink" />
               <span>단어장</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -97,17 +109,22 @@ export default function AppSideBar() {
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
-                  <SidebarMenuButton className="group-data-[collapsible=icon]:bg-accent group-data-[collapsible=icon]:text-background group-data-[collapsible=icon]:hover:text-background flex h-12 items-center justify-between group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:hover:bg-[color-mix(in_oklch,var(--accent),var(--foreground)_5%)] group-data-[collapsible=icon]:hover:brightness-94">
-                    <div className="flex items-center gap-2.5">
-                      <User2 />
-                      <div className="group-data-[collapsible=icon]:hidden">
-                        {userInfo?.maskedEmail}
-                      </div>
+                  <SidebarMenuButton
+                    className={cn(
+                      'border-line flex h-12 cursor-pointer items-center justify-between rounded-lg border p-3',
+                      // 접힘: 아바타만
+                      'group-data-[collapsible=icon]:size-auto! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:rounded-full group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:p-1! group-data-[collapsible=icon]:hover:bg-transparent group-data-[collapsible=icon]:data-popup-open:bg-transparent'
+                    )}
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <UserAvatar email={userInfo.maskedEmail} />
+                      <span className="truncate group-data-[collapsible=icon]:hidden">
+                        {userInfo.maskedEmail}
+                      </span>
                     </div>
-                    <ChevronsUpDown className="text-muted group-data-[collapsible=icon]:hidden" />
+                    <ChevronsUpDown className="text-muted shrink-0 group-data-[collapsible=icon]:hidden" />
                   </SidebarMenuButton>
                 }
-                className="border-line cursor-pointer rounded-lg border p-3 group-data-[collapsible=icon]:rounded-full"
               />
 
               {/* 메뉴 버튼 */}
@@ -121,12 +138,12 @@ export default function AppSideBar() {
                       href={'/user'}
                       className="flex items-center"
                     >
-                      <BadgeCheck color="black" />내 정보
+                      <BadgeCheck color="var(--color-deep)" />내 정보
                     </Link>
                   }
                 />
                 <DropdownMenuItem onClick={handleLogout}>
-                  <LogOut color="black" /> 로그아웃
+                  <LogOut color="var(--color-deep)" /> 로그아웃
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

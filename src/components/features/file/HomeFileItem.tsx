@@ -8,7 +8,7 @@ import Tag from '@/components/common/Tag';
 
 export default function HomeFileItem({ file }: { file: FileItem }) {
   return (
-    <div className="border-line bg-card relative flex h-53.5 w-44 flex-none cursor-pointer flex-col items-center overflow-hidden rounded-[14px] border hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)]">
+    <div className="border-line bg-card relative flex h-53.5 w-44 flex-none cursor-pointer flex-col items-center overflow-hidden rounded-[14px] border transition-shadow hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)]">
       <Link
         href={`/documents/${file.fileId}`}
         className="absolute inset-0"

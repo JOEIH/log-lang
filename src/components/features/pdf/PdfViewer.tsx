@@ -98,25 +98,10 @@ export default function PdfViewer({
           >
             <ArrowLeft />
           </Button>
-          <span className="font-mono">
-            {inputValue} / {numPages}
-          </span>
-          <Button
-            variant="ghost"
-            disabled={!numPages || pageNumber >= numPages}
-            onClick={goNextPage}
-            className="cursor-pointer"
-          >
-            <ArrowRight />
-          </Button>
-        </div>
-
-        <div className="flex items-center gap-3 text-sm">
-          <span className="text-muted">페이지 이동</span>
           <input
             type="number"
             min={1}
-            className="text-deep outline-line bg-card focus:outline-accent w-14 justify-end rounded-md py-1 text-center font-mono outline"
+            className="text-deep outline-line bg-card focus:outline-accent w-10 justify-end rounded-md py-1 text-center font-mono outline"
             max={numPages || 1}
             value={inputValue}
             onChange={handlePageInput}
@@ -127,25 +112,25 @@ export default function PdfViewer({
           <span className="text-muted">/</span>
           <span className="text-muted">{numPages}</span>
           <Button
-            aria-label="페이지 이동 버튼"
-            variant="outline"
-            onClick={() => handleSubmitPageInput()}
-            className="text-deep cursor-pointer rounded-md"
+            variant="ghost"
+            disabled={!numPages || pageNumber >= numPages}
+            onClick={goNextPage}
+            className="cursor-pointer"
           >
-            이동
-          </Button>
-
-          {/* 번역 패널 버튼 */}
-          <Button
-            variant="outline"
-            onClick={() => setPanelOpen(!panelOpen)}
-            aria-label="번역 패널 열고 닫기"
-            className={`text-deep hover:border-accent hover:bg-surface cursor-pointer rounded-md ${panelOpen ? 'border-accent bg-accent/5 hover:text-deep hover:bg-accent/10' : 'hover:text-deep'}`}
-          >
-            <Languages />
-            번역
+            <ArrowRight />
           </Button>
         </div>
+
+        {/* 번역 패널 버튼 */}
+        <Button
+          variant="outline"
+          onClick={() => setPanelOpen(!panelOpen)}
+          aria-label="번역 패널 열고 닫기"
+          className={`text-deep hover:border-accent hover:bg-surface cursor-pointer rounded-md text-sm ${panelOpen ? 'border-accent bg-accent/5 hover:text-deep hover:bg-accent/10' : 'hover:text-deep'}`}
+        >
+          <Languages />
+          번역
+        </Button>
       </nav>
 
       {/* PDF 렌더링 영역 */}

@@ -16,9 +16,14 @@ export default function DeleteAccount() {
         open({
           type: 'confirm',
           props: {
-            icon: <CircleAlert className="text-red-600" />,
+            icon: (
+              <div className="bg-warn/10 text-warn flex items-center justify-center rounded-xl p-4">
+                <CircleAlert size={20} />
+              </div>
+            ),
             title: '정말 탈퇴하시겠어요?',
-            description: '지금까지 저장한 모든 파일과 노트, 단어가 삭제됩니다.',
+            description:
+              '지금까지 저장한 모든 파일과 노트, 단어가 삭제됩니다.\n이 작업은 되돌릴 수 없습니다.',
             confirmButtonText: '탈퇴',
             confirmButtonPendingText: '처리중...',
             onConfirmAction: async () => {
