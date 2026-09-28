@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useDeleteFile } from '@/hooks/file/useDeleteFile';
 import { useModalStore } from '@/lib/store/useModalStore';
-import { Ellipsis, File, Info, Trash2 } from 'lucide-react';
+import { Ellipsis, Info, Paperclip, Trash2 } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 
 interface FileActionMenuProps {
@@ -81,7 +81,7 @@ export default function FileActionMenu({
                   <div className="flex w-full flex-col gap-2.5">
                     <div className="border-line bg-surface flex w-full items-center gap-2 rounded-lg border px-3.5 py-3">
                       <div className="bg-card border-line text-muted flex items-center justify-center rounded-lg border p-2">
-                        <File size={16} />
+                        <Paperclip size={16} />
                       </div>
                       <p className="w-full truncate font-medium">{fileName}</p>
                     </div>
