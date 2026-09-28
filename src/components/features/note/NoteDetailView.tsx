@@ -33,8 +33,8 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
   return (
     <div className="flex h-dvh w-full flex-col overflow-hidden">
       <header className="border-line flex h-14 w-full flex-none items-center gap-2.5 border-b px-6">
-        <nav className="flex w-full items-center justify-between">
-          <div className="flex flex-1 items-center gap-2.5">
+        <nav className="flex w-full items-center gap-2">
+          <div className="flex w-full min-w-0 flex-1 items-center gap-2.5">
             <SidebarTrigger className="border-line hover:bg-surface text-deep h-8 w-8 cursor-pointer rounded-md border" />
             <hr className="bg-line ml-1 h-5 w-px border-transparent" />
             <Button
