@@ -1,13 +1,11 @@
-import { Button } from '@/components/ui/button';
-import { useConfirmDeleteVocab } from '@/hooks/vocab/useConfirmDeleteVocab';
 import { useUpdateIsKnow } from '@/hooks/vocab/useUpdateIsKnow';
 import { cn } from '@/lib/utils';
 import { NoteVocab } from '@/types/note';
-import { Check, Trash2 } from 'lucide-react';
+import { Check } from 'lucide-react';
+import VocabItemAction from '../vocab/VocabItemAction';
 
 export default function NoteVocabItem({ vocab }: { vocab: NoteVocab }) {
   const { mutate: updateIsKnow } = useUpdateIsKnow();
-  const { handleDeleteClick } = useConfirmDeleteVocab(<Trash2 />);
 
   return (
     <div
@@ -46,7 +44,7 @@ export default function NoteVocabItem({ vocab }: { vocab: NoteVocab }) {
         lang={vocab.sourceLang}
         className={cn(
           'min-w-0 text-pretty transition-colors',
-          vocab.sourceLang === 'ko' && 'break-keep',
+          vocab.sourceLang === 'KO' && 'break-keep',
           vocab.isKnow ? 'text-[#6F6C5C]' : 'text-ink'
         )}
       >
@@ -57,7 +55,7 @@ export default function NoteVocabItem({ vocab }: { vocab: NoteVocab }) {
       <p
         className={cn(
           'col-start-2 row-start-2 min-w-0 text-pretty wrap-break-word transition-colors max-md:mt-3 md:col-start-3 md:row-start-1',
-          vocab.targetLang === 'ko' && 'break-keep',
+          vocab.targetLang === 'KO' && 'break-keep',
           vocab.isKnow ? 'text-ink font-semibold' : 'text-deep font-medium'
         )}
       >
@@ -66,17 +64,11 @@ export default function NoteVocabItem({ vocab }: { vocab: NoteVocab }) {
 
       {/* 4. 삭제 */}
       <div className="col-start-3 row-span-2 row-start-1 flex justify-end pr-3 md:col-start-4 md:row-span-1">
-        <Button
-          variant="ghost"
-          onClick={() => handleDeleteClick(vocab.id)}
-          aria-label="단어 삭제"
-          className="text-muted hover:text-warn hover:bg-warn/10 size-8 cursor-pointer rounded-lg p-0"
-        >
-          <Trash2
-            size={15}
-            strokeWidth={1.7}
-          />
-        </Button>
+        <VocabItemAction
+          id={vocab.id}
+          translatedText={vocab.translatedText}
+          sourceText={vocab.sourceText}
+        />
       </div>
     </div>
   );
