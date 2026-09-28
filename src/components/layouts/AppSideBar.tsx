@@ -138,12 +138,12 @@ export default function AppSideBar() {
                       href={'/user'}
                       className="flex items-center"
                     >
-                      <BadgeCheck color="black" />내 정보
+                      <BadgeCheck color="var(--color-deep)" />내 정보
                     </Link>
                   }
                 />
                 <DropdownMenuItem onClick={handleLogout}>
-                  <LogOut color="black" /> 로그아웃
+                  <LogOut color="var(--color-deep)" /> 로그아웃
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

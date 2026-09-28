@@ -109,6 +109,7 @@ export default function NoteActionMenu({
             });
           }}
         >
+          <Trash2 color="var(--color-deep)" />
           노트 삭제
         </DropdownMenuItem>
       </DropdownMenuContent>

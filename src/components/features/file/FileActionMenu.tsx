@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useDeleteFile } from '@/hooks/file/useDeleteFile';
 import { useModalStore } from '@/lib/store/useModalStore';
-import { Ellipsis, File, Trash2 } from 'lucide-react';
+import { Ellipsis, File, Info, Trash2 } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 
 interface FileActionMenuProps {
@@ -60,6 +60,7 @@ export default function FileActionMenu({
         <DropdownMenuItem
           onClick={() => open({ type: 'file-info', props: { fileId: fileId } })}
         >
+          <Info color="var(--color-deep)" />
           파일 정보
         </DropdownMenuItem>
         <DropdownMenuItem
@@ -115,6 +116,7 @@ export default function FileActionMenu({
             });
           }}
         >
+          <Trash2 color="var(--color-deep)" />
           파일 삭제
         </DropdownMenuItem>
       </DropdownMenuContent>
