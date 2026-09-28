@@ -14,7 +14,7 @@ export default function Header() {
   if (isDetailPage) return null;
 
   return (
-    <header className="bg-background border-b-line flex h-14 w-full flex-none items-center justify-between border border-b px-4">
+    <header className="bg-background border-b-line flex h-14.25 w-full flex-none items-center justify-between border border-b px-4">
       <div className="flex items-center gap-3">
         <SidebarTrigger className="border-line hover:bg-surface text-deep h-8 w-8 cursor-pointer rounded-md border" />
         <Link
