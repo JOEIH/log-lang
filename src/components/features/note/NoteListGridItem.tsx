@@ -6,7 +6,7 @@ import { Pencil } from 'lucide-react';
 
 export default function NoteListGridItem({ note }: { note: OverviewNote }) {
   return (
-    <div className="border-line bg-card transition-[transform, box-shadow] relative flex min-h-38 w-full cursor-pointer flex-col justify-between gap-2 overflow-hidden rounded-xl border transition-transform hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)]">
+    <div className="border-line bg-card relative flex min-h-38 w-full cursor-pointer flex-col justify-between gap-2 overflow-hidden rounded-xl border transition-shadow hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)]">
       <Link
         href={`/notes/${note.id}`}
         className="absolute inset-0"
