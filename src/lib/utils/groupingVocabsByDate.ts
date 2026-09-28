@@ -1,7 +1,7 @@
 import { formatDate } from '@/lib/utils/date';
 import { Vocab } from '@/types/vocab';
 
-interface VocabGroup {
+export interface VocabGroup {
   dateLabel: string;
   items: Vocab[];
 }

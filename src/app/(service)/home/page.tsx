@@ -30,7 +30,7 @@ export default async function Home() {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <div className="mx-auto flex h-full min-h-0 max-w-230 flex-1 flex-col gap-14 px-8 pt-7 pb-12">
+      <div className="mx-auto flex h-full min-h-0 max-w-230 flex-1 flex-col gap-14 px-6 pt-7 pb-12">
         {/* 파일 */}
         <QuerySuspenseBoundary>
           <HomeFiles />

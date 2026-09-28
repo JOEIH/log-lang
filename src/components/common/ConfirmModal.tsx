@@ -57,7 +57,8 @@ export default function ConfirmModal({
   return (
     <div
       className={cn(
-        'bg-card border-line relative flex h-[64vh] min-h-72 w-[30vw] max-w-160 min-w-80 flex-col rounded-xl border',
+        'bg-card border-line relative flex min-h-72 w-[30vw] max-w-100 min-w-80 flex-col rounded-xl',
+        'max-h-[calc(100dvh-48px)] min-h-60',
         classname
       )}
     >

@@ -96,7 +96,7 @@ export default function NoteActionMenu({
                       </p>
                       <ul className="marker:text-accent list-disc pl-5 text-sm">
                         <li>단어장에 저장한 단어와 문장</li>
-                        <li>연결된 파일</li>
+                        <li>파일</li>
                       </ul>
                     </div>
                   </div>

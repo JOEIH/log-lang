@@ -10,20 +10,12 @@ export default function FileListRowView({ data }: { data: FileItem[] }) {
         <div className="hidden justify-self-center md:block">만료 기한</div>
         <div className="hidden justify-self-center md:block">생성일</div>
       </div>
-
-      {/* 아이템 행 */}
-      {data.length === 0 ? (
-        <div>파일을 업로드해보세요!</div>
-      ) : (
-        <>
-          {data.map((item) => (
-            <FileListRowItem
-              key={item.fileId}
-              file={item}
-            />
-          ))}
-        </>
-      )}
+      {data.map((item) => (
+        <FileListRowItem
+          key={item.fileId}
+          file={item}
+        />
+      ))}
     </div>
   );
 }

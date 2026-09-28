@@ -157,7 +157,6 @@ export default function PdfViewer({
             onLoadSuccessFunc={onDocumentLoadSuccess}
             pageNumber={pageNumber}
             scale={scale}
-            result={result}
             onResult={handleResult}
           />
           <div className="absolute right-9 bottom-9 z-10 flex flex-col">

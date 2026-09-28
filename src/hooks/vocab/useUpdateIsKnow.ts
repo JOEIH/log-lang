@@ -1,6 +1,6 @@
 import { updateIsKnow } from '@/lib/utils/supabase/queries/client/vocab';
 import { NoteDetail, NoteVocab } from '@/types/note';
-import { Vocab } from '@/types/vocab';
+import { Vocab, VocabList } from '@/types/vocab';
 import {
   useMutation,
   useQueryClient,
@@ -28,17 +28,18 @@ export const useUpdateIsKnow = () => {
         queryKey: ['note', 'detail']
       });
 
-      queryClient.setQueryData<InfiniteData<Vocab[]>>(
+      queryClient.setQueryData<InfiniteData<VocabList>>(
         ['vocab', 'list'],
         (old) => {
           if (!old) return old;
           return {
             ...old,
-            pages: old.pages.map((page: any) =>
-              page.map((vocab: Vocab) =>
+            pages: old.pages.map((page) => ({
+              ...page,
+              vocabs: page.vocabs.map((vocab: Vocab) =>
                 vocab.id === vocabId ? { ...vocab, isKnow } : vocab
               )
-            )
+            }))
           };
         }
       );

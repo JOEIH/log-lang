@@ -12,20 +12,12 @@ export default function NoteListRowView({ data }: { data: OverviewNote[] }) {
         <div className="hidden justify-self-center md:block">단어</div>
         <div className="hidden justify-self-center md:block">수정일</div>
       </div>
-
-      {/* 아이템 행 */}
-      {data.length === 0 ? (
-        <div>파일과 연결된 노트를 생성해보세요!</div>
-      ) : (
-        <>
-          {data.map((item) => (
-            <NoteListRowItem
-              key={item.id}
-              note={item}
-            />
-          ))}
-        </>
-      )}
+      {data.map((item) => (
+        <NoteListRowItem
+          key={item.id}
+          note={item}
+        />
+      ))}
     </div>
   );
 }

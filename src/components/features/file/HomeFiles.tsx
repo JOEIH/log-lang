@@ -42,7 +42,7 @@ export default function HomeFiles() {
             ))}
           </div>
         ) : (
-          <div className="bg-surface border-line flex w-full items-center gap-5.5 rounded-lg border-[1.5px] border-dashed px-8 py-7.5">
+          <div className="bg-surface border-line flex w-full flex-col items-start gap-5.5 rounded-lg border-[1.5px] border-dashed px-8 py-7.5 md:flex-row md:items-center">
             <div className="border-line bg-card text-muted flex h-16.5 w-13.5 items-end justify-center rounded-lg border p-2.25 font-mono text-xs">
               PDF
             </div>

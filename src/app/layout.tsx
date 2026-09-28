@@ -52,7 +52,7 @@ export default function RootLayout({
         ibmPlexMono.variable
       )}
     >
-      <body className="h-dvh w-screen overflow-hidden">
+      <body className="h-dvh w-screen min-w-80 overflow-hidden">
         <Providers>
           <TooltipProvider>
             <main className="h-full w-full">{children}</main>

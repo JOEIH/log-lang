@@ -24,3 +24,12 @@ export const getExpireSoon = (expireDate: string) => {
 
   return diff >= 0 && diff <= URGENT_DAY_MS;
 };
+
+// 요일로 변환
+export const getDayString = (date: string) => {
+  const days = ['일', '월', '화', '수', '목', '금', '토'];
+  const dateString = new Date(date);
+  const dayOfWeek = days[dateString.getDay()];
+
+  return `${dayOfWeek}요일`;
+};

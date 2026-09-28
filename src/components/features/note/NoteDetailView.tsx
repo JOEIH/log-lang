@@ -32,7 +32,7 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
 
   return (
     <div className="flex h-dvh w-full flex-col overflow-hidden">
-      <header className="border-line flex h-14 w-full flex-none items-center gap-2.5 border-b px-4">
+      <header className="border-line flex h-14 w-full flex-none items-center gap-2.5 border-b px-6">
         <nav className="flex w-full items-center justify-between">
           <div className="flex flex-1 items-center gap-2.5">
             <SidebarTrigger className="border-line hover:bg-surface text-deep h-8 w-8 cursor-pointer rounded-md border" />
@@ -73,7 +73,7 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
         ref={scrollRef}
         className="min-h-0 flex-1 overflow-y-auto"
       >
-        <div className="mx-auto mt-10 w-full max-w-230 px-8 pb-24">
+        <div className="mx-auto mt-10 w-full max-w-230 px-6 pb-24">
           <div ref={titleRef}>
             <NoteHeader note={note.note} />
           </div>
