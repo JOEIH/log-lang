@@ -1,6 +1,6 @@
 import { toCamelKey } from '@/lib/utils/toCamelCase';
 import { createServerSupabaseClient } from '../../server';
-import { HomeVocabItemType, VocabList } from '@/types/vocab';
+import { HomeVocabItemType, RawVocab, VocabList } from '@/types/vocab';
 import { ErrorClass } from '@/lib/error';
 import { Cursor } from '@/types/common';
 
@@ -18,7 +18,7 @@ export async function getVocabs(cursor: Cursor | null): Promise<VocabList> {
   let query = supabase
     .from('user_vocabs')
     .select(
-      'id, file_id, source_text, source_lang, translated_text, target_lang, created_at, note_id, is_know',
+      'id, file_id, source_text, source_lang, translated_text, target_lang, created_at, note_id, is_know, fileName:files(file_name)',
       isFirstPage ? { count: 'exact' } : undefined
     )
     .eq('user_id', user.id)
@@ -39,7 +39,13 @@ export async function getVocabs(cursor: Cursor | null): Promise<VocabList> {
     throw new ErrorClass('단어장 조회에 실패했습니다.');
   }
 
-  return { vocabs: toCamelKey(data) ?? [], totalCount: count ?? 0 };
+  const vocabList = (toCamelKey(data) ?? []) as RawVocab[];
+  const vocabs = vocabList.map((item) => ({
+    ...item,
+    fileName: item.fileName?.fileName ?? null
+  }));
+
+  return { vocabs: vocabs, totalCount: count ?? 0 };
 }
 
 // 홈 화면 단어 조회
