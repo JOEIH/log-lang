@@ -1,3 +1,4 @@
+import { Spinner } from '@/components/ui/spinner';
 import { useGetLanguage } from '@/hooks/useGetLanguages';
 import { useTranslationStore } from '@/lib/store/useTranslationStore';
 import {
@@ -182,7 +183,9 @@ export default function LanguageList({
                   </div>
                 )
               ) : (
-                <div>로딩중...</div>
+                <div className="flex items-center justify-center p-3">
+                  <Spinner />
+                </div>
               )}
             </ul>
           </div>
