@@ -30,22 +30,24 @@ export default async function Home() {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <div className="mx-auto flex h-full min-h-0 max-w-230 flex-1 flex-col gap-14 px-6 pt-7 pb-12">
-        {/* 파일 */}
-        <QuerySuspenseBoundary>
-          <HomeFiles />
-        </QuerySuspenseBoundary>
-
-        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-2">
-          {/* 노트 */}
+      <div className="h-full min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto flex max-w-230 flex-col gap-14 px-6 pt-7 pb-12">
+          {/* 파일 */}
           <QuerySuspenseBoundary>
-            <HomeNotes />
+            <HomeFiles />
           </QuerySuspenseBoundary>
 
-          {/* 단어 */}
-          <QuerySuspenseBoundary>
-            <HomeVocabs />
-          </QuerySuspenseBoundary>
+          <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-2">
+            {/* 노트 */}
+            <QuerySuspenseBoundary>
+              <HomeNotes />
+            </QuerySuspenseBoundary>
+
+            {/* 단어 */}
+            <QuerySuspenseBoundary>
+              <HomeVocabs />
+            </QuerySuspenseBoundary>
+          </div>
         </div>
       </div>
     </HydrationBoundary>

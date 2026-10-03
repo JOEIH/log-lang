@@ -42,7 +42,7 @@ export default async function ServiceLayout({
       <SidebarInset>
         <main className="flex h-full min-h-0 w-full min-w-0 flex-1 flex-col">
           <Header />
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-none">
+          <div className="min-h-0 flex-1 overflow-hidden overscroll-none">
             {children}
           </div>
         </main>
