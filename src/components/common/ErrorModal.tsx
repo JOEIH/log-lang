@@ -1,12 +1,12 @@
 import { useModalStore } from '@/lib/store/useModalStore';
 import { cn } from '@/lib/utils';
-import { Trash2, X } from 'lucide-react';
+import { CircleAlert, X } from 'lucide-react';
 import { Button } from '../ui/button';
 
 interface ErrorModalProps {
   title: string;
   description: string;
-  classname: string;
+  classname?: string;
 }
 
 export default function ErrorModal({
@@ -38,7 +38,9 @@ export default function ErrorModal({
       {/* 본문 - 스크롤 영역 */}
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-6.5 pt-1 pb-5.5">
         <div className="flex items-center justify-center">
-          <Trash2 />
+          <div className="bg-warn/10 text-warn flex items-center justify-center rounded-full p-4">
+            <CircleAlert />
+          </div>
         </div>
         {title && (
           <header className="text-center font-serif text-xl font-semibold">
