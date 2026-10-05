@@ -78,7 +78,7 @@ export default function LanguageList({
           setIsOpen(!isOpen);
         }}
         ref={(node) => refs.setReference(node)}
-        className={`flex cursor-pointer items-center justify-between gap-1 rounded-lg px-2 py-1 ${isOpen ? 'bg-surface' : ''} h-8.5 w-full transition-colors`}
+        className={`flex cursor-pointer items-center justify-between gap-1 rounded-lg px-2 py-1 ${isOpen ? 'bg-surface' : ''} h-9.5 w-full transition-colors`}
       >
         <span className="text-muted mr-1 font-mono text-[10px]">
           {targetLang}

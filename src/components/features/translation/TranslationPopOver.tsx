@@ -6,9 +6,11 @@ import { useTranslationStore } from '@/lib/store/useTranslationStore';
 import { Button } from '@/components/ui/button';
 import { CircleX, Languages, X } from 'lucide-react';
 import { Spinner } from '@/components/ui/spinner';
-import { ErrorClass } from '@/lib/error';
+import { ApiError } from '@/lib/error';
 import { TranslatedResult } from '@/types/translate';
 import { PositionWithPage } from '@/types/word';
+import { useModalStore } from '@/lib/store/useModalStore';
+import { getTranslationErrorMessage } from '@/lib/utils/getErrorMessage';
 
 interface TranslationPopOverProps {
   nodeId: string | undefined;
@@ -36,6 +38,7 @@ export default function TranslationPopOver({
 }: TranslationPopOverProps) {
   const { targetLang } = useTranslationStore();
   const { mutateAsync, isPending: isTranslatePending } = useTranslate();
+  const { open } = useModalStore();
 
   const [isOpenLangList, setIsOpenLangList] = useState<boolean>(false);
   const { targetLangName } = useTranslationStore();
@@ -63,7 +66,16 @@ export default function TranslationPopOver({
         wordPosition: wordPosition
       });
     } catch (error) {
-      if (error instanceof ErrorClass) {
+      if (error instanceof ApiError) {
+        if (error.code === 'MONTHLY_LIMIT_EXCEEDED') {
+          return open({
+            type: 'error',
+            props: {
+              title: '사용량 초과',
+              description: getTranslationErrorMessage(error.code, error.meta)
+            }
+          });
+        }
         setError({ field: 'translate', message: error.message });
       } else {
         setError({
@@ -80,7 +92,7 @@ export default function TranslationPopOver({
         ref={floatingRef}
         style={floatingStyles}
         data-popover
-        className="bg-card border-line z-100 flex max-h-none max-w-[min(460px,100%)] min-w-70 flex-col items-center gap-2 rounded-lg border p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.3)]"
+        className="bg-card border-line z-100 flex max-h-none max-w-[min(400px,100%)] min-w-70 flex-col items-center gap-2 rounded-lg border p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.3)]"
         {...getFloatingProps()}
         onClick={(e) => {
           e.stopPropagation();
@@ -104,8 +116,8 @@ export default function TranslationPopOver({
               />
             </button>
           </div>
-          <div className="text-deep bg-surface max-h-12 w-full overflow-y-scroll rounded-lg px-2.5 py-3 dark:border-neutral-700 dark:bg-neutral-900">
-            {selectedText}
+          <div className="text-deep bg-surface flex h-10 items-center rounded-lg px-2.5 py-1 dark:border-neutral-700 dark:bg-neutral-900">
+            <p className="min-w-0 truncate">{selectedText}</p>
           </div>
         </div>
 
@@ -123,7 +135,7 @@ export default function TranslationPopOver({
           <Button
             disabled={isTranslatePending || !query}
             onClick={handleSubmit}
-            className="bg-secondary flex h-8.5 w-23 cursor-pointer items-center gap-1 rounded-lg font-semibold"
+            className="bg-secondary flex h-10 w-24 cursor-pointer items-center gap-1 rounded-lg font-semibold"
             aria-label="번역하기"
           >
             {isTranslatePending ? (

@@ -8,11 +8,9 @@ import { Highlight } from '@/types/word';
 import { useGetPdfViewSize } from '@/hooks/file/useGetPdfViewSize';
 import {
   autoUpdate,
-  flip,
   FloatingTree,
   offset,
   shift,
-  size,
   useDismiss,
   useFloating,
   useFloatingNodeId,
@@ -61,19 +59,7 @@ export default function PdfMainView({
       if (!open) closePopOver();
     },
     placement: 'bottom',
-    middleware: [
-      offset(4),
-      flip({ fallbackPlacements: ['top'] }),
-      shift({ padding: 8 }),
-      size({
-        apply({ availableHeight, elements }) {
-          Object.assign(elements.floating.style, {
-            maxHeight: `${Math.max(availableHeight - 16, 300)}px`
-          });
-        },
-        padding: 8
-      })
-    ],
+    middleware: [offset(8), shift({ padding: 16, crossAxis: true })],
     whileElementsMounted: autoUpdate
   });
 
