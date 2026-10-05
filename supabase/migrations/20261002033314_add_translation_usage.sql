@@ -1,4 +1,4 @@
-CREATE public.translation_usage (
+CREATE TABLE public.translation_usage (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.users(user_id) on delete cascade,
   char_count int not null, -- 번역 문자 개수(문자열 길이)
