@@ -1,0 +1,71 @@
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger
+} from '@/components/ui/tooltip';
+import { Highlight } from '@/types/word';
+
+interface PageHighlightProps {
+  highlights: Highlight[];
+  pageWidth: number;
+  pageHeight: number;
+}
+
+export default function PageHighlight({
+  highlights,
+  pageWidth,
+  pageHeight
+}: PageHighlightProps) {
+  return (
+    <>
+      {highlights.map((item) => {
+        const rects = item.position.rects;
+
+        // 같은 id를 가진 rect를 박스로 만듦(트리거 영역)
+        const minX = Math.min(...rects.map((r) => r.x));
+        const minY = Math.min(...rects.map((r) => r.y));
+        const maxX = Math.max(...rects.map((r) => r.x + r.width));
+        const maxY = Math.max(...rects.map((r) => r.y + r.height));
+
+        // 툴팁박스
+        return (
+          <Tooltip key={item.id}>
+            <TooltipTrigger
+              render={
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: minX * pageWidth,
+                    top: minY * pageHeight,
+                    width: (maxX - minX) * pageWidth,
+                    height: (maxY - minY) * pageHeight,
+                    zIndex: 10,
+                    cursor: 'default'
+                  }}
+                >
+                  {rects.map((rect, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        position: 'absolute',
+                        left: (rect.x - minX) * pageWidth,
+                        top: (rect.y - minY) * pageHeight,
+                        width: rect.width * pageWidth,
+                        height: rect.height * pageHeight,
+                        backgroundColor: 'rgba(193,134,74,.30)', // 하이라이트 색
+                        pointerEvents: 'none' // 툴팁박스가 hover 전담
+                      }}
+                    />
+                  ))}
+                </div>
+              }
+            />
+            <TooltipContent>
+              <p className="text-base">{item.translatedText}</p>
+            </TooltipContent>
+          </Tooltip>
+        );
+      })}
+    </>
+  );
+}
