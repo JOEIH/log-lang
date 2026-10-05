@@ -1,4 +1,5 @@
-import { ErrorClass } from '@/lib/error';
+import { ApiError } from '@/lib/error';
+import { getTranslationErrorMessage } from '@/lib/utils/getErrorMessage';
 import { DictionaryLookupParams } from '@/types/translate';
 import { useMutation } from '@tanstack/react-query';
 
@@ -15,7 +16,14 @@ export const useTranslate = () => {
 
       if (!response.ok) {
         const body = await response.json().catch(() => null);
-        throw new ErrorClass(body?.error ?? '번역 요청에 실패했습니다.');
+        const { code: rawCode, ...meta } = body ?? {};
+        const code = rawCode ?? 'UNKNOWN';
+
+        throw new ApiError(getTranslationErrorMessage(code, meta), {
+          code,
+          status: response.status,
+          meta
+        });
       }
 
       return response.json();
