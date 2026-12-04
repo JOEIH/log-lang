@@ -9,7 +9,7 @@ import Link from 'next/link';
 export default function FileInfoModal({ fileId }: { fileId: string }) {
   const { data: file } = useGetFileDetail(fileId);
   const { close } = useModalStore();
-  const dDay = file.expiresAt ? calculateDDay(file.expiresAt) : '만료됨';
+  const { isExpired, label, dDay } = calculateDDay(file.expiresAt);
   const noteId = file?.notes[0]?.id ?? null;
   const isExpireSoon = getExpireSoon(file.expiresAt ?? '');
 
@@ -53,16 +53,16 @@ export default function FileInfoModal({ fileId }: { fileId: string }) {
             <div className="flex flex-col gap-0.5">
               <span className="text-muted text-sm">만료일</span>
               <span className="font-mono font-semibold">
-                {file.expiresAt ? formatDate(file.expiresAt) : '만료됨'}
+                {file.expiresAt ? formatDate(file.expiresAt) : '-'}
               </span>
             </div>
           </div>
 
           <div className="text-deep bg-surface flex h-fit w-full flex-none items-center justify-center gap-2 rounded-full px-3 py-1 text-sm font-semibold xl:w-fit xl:justify-end">
             <div
-              className={`h-1.5 w-1.5 rounded-full ${isExpireSoon ? 'bg-destructive' : 'bg-green-500'} `}
+              className={`h-1.5 w-1.5 rounded-full ${isExpireSoon || isExpired ? 'bg-destructive' : 'bg-green-500'} `}
             />
-            {dDay.split('-')[1]}일 남음
+            {isExpired ? label : dDay === 0 ? '오늘 만료' : `${dDay}일 남음`}
           </div>
         </div>
 
