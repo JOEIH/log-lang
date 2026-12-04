@@ -17,21 +17,21 @@ export const isFileExpired = (expiresAt: string | null, now = Date.now()) =>
 // 유효기간 계산
 export const calculateDDay = (
   expiresAt: string | null
-): { isExpired: boolean; label: string } => {
-  if (!expiresAt) return { isExpired: true, label: '만료됨' };
+): { isExpired: boolean; label: string; dDay: number | null } => {
+  if (!expiresAt) return { isExpired: true, label: '만료됨', dDay: null };
 
   const now = new Date();
 
   // 시간으로 만료 여부 판단
   if (isFileExpired(expiresAt)) {
-    return { isExpired: true, label: '만료됨' };
+    return { isExpired: true, label: '만료됨', dDay: null };
   }
 
   // 날짜 기준으로 D-day 계산
   const dDay = Math.round(
     (startOfDay(new Date(expiresAt)) - startOfDay(now)) / (24 * 60 * 60 * 1000)
   );
-  return { isExpired: false, label: dDay === 0 ? 'D-Day' : `D-${dDay}` };
+  return { isExpired: false, label: dDay === 0 ? 'D-Day' : `D-${dDay}`, dDay };
 };
 
 export const getExpireSoon = (expireDate: string) => {
