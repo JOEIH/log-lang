@@ -1,4 +1,5 @@
 import { getGetPresignedUrl } from '@/lib/r2';
+import { isFileExpired } from '@/lib/utils/date';
 import { createServerSupabaseClient } from '@/lib/utils/supabase/server';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -28,7 +29,7 @@ export async function GET(
   // fileId로 r2Key를 서버에서 직접 조회
   const { data, error } = await supabase
     .from('files')
-    .select('r2_key')
+    .select('r2_key, expires_at')
     .eq('file_id', fileId)
     .eq('user_id', user.id)
     .single();
@@ -38,6 +39,10 @@ export async function GET(
       { error: '파일을 찾을 수 없습니다.' },
       { status: 404 }
     );
+  }
+
+  if (isFileExpired(data.expires_at)) {
+    return Response.json({ error: '만료된 파일입니다.' }, { status: 410 });
   }
 
   try {
