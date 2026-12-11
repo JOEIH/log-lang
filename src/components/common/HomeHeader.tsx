@@ -16,7 +16,7 @@ export default function HomeSectionHeader({
 }: HomeSectionHeaderProps) {
   return (
     <header className="flex items-center gap-3">
-      <h2 className="text-deep flex-1 font-serif text-xl font-semibold">
+      <h2 className="text-deep font-myeonjo flex-1 text-xl font-bold">
         {header}
       </h2>
       <Link

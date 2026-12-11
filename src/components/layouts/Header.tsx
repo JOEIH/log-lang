@@ -19,7 +19,7 @@ export default function Header() {
         <SidebarTrigger className="border-line hover:bg-surface text-deep h-8 w-8 cursor-pointer rounded-md border" />
         <Link
           href="/home"
-          className="font-serif text-lg font-semibold"
+          className="font-myeonjo text-lg font-extrabold"
         >
           LogLang
         </Link>
