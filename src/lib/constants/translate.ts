@@ -1,0 +1,1 @@
+export const MONTHLY_USAGE_LIMIT = 18000;
