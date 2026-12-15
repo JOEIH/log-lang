@@ -6,6 +6,7 @@ import { Check, NotebookPen, Paperclip } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import VocabItemAction from './VocabItemAction';
 import LinkChip from './LinkChip';
+import { isFileExpired } from '@/lib/utils/date';
 
 export default function VocabItem({
   props,
@@ -15,6 +16,8 @@ export default function VocabItem({
   isLast: boolean;
 }) {
   const { mutate: updateIsKnow } = useUpdateIsKnow();
+  const isOpenFile =
+    props.fileId !== null && !isFileExpired(props.file?.expiresAt ?? null);
 
   return (
     <div
@@ -84,7 +87,8 @@ export default function VocabItem({
             href={`/documents/${props.fileId}`}
             title="파일에서 보기"
             icon={<Paperclip size={13} />}
-            linkText={props.fileName ?? '--'}
+            linkText={props.file?.fileName ?? '--'}
+            isDisabled={!isOpenFile}
           />
         )}
         {props.noteId && (
