@@ -10,7 +10,7 @@ export default function HomeVocabs() {
   const { open } = useModalStore();
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-6">
       <HomeSectionHeader
         header="최근 번역한 문장"
         link="/vocab"

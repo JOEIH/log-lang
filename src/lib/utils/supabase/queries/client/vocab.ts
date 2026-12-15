@@ -1,4 +1,4 @@
-import { HomeVocabItemType, RawVocab, VocabList } from '@/types/vocab';
+import { HomeVocabItemType, Vocab, VocabList } from '@/types/vocab';
 import { createBrowserSupabaseClient } from '../../client';
 import { ErrorClass } from '@/lib/error';
 import { toCamelKey } from '@/lib/utils/toCamelCase';
@@ -18,7 +18,7 @@ export async function getVocabs(cursor: Cursor | null): Promise<VocabList> {
   let query = supabase
     .from('user_vocabs')
     .select(
-      'id, file_id, source_text, source_lang, translated_text, target_lang, created_at, note_id, is_know, fileName:files(file_name)',
+      'id, file_id, source_text, source_lang, translated_text, target_lang, created_at, note_id, is_know, file:files(file_name, expires_at)',
       isFirstPage ? { count: 'exact' } : undefined
     )
     .eq('user_id', user.id)
@@ -39,11 +39,7 @@ export async function getVocabs(cursor: Cursor | null): Promise<VocabList> {
     throw new ErrorClass('단어장 조회에 실패했습니다.');
   }
 
-  const vocabList = (toCamelKey(data) ?? []) as RawVocab[];
-  const vocabs = vocabList.map((item) => ({
-    ...item,
-    fileName: item.fileName?.fileName ?? null
-  }));
+  const vocabs = (toCamelKey(data) ?? []) as Vocab[];
 
   return { vocabs, totalCount: count ?? 0 };
 }

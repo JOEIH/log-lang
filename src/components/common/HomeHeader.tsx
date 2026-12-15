@@ -16,13 +16,11 @@ export default function HomeSectionHeader({
 }: HomeSectionHeaderProps) {
   return (
     <header className="flex items-center gap-3">
-      <h2 className="text-deep flex-1 font-serif text-xl font-semibold">
-        {header}
-      </h2>
+      <h2 className="text-deep flex-1 text-2xl">{header}</h2>
       <Link
         href={link}
         title={title}
-        className="text-mute hover:text-deep hover:bg-surface group -mr-1.5 flex flex-none items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] no-underline transition-colors hover:no-underline"
+        className="hover:text-deep hover:bg-surface group -mr-1.5 flex flex-none items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] text-gray-500 no-underline transition-colors hover:no-underline"
       >
         {linkTitle}
         <ArrowRight

@@ -1,18 +1,17 @@
-export interface RawVocab {
+export interface Vocab {
   id: string;
-  fileId: string;
+  fileId: string | null;
   sourceText: string;
   sourceLang: string;
   translatedText: string;
   targetLang: string;
   createdAt: string;
-  noteId: string;
+  noteId: string | null;
   isKnow: boolean;
-  fileName: { fileName: string } | null;
-}
-
-export interface Vocab extends Omit<RawVocab, 'fileName'> {
-  fileName: string | null;
+  file: {
+    fileName: string | null;
+    expiresAt: string | null;
+  } | null;
 }
 
 export type HomeVocabItemType = Omit<Vocab, 'fileId' | 'noteId'>;
