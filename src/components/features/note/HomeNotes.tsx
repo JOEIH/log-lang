@@ -8,7 +8,7 @@ import Link from 'next/link';
 export default function HomeNotes() {
   const { data: notes } = useGetHomeNotes();
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-6">
       <HomeSectionHeader
         header="나의 노트"
         link="/notes"
