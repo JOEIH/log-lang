@@ -1,9 +1,12 @@
 import { ApiError } from '@/lib/error';
 import { getTranslationErrorMessage } from '@/lib/utils/getErrorMessage';
 import { DictionaryLookupParams } from '@/types/translate';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { BaseGetUsageOption } from './user/useGetUsage';
 
 export const useTranslate = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: async ({ sourceText, targetLang }: DictionaryLookupParams) => {
       const response = await fetch('/api/translate', {
@@ -27,6 +30,11 @@ export const useTranslate = () => {
       }
 
       return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: BaseGetUsageOption().queryKey
+      });
     }
   });
 };

@@ -6,6 +6,7 @@ import {
   Geist,
   Geist_Mono,
   IBM_Plex_Mono,
+  Nanum_Myeongjo,
   Noto_Serif_KR
 } from 'next/font/google';
 import { cn } from '@/lib/utils';
@@ -26,6 +27,11 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-mono'
+});
+const NanumMyeongjo = Nanum_Myeongjo({
+  subsets: ['latin'],
+  weight: ['400', '700', '800'],
+  variable: '--font-myeonjo'
 });
 
 export const metadata: Metadata = {
@@ -49,7 +55,8 @@ export default function RootLayout({
         geist.variable,
         geistMono.variable,
         notoSerif.variable,
-        ibmPlexMono.variable
+        ibmPlexMono.variable,
+        NanumMyeongjo.variable
       )}
     >
       <body className="h-dvh w-screen min-w-80 overflow-hidden">

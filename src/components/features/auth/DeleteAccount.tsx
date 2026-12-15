@@ -35,7 +35,7 @@ export default function DeleteAccount() {
         })
       }
       aria-label="회원탈퇴"
-      className="cursor-pointer text-gray-400"
+      className="cursor-pointer text-xs text-gray-400"
     >
       회원탈퇴
     </Button>

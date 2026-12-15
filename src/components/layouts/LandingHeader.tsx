@@ -30,7 +30,7 @@ export function LandingHeader() {
           <span className="bg-deep text-on-deep grid size-7.5 place-items-center rounded-lg font-serif text-[15px] font-semibold">
             L
           </span>
-          <span className="text-deep font-serif text-[19px] font-bold tracking-[-0.01em]">
+          <span className="text-deep font-myeonjo text-[19px] font-extrabold tracking-[-0.01em]">
             LogLang
           </span>
         </Link>

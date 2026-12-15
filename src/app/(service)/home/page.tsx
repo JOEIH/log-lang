@@ -37,7 +37,7 @@ export default async function Home() {
             <HomeFiles />
           </QuerySuspenseBoundary>
 
-          <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
             {/* 노트 */}
             <QuerySuspenseBoundary>
               <HomeNotes />

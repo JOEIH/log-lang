@@ -60,7 +60,7 @@ export default function AppSideBar() {
         </Link>
         <Link
           href="/home"
-          className="font-serif text-lg font-semibold group-data-[collapsible=icon]:hidden"
+          className="font-myeonjo text-lg font-extrabold group-data-[collapsible=icon]:hidden"
         >
           LogLang
         </Link>
