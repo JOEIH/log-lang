@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
         ],
         as: '*.js'
       }
+    },
+    resolveAlias: {
+      // 기존 canvas 설정 유지
+      'pdfjs-dist': 'pdfjs-dist/legacy/build/pdf.mjs'
     }
   }
 };

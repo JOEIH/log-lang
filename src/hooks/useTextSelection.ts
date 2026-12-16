@@ -1,11 +1,23 @@
 import { PositionWithPage } from '@/types/word';
-import { RefObject, useRef, useState } from 'react';
+import React, {
+  RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState
+} from 'react';
 import { useHighlightPosition } from './useHighlightPosition';
 
 interface TextSelectionProps {
   pdfSizeRef: RefObject<HTMLDivElement | null>;
   pageNumber: number;
 }
+
+// 모바일에서 선택 노드 확인
+const getTextLayer = (node: Node) => {
+  const el = node instanceof Element ? node : node.parentElement;
+  return el?.closest('.react-pdf__Page__textContent') ?? null;
+};
 
 export const useTextSelection = ({
   pdfSizeRef,
@@ -19,28 +31,11 @@ export const useTextSelection = ({
     null
   );
   const selectedRangeRef = useRef<Range | null>(null);
-
+  const pointerTypeRef = useRef('mouse');
   const dragStartPoint = useRef(false);
 
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    dragStartPoint.current = !!(e.target as HTMLElement).closest(
-      '.react-pdf__Page__textContent'
-    );
-  };
-
-  const handleMouseUp = (e: React.MouseEvent<HTMLDivElement>) => {
-    // 모달 안에서 발생한 이벤트면 무시
-    if ((e.target as HTMLElement).closest('[data-popover], [data-lang-list]'))
-      return;
-
-    // pdf 영역이 아니면 팝업 띄우지 않음
-    const dragEndPoint = (e.target as HTMLElement).closest(
-      '.react-pdf__Page__textContent'
-    );
-
-    // 드래그 시작점과 끝점이 없으면 띄우지 않음
-    if (!dragStartPoint.current || !dragEndPoint) return;
-
+  // 팝오버 열기 - PC, 모바일 공통
+  const readSelection = useCallback(() => {
     const selected = window.getSelection();
     const text = selected?.toString().trim();
 
@@ -63,7 +58,54 @@ export const useTextSelection = ({
     const position = calculatePosition(pageNumber, rects);
     setWordPosition(position);
     setIsOpenPopOver(true);
+  }, [calculatePosition, pageNumber]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    pointerTypeRef.current = e.pointerType;
+    dragStartPoint.current = !!(e.target as HTMLElement).closest(
+      '.react-pdf__Page__textContent'
+    );
   };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const target = e.target as HTMLElement;
+    if ((e.target as HTMLElement).closest('[data-popover], [data-lang-list]'))
+      return;
+
+    // pdf 영역이 아니면 팝업 띄우지 않음
+    const dragEndPoint = target.closest('.react-pdf__Page__textContent');
+    if (!dragStartPoint.current || !dragEndPoint) return;
+    readSelection();
+  };
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+
+    const onSelectionChange = () => {
+      if (pointerTypeRef.current === 'mouse') return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const selected = window.getSelection();
+        if (!dragStartPoint.current || !selected || selected.isCollapsed)
+          return;
+
+        const range = selected.getRangeAt(0);
+        if (
+          !getTextLayer(range.startContainer) ||
+          !getTextLayer(range.endContainer)
+        )
+          return;
+        readSelection();
+      }, 400);
+    };
+
+    document.addEventListener('selectionchange', onSelectionChange);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('selectionchange', onSelectionChange);
+    };
+  }, [readSelection]);
 
   // 텍스트 선택 초기화
   const clear = () => {
@@ -84,8 +126,8 @@ export const useTextSelection = ({
     selectedRangeRef,
     selectedText,
     selectedRect,
-    handleMouseDown,
-    handleMouseUp,
+    handlePointerDown,
+    handlePointerUp,
     clear,
     isOpenPopOver,
     closePopOver,
