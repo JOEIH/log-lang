@@ -12,6 +12,14 @@ type ModalPayload =
         description: string;
         classname?: string;
       };
+    }
+  | {
+      type: 'warn';
+      props: {
+        title?: string;
+        description: string;
+        classname?: string;
+      };
     };
 
 interface ModalState {
