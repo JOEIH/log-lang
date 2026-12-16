@@ -6,6 +6,7 @@ import ConfirmModal from '../common/ConfirmModal';
 import FileInfoModal from '../features/file/FileInfoModal';
 import { useRef } from 'react';
 import ErrorModal from '../common/ErrorModal';
+import WarnModal from '../common/WarnModal';
 
 export default function GlobalModal() {
   const { modal, close, isPending } = useModalStore();
@@ -40,6 +41,7 @@ export default function GlobalModal() {
         <FileInfoModal fileId={modal.props.fileId} />
       )}
       {modal.type === 'error' && <ErrorModal {...modal.props} />}
+      {modal.type === 'warn' && <WarnModal {...modal.props} />}
     </div>
   );
 }

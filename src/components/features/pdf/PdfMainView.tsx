@@ -42,8 +42,8 @@ export default function PdfMainView({
     selectedRangeRef,
     selectedText,
     selectedRect,
-    handleMouseDown,
-    handleMouseUp,
+    handlePointerDown,
+    handlePointerUp,
     isOpenPopOver,
     closePopOver,
     wordPosition
@@ -135,8 +135,8 @@ export default function PdfMainView({
     <FloatingTree>
       <div
         ref={scrollRef}
-        onMouseUp={handleMouseUp}
-        onMouseDown={handleMouseDown}
+        onPointerUp={handlePointerUp}
+        onPointerDown={handlePointerDown}
         className="items-center-s flex h-full w-full flex-col justify-center-safe overflow-auto overscroll-contain"
       >
         <div className="m-auto w-fit flex-none">
