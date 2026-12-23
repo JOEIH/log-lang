@@ -12,7 +12,7 @@ export default function HomeFiles() {
   const { open } = useModalStore();
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-6">
       <HomeSectionHeader
         header="저장한 파일"
         link="/documents"
@@ -21,17 +21,17 @@ export default function HomeFiles() {
 
       <div className="flex h-full items-center gap-3.5">
         {files.length > 0 ? (
-          <div className="flex h-full min-w-0 flex-1 gap-3.5 overflow-x-auto py-3">
+          <div className="flex h-full min-w-0 flex-1 gap-3.5 overflow-x-auto pb-1.5">
             <button
               aria-label="새 파일 추가"
-              className="hover:text-accent hover:border-accent text-muted border-line flex h-53.5 w-40 flex-none cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed p-8 font-medium"
+              className="hover:text-accent hover:bg-surface-strong/80 bg-surface text-line flex h-52 w-40 flex-none cursor-pointer flex-col items-start justify-between border px-1 py-2 text-sm font-medium"
               onClick={() => open({ type: 'file-upload' })}
             >
               <FilePlusCorner
-                size={30}
-                strokeWidth={1.5}
+                size={80}
+                strokeWidth={1}
               />
-              파일 추가
+              <div className="w-full px-2 py-1 text-right">새 파일 추가</div>
             </button>
 
             {files.map((file) => (

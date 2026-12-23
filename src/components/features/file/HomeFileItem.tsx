@@ -2,7 +2,7 @@
 
 import { FileItem } from '@/types/file';
 import FileActionMenu from './FileActionMenu';
-import { calculateDDay } from '@/lib/utils/date';
+import { calculateDDay, formatDate } from '@/lib/utils/date';
 import Link from 'next/link';
 import Tag from '@/components/common/Tag';
 import { cn } from '@/lib/utils';
@@ -14,10 +14,8 @@ export default function HomeFileItem({ file }: { file: FileItem }) {
     <div
       aria-disabled={isExpired}
       className={cn(
-        'border-line bg-card relative flex h-53.5 w-44 flex-none flex-col items-center overflow-hidden rounded-[14px] border transition-shadow',
-        isExpired
-          ? 'cursor-default'
-          : 'cursor-pointer hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)]'
+        'border-surface bg-card relative flex h-52 w-44 flex-none flex-col items-center overflow-hidden border transition-shadow',
+        isExpired ? 'cursor-default' : 'cursor-pointer hover:shadow-md'
       )}
     >
       {!isExpired && (
@@ -34,12 +32,12 @@ export default function HomeFileItem({ file }: { file: FileItem }) {
           isExpired && 'opacity-30'
         )}
       >
-        <Tag item={file.fileType.split('/')[1].toUpperCase() ?? 'PDF'} />
+        <Tag item={label} />
         <div className="overflow-hidden font-medium">{file.fileName}</div>
       </div>
 
-      <div className="bg-surface border-line relative z-10 flex w-full items-center justify-between rounded-b-xl border-t py-2.25 pr-1 pl-3">
-        <span className="text-muted font-mono text-xs">{label}</span>
+      <div className="relative z-10 flex w-full items-center justify-between py-2.25 pr-1 pl-3">
+        <div className="text-muted text-xs">{formatDate(file.createdAt)}</div>
         <FileActionMenu
           fileId={file.fileId}
           fileName={file.fileName}
