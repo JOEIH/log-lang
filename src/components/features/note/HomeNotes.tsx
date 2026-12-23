@@ -15,7 +15,7 @@ export default function HomeNotes() {
         title="노트 페이지로"
       />
 
-      <div className="border-line bg-card overflow-hidden rounded-xl border">
+      <div className="flex flex-col gap-2 overflow-hidden px-1 pb-20">
         {notes.length > 0 ? (
           notes.map((note) => (
             <HomeNoteItem

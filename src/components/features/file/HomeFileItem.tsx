@@ -14,8 +14,8 @@ export default function HomeFileItem({ file }: { file: FileItem }) {
     <div
       aria-disabled={isExpired}
       className={cn(
-        'border-surface bg-card relative flex h-52 w-44 flex-none flex-col items-center overflow-hidden border transition-shadow',
-        isExpired ? 'cursor-default' : 'cursor-pointer hover:shadow-md'
+        'border-surface bg-card relative flex h-52 w-44 flex-none flex-col items-center overflow-hidden border shadow-md transition-transform',
+        isExpired ? 'cursor-default' : 'cursor-pointer hover:scale-[1.01]'
       )}
     >
       {!isExpired && (
