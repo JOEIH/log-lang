@@ -47,10 +47,7 @@ export default function AppSideBar() {
   }, [pathname, isMobile, setOpenMobile]);
 
   return (
-    <Sidebar
-      collapsible="icon"
-      className="border-r-line"
-    >
+    <Sidebar collapsible="icon">
       <SidebarHeader className="flex flex-row items-center gap-3 py-3">
         <Link
           href="/home"
@@ -67,35 +64,35 @@ export default function AppSideBar() {
       </SidebarHeader>
 
       <div className="px-3">
-        <hr className="bg-line h-px w-full border-transparent" />
+        <hr className="bg-sidebar-border h-px w-full border-transparent" />
       </div>
 
       <SidebarContent className="items-center gap-3">
         <AddFileButton />
-        <hr className="bg-line h-px w-full border-transparent" />
+        <hr className="bg-sidebar-border h-px w-full border-transparent" />
 
         <SidebarMenu className="gap-2">
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/home'} />}>
-              <Home className="text-ink" />
+              <Home />
               <span>홈</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/documents'} />}>
-              <Paperclip className="text-ink" />
+              <Paperclip />
               <span>저장한 파일</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/notes'} />}>
-              <NotebookPen className="text-ink" />
+              <NotebookPen />
               <span>노트</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href={'/vocab'} />}>
-              <BookA className="text-ink" />
+              <BookA />
               <span>단어장</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -111,25 +108,26 @@ export default function AppSideBar() {
                 render={
                   <SidebarMenuButton
                     className={cn(
-                      'border-line flex h-12 cursor-pointer items-center justify-between rounded-lg border p-3',
+                      'flex h-12 cursor-pointer items-center justify-between rounded-lg p-3 hover:font-normal',
                       // 접힘: 아바타만
                       'group-data-[collapsible=icon]:size-auto! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:rounded-full group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:p-1! group-data-[collapsible=icon]:hover:bg-transparent group-data-[collapsible=icon]:data-popup-open:bg-transparent'
                     )}
                   >
-                    <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex min-w-0 items-center gap-4">
                       <UserAvatar email={userInfo.maskedEmail} />
                       <span className="truncate group-data-[collapsible=icon]:hidden">
                         {userInfo.maskedEmail}
                       </span>
                     </div>
-                    <ChevronsUpDown className="text-muted shrink-0 group-data-[collapsible=icon]:hidden" />
+                    <ChevronsUpDown className="shrink-0 group-data-[collapsible=icon]:hidden" />
                   </SidebarMenuButton>
                 }
               />
 
               {/* 메뉴 버튼 */}
               <DropdownMenuContent
-                side="right"
+                side={isMobile ? 'top' : 'right'}
+                align={isMobile ? 'end' : 'start'}
                 className="w-40"
               >
                 <DropdownMenuItem
