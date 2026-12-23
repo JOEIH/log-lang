@@ -32,12 +32,17 @@ export default function HomeFileItem({ file }: { file: FileItem }) {
           isExpired && 'opacity-30'
         )}
       >
-        <Tag item={label} />
+        <Tag
+          item={label}
+          classname="bg-deep/70"
+        />
         <div className="overflow-hidden font-medium">{file.fileName}</div>
       </div>
 
       <div className="relative z-10 flex w-full items-center justify-between py-2.25 pr-1 pl-3">
-        <div className="text-muted text-xs">{formatDate(file.createdAt)}</div>
+        <div className="text-xs text-[#6E6C5F]">
+          {formatDate(file.createdAt)}
+        </div>
         <FileActionMenu
           fileId={file.fileId}
           fileName={file.fileName}

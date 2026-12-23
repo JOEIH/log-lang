@@ -12,7 +12,6 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
-  --font-myeonjo: var(--font-myeonjo);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,6 +44,7 @@
   --color-line: var(--line);
   --color-deep: var(--deep);
   --color-on-deep: var(--on-deep);
+  --color-green: var(--green);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -104,7 +104,7 @@ input[type='number'] {
 
 :root {
   /* base */
-  --background: #fbfbf9;
+  --background: #f8f7f2;
   --foreground: #252d2f;
   --text: #252d2f;
   --text-secondary: #313b26;
@@ -125,7 +125,7 @@ input[type='number'] {
   --surface-strong: #e8e7db;
 
   /* sidebar */
-  --sidebar: #342d2b;
+  --sidebar: #524d3f;
   --sidebar-foreground: #f4f0e4;
   --sidebar-primary: #5d4e34;
   --sidebar-primary-foreground: #fff3ec;
@@ -156,6 +156,7 @@ input[type='number'] {
   --card-foreground: #032a2f;
   --popover: #fafafa;
   --popover-foreground: #032a2f;
+  --green: #364526;
 }
 
 .dark {

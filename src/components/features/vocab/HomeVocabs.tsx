@@ -17,7 +17,7 @@ export default function HomeVocabs() {
         title="단어장 페이지로"
       />
 
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pb-20">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-1 pb-20">
         {vocabs.length > 0 ? (
           vocabs.map((vocab) => (
             <HomeVocabItem

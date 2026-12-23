@@ -6,10 +6,10 @@ export default function AddFileButton() {
   const { open } = useModalStore();
   return (
     <Button
-      variant="default"
+      variant="secondary"
       aria-label="새로운 파일 추가"
       onClick={() => open({ type: 'file-upload' })}
-      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md px-4 text-sm group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:rounded-md group-data-[collapsible=icon]:px-0 hover:bg-[#68684f]"
+      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md px-4 text-sm group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:rounded-md group-data-[collapsible=icon]:px-0 hover:brightness-120"
     >
       <FilePlusCorner
         className="size-4.5 shrink-0"

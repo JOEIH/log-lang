@@ -3,23 +3,26 @@
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Github from '@/assets/icon/GitHub_Invertocat_Black.svg';
-import { SidebarTrigger } from '../ui/sidebar';
+import { SidebarTrigger, useSidebar } from '../ui/sidebar';
 import { Home } from 'lucide-react';
 
 export default function Header() {
   const pathname = usePathname();
   const isDetailPage = /^\/(documents|notes)\/[^/]+$/.test(pathname);
   const isNotHome = pathname !== '/home';
+  const { open: isOpenSidebar } = useSidebar();
 
   if (isDetailPage) return null;
 
   return (
     <header className="bg-background border-b-line flex h-14.25 w-full flex-none items-center justify-between border border-b px-4">
       <div className="flex items-center gap-3">
-        <SidebarTrigger className="border-line hover:bg-surface text-deep h-8 w-8 cursor-pointer rounded-md border" />
+        <SidebarTrigger
+          className={`border-line hover:bg-surface text-deep h-8 w-8 cursor-pointer rounded-md border ${isOpenSidebar ? 'bg-line hover:bg-line' : ''}`}
+        />
         <Link
           href="/home"
-          className="font-myeonjo text-lg font-extrabold"
+          className="font-serif text-lg font-semibold"
         >
           LogLang
         </Link>

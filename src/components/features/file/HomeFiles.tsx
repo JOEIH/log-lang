@@ -1,7 +1,7 @@
 'use client';
 
 import { useGetHomeFiles } from '@/hooks/file/useGetHomeFiles';
-import { FilePlusCorner, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import HomeFileItem from './HomeFileItem';
 import { useModalStore } from '@/lib/store/useModalStore';
 import HomeSectionHeader from '@/components/common/HomeHeader';
@@ -24,14 +24,13 @@ export default function HomeFiles() {
           <div className="flex h-full min-w-0 flex-1 gap-3.5 overflow-x-auto pt-1 pb-2">
             <button
               aria-label="새 파일 추가"
-              className="hover:text-accent hover:bg-surface-strong/80 bg-surface text-line flex h-52 w-40 flex-none cursor-pointer flex-col items-start justify-between border px-1 py-2 text-sm font-medium"
+              className="hover:text-accent bg-card text-line flex h-52 w-40 flex-none cursor-pointer flex-col items-center justify-center shadow-md hover:brightness-110"
               onClick={() => open({ type: 'file-upload' })}
             >
-              <FilePlusCorner
+              <Plus
                 size={80}
                 strokeWidth={1}
               />
-              <div className="w-full px-2 py-1 text-right">새 파일 추가</div>
             </button>
 
             {files.map((file) => (

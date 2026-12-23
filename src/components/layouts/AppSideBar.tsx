@@ -57,19 +57,19 @@ export default function AppSideBar() {
         </Link>
         <Link
           href="/home"
-          className="font-myeonjo text-lg font-extrabold group-data-[collapsible=icon]:hidden"
+          className="font-serif text-lg font-semibold group-data-[collapsible=icon]:hidden"
         >
           LogLang
         </Link>
       </SidebarHeader>
 
       <div className="px-3">
-        <hr className="bg-sidebar-border h-px w-full border-transparent" />
+        <hr className="bg-line/40 h-px w-full border-transparent" />
       </div>
 
       <SidebarContent className="items-center gap-3">
         <AddFileButton />
-        <hr className="bg-sidebar-border h-px w-full border-transparent" />
+        <hr className="bg-line/40 h-px w-full border-transparent" />
 
         <SidebarMenu className="gap-2">
           <SidebarMenuItem>
