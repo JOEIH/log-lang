@@ -32,7 +32,7 @@ export default async function Home() {
     <HydrationBoundary state={dehydrate(queryClient)}>
       <div className="h-full min-h-0 flex-1 overflow-y-auto">
         {/* 파일: 배경은 전체 폭, 내용은 max-w-230 */}
-        <div className="bg-surface-strong">
+        <div className="bg-sidebar/10">
           <div className="mx-auto max-w-230 px-6 pt-8 pb-11">
             <QuerySuspenseBoundary>
               <HomeFiles />

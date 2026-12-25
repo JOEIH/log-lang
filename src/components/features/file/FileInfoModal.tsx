@@ -14,7 +14,7 @@ export default function FileInfoModal({ fileId }: { fileId: string }) {
   const isExpireSoon = getExpireSoon(file.expiresAt ?? '');
 
   return (
-    <div className="border-line relative z-100 flex h-fit w-[30vw] max-w-160 min-w-[320px] flex-col gap-2 rounded-xl border bg-white">
+    <div className="relative z-100 flex h-fit w-[30vw] max-w-160 min-w-[320px] flex-col gap-2 rounded-xl bg-white shadow-2xl">
       <div className="flex justify-between p-5">
         {/* 파일 제목 */}
         <div className="flex flex-col gap-1.5">
@@ -29,10 +29,10 @@ export default function FileInfoModal({ fileId }: { fileId: string }) {
         <button
           onClick={close}
           aria-label="파일 정보 모달 닫기"
-          className="text-muted hover:bg-surface hover:text-deep border-line h-fit cursor-pointer rounded-lg border p-2"
+          className="text-muted hover:text-deep hover:bg-surface -mt-2 -mr-2 h-fit cursor-pointer rounded-full p-2"
         >
           <X
-            size={18}
+            size={22}
             strokeWidth={1.5}
           />
         </button>

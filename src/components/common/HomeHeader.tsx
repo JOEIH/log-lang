@@ -15,9 +15,9 @@ export default function HomeSectionHeader({
   linkTitle = '전체보기'
 }: HomeSectionHeaderProps) {
   return (
-    <header className="flex items-center gap-3">
+    <header className="flex items-center gap-2">
       <div className="bg-deep mr-1 h-3.5 w-0.5" />
-      <h2 className="text-deep flex-1 text-[20px]">{header}</h2>
+      <h2 className="text-deep flex-1 text-[22px]">{header}</h2>
       <Link
         href={link}
         title={title}

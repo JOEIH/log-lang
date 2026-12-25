@@ -32,14 +32,14 @@ export default function FileUploadModal() {
   }, [fileInfo.url]);
 
   return (
-    <div className="border-line relative flex h-[70vh] max-h-150 w-[40vw] max-w-160 min-w-80 flex-col overflow-hidden rounded-xl border bg-white pt-6">
-      <header className="flex flex-col gap-1 px-6 pb-3">
+    <div className="relative flex h-[70vh] max-h-150 w-[40vw] max-w-160 min-w-80 flex-col overflow-hidden rounded-xl bg-white pt-6 shadow-2xl">
+      <header className="flex flex-col gap-1 pr-3 pb-3 pl-6">
         <div className="flex items-center justify-between">
-          <p className="font-serif text-xl font-semibold">파일 업로드</p>
+          <p className="text-xl">파일 업로드</p>
           <button
             onClick={close}
             aria-label="파일 업로드 모달 닫기"
-            className="text-muted hover:bg-surface hover:text-deep border-line cursor-pointer rounded-lg border p-2"
+            className="text-muted hover:text-deep -mt-2 cursor-pointer rounded-lg p-2"
           >
             <X
               size={18}

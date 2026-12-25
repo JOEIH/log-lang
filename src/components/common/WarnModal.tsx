@@ -19,7 +19,7 @@ export default function WarnModal({
   return (
     <div
       className={cn(
-        'bg-card border-line relative flex min-h-72 w-[30vw] max-w-100 min-w-80 flex-col rounded-xl',
+        'bg-card relative flex min-h-72 w-[30vw] max-w-100 min-w-80 flex-col rounded-xl shadow-2xl',
         'max-h-[calc(100dvh-48px)] min-h-60',
         classname
       )}
@@ -42,11 +42,7 @@ export default function WarnModal({
             <FileExclamationPoint />
           </div>
         </div>
-        {title && (
-          <header className="text-center font-serif text-xl font-semibold">
-            {title}
-          </header>
-        )}
+        {title && <header className="text-center text-xl">{title}</header>}
         <div className="text-ink mb-1 w-full text-center text-[15px] whitespace-pre-wrap">
           {description}
         </div>
