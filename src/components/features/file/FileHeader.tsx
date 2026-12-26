@@ -33,7 +33,7 @@ export default function FileHeader({
 
         <div
           aria-hidden="true"
-          className="bg-line mx-1 hidden h-5 w-px flex-none md:block"
+          className="bg-line ml-1 hidden h-5 w-px flex-none md:block"
         />
 
         <Button

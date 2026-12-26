@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
 import { useDeleteAccount } from '@/hooks/auth/useDeleteAccount';
 import { useModalStore } from '@/lib/store/useModalStore';
 import { CircleAlert } from 'lucide-react';
@@ -10,8 +9,8 @@ export default function DeleteAccount() {
   const { mutateAsync: deleteAccount } = useDeleteAccount();
 
   return (
-    <Button
-      variant="link"
+    <button
+      type="button"
       onClick={() =>
         open({
           type: 'confirm',
@@ -34,10 +33,9 @@ export default function DeleteAccount() {
           }
         })
       }
-      aria-label="회원탈퇴"
-      className="cursor-pointer text-xs text-gray-400"
+      className="w-fit cursor-pointer text-left text-xs text-gray-400 transition-colors hover:border-b hover:border-gray-500 hover:text-gray-600"
     >
       회원탈퇴
-    </Button>
+    </button>
   );
 }

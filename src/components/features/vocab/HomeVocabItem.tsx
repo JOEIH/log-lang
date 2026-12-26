@@ -10,12 +10,14 @@ export default function HomeVocabItem({ vocab }: { vocab: HomeVocabItemType }) {
   const [isTranslatedOpen, setIsTranslatedOpen] = useState(false);
 
   return (
-    <div className="border-surface bg-card flex flex-col items-start justify-start gap-4 border px-3 pt-4 pb-3 shadow-md">
+    <div
+      className={`border-surface flex flex-col items-start justify-start gap-4 border px-3 pt-4 pb-3 shadow-md ${vocab.isKnow ? 'bg-deep/10 text-primary/70 border-none' : 'bg-card'}`}
+    >
       <div className="flex w-full flex-col gap-2.5 px-1.5">
         <div className="flex w-full items-center justify-between">
           <Tag
             item={`${vocab.sourceLang ?? '??'} → ${vocab.targetLang}`}
-            classname="bg-surface text-secondary"
+            classname={`text-secondary ${vocab.isKnow ? 'bg-surface/70' : 'bg-surface '}`}
           />
           {vocab.isKnow ? (
             <Check className="text-[#347D48]" />

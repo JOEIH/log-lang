@@ -22,12 +22,12 @@ export default function VocabItem({
   return (
     <div
       className={cn(
-        'grid items-start py-4 transition-colors',
+        'grid items-start pt-4 transition-colors',
         'grid-cols-[68px_minmax(0,1fr)_48px]',
         'md:grid-cols-[68px_minmax(0,1fr)_minmax(0,1fr)_48px]',
         'lg:grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)_56px]',
         !isLast && 'border-line border-b border-dashed',
-        props.isKnow ? 'bg-[#FAF9F4] hover:bg-[#F6F5EE]' : 'hover:bg-[#FAF9F4]'
+        props.isKnow ? 'bg-[#f1f0e9]' : ''
       )}
     >
       {/* 체크 + 언어쌍 */}
@@ -59,9 +59,11 @@ export default function VocabItem({
       <p
         lang={props.sourceLang}
         className={cn(
-          'col-start-2 row-start-1 min-w-0 pl-3.5 text-pretty wrap-break-word transition-colors lg:pl-6',
+          'col-start-2 row-start-1 min-w-0 pl-3.5 text-pretty wrap-break-word transition-colors md:pl-6 lg:pl-6',
+          // 원문과 번역 사이 선
+          'md:-my-4 md:self-stretch md:border-r md:border-dashed md:border-[#dcdacc] md:py-4 md:pr-4 lg:pr-6',
           props.sourceLang === 'KO' && 'break-keep',
-          props.isKnow ? 'text-[#6F6C5C]' : 'text-ink'
+          props.isKnow ? 'text-ink/60' : 'text-primary'
         )}
       >
         {props.sourceText}
@@ -71,17 +73,17 @@ export default function VocabItem({
       <p
         lang={props.targetLang}
         className={cn(
-          'col-start-2 row-start-2 min-w-0 pl-3.5 text-pretty wrap-break-word transition-colors max-md:mt-1',
-          'md:col-start-3 md:row-start-1 md:pl-8',
+          'col-start-2 row-start-2 min-w-0 pl-3.5 font-medium text-pretty wrap-break-word transition-colors max-md:mt-3',
+          'md:col-start-3 md:row-start-1 md:pl-6',
           props.targetLang === 'KO' && 'break-keep',
-          props.isKnow ? 'text-ink font-semibold' : 'text-deep font-medium'
+          props.isKnow ? 'text-ink/60' : 'text-primary'
         )}
       >
         {props.translatedText}
       </p>
 
       {/* 파일, 노트 칩 */}
-      <div className="col-start-2 row-start-3 mt-3 flex min-w-0 flex-wrap items-center gap-1.5 pl-3.5 md:col-[2/4] md:row-start-2 lg:pl-6">
+      <div className="col-span-full col-start-2 row-start-3 mt-4 flex min-w-0 flex-wrap items-center gap-1.5 border-t border-[#ECEBE2] py-4 pl-3.5 md:col-[2/-1] md:row-start-2 lg:pl-6">
         {props.fileId && (
           <LinkChip
             href={`/documents/${props.fileId}`}

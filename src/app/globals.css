@@ -104,7 +104,7 @@ input[type='number'] {
 
 :root {
   /* base */
-  --background: #f9f9f5;
+  --background: #f8f7f6;
   --foreground: #252d2f;
   --text: #252d2f;
   --text-secondary: #313b26;
@@ -203,4 +203,17 @@ input[type='number'] {
   html {
     @apply font-sans;
   }
+}
+
+@utility binder-holes {
+  background-color: #d5d3c8;
+  background-image:
+    radial-gradient(
+      circle at 50% calc(50% + 1px),
+      #f8f7f6 7px,
+      transparent 7.5px
+    ),
+    radial-gradient(circle, #c4c1b2 8px, transparent 8.5px);
+  background-size: 40px 52px;
+  background-repeat: no-repeat round;
 }

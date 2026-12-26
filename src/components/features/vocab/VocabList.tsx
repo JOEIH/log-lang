@@ -28,12 +28,14 @@ export default function VocabList() {
       <header className="mx-auto flex w-full max-w-230 flex-none flex-col items-end justify-between gap-6 px-6 pt-7">
         <div className="flex w-full flex-1 flex-col gap-1">
           <p className="text-deep text-[27px]">단어장</p>
-          <span className="text-muted text-sm">{data.totalCount}개 단어</span>
+          <span className="text-secondary text-sm">
+            {data.totalCount}개 단어
+          </span>
         </div>
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-scroll">
-        <div className="mx-auto w-full max-w-230 px-6 pb-18">
+        <div className="mx-auto w-full max-w-230 pb-18">
           {data.vocabs.length === 0 ? (
             <EmptyList
               icon={<BookA size={20} />}
