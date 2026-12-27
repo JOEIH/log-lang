@@ -1,8 +1,8 @@
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger
-} from '@/components/ui/tooltip';
+  Popover,
+  PopoverContent,
+  PopoverTrigger
+} from '@/components/ui/popover';
 import { Highlight } from '@/types/word';
 
 interface PageHighlightProps {
@@ -29,8 +29,13 @@ export default function PageHighlight({
 
         // 툴팁박스
         return (
-          <Tooltip key={item.id}>
-            <TooltipTrigger
+          <Popover key={item.id}>
+            <PopoverTrigger
+              openOnHover
+              delay={100}
+              closeDelay={100}
+              nativeButton={false}
+              aria-label={`${item.sourceText} 번역 보기`}
               render={
                 <div
                   style={{
@@ -60,12 +65,12 @@ export default function PageHighlight({
                 </div>
               }
             />
-            <TooltipContent>
+            <PopoverContent>
               <p className="text-base wrap-break-word break-keep">
                 {item.translatedText}
               </p>
-            </TooltipContent>
-          </Tooltip>
+            </PopoverContent>
+          </Popover>
         );
       })}
     </>

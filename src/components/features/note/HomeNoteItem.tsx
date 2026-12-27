@@ -16,7 +16,7 @@ export default function HomeNoteItem({ note }: { note: OverviewNote }) {
 
       <div className="w-0.5 shrink-0 self-stretch border-r-[1.75px] border-l-[1.75px] border-[#b32f2f] p-px" />
       <div className="flex min-w-0 flex-1 flex-col gap-1 py-3.75">
-        <div className="text-deep truncate font-medium">{note.title}</div>
+        <div className="text-deep truncate">{note.title}</div>
         <div className="text-muted flex gap-2.5 text-xs">
           {formatDate(note.createdAt)}
         </div>
