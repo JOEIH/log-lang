@@ -18,12 +18,12 @@ import {
 } from '@floating-ui/react';
 import SelectedTextDrag from '../file/SelectedTextDrag';
 import { TranslatedResult } from '@/types/translate';
-import { usePdfViewerWidth } from '@/hooks/file/usePdfViewerWidth';
 
 interface PdfMainViewProps {
   fileUrl: string;
   fileId: string;
   onLoadSuccessFunc: ({ numPages }: { numPages: number }) => void;
+  containerWidth: number;
   pageNumber: number;
   scale: number;
   onResult: (payload: TranslatedResult) => void;
@@ -34,6 +34,7 @@ export default function PdfMainView({
   fileId,
   onLoadSuccessFunc,
   pageNumber,
+  containerWidth,
   scale,
   onResult
 }: PdfMainViewProps) {
@@ -50,7 +51,6 @@ export default function PdfMainView({
     wordPosition
   } = useTextSelection({ pdfSizeRef, pageNumber });
   const scrollRef = useRef<HTMLDivElement>(null);
-  const containerWidth = usePdfViewerWidth(scrollRef);
   const pageWidth = Math.min(containerWidth - 24, 800);
 
   const nodeId = useFloatingNodeId();

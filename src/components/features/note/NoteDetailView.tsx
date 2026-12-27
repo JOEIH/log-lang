@@ -38,7 +38,7 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
           <div className="flex w-full min-w-0 flex-1 items-center gap-1.5">
             <SidebarTrigger
               className={cn(
-                `border-line text-deep hover:bg-primary/8 hover:text-deep h-8 w-8 flex-none cursor-pointer rounded-md border ${isOpenSidebar ? 'bg-line hover:bg-line' : ''}`
+                `text-ink hover:bg-line h-8 w-8 flex-none cursor-pointer rounded-md ${isOpenSidebar ? 'bg-line' : ''}`
               )}
             />
 
@@ -51,7 +51,7 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
                 else router.push('/notes');
               }}
               aria-label="뒤로가기"
-              className="hover:text-primary text-ink box-border cursor-pointer px-2 transition-colors"
+              className="hover:text-primary hover:bg-line text-ink box-border cursor-pointer px-2 transition-colors"
             >
               <ArrowLeft size={24} />
             </Button>
@@ -70,8 +70,8 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
           <NoteActionMenu
             noteId={note.note.id}
             noteName={note.note.title}
-            buttonVariant="outline"
-            btnCustom="px-3 py-4"
+            buttonVariant="ghost"
+            btnCustom="px-3 py-4 hover:bg-line"
             btnSize="sm"
           />
         </nav>
@@ -86,12 +86,12 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
             <NoteHeader note={note.note} />
           </div>
 
-          <div className="border-line flex border-b bg-white md:rounded-l-sm md:border-r">
+          <div className="border-line bg-card flex border-b md:mx-6 md:rounded-l-sm md:border-r">
             <div
               aria-hidden="true"
               className="binder-holes hidden w-10 flex-none rounded-l-[3px] border-r border-[#e3e1d5] md:block"
             />
-            <div className="relative grid grid-cols-[68px_minmax(0,1fr)_48px] gap-x-4 overflow-clip md:grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)_56px] md:gap-x-6">
+            <div className="relative grid min-w-0 flex-1 grid-cols-[68px_minmax(0,1fr)_48px] gap-x-4 overflow-clip md:grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)_56px] md:gap-x-6">
               {/* 여백선 */}
               <div
                 aria-hidden
@@ -116,7 +116,7 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
                   />
                 ))
               ) : (
-                <div className="col-span-full flex flex-col items-center gap-2 px-4 py-16 text-center">
+                <div className="col-span-full flex w-full flex-col items-center gap-2 px-4 py-16 text-center">
                   <p className="text-deep text-sm font-semibold">
                     저장한 단어가 없습니다
                   </p>

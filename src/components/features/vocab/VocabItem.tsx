@@ -26,7 +26,7 @@ export default function VocabItem({
         'grid-cols-[68px_minmax(0,1fr)_48px]',
         'md:grid-cols-[68px_minmax(0,1fr)_minmax(0,1fr)_48px]',
         'lg:grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)_56px]',
-        !isLast && 'border-line border-b border-dashed',
+        !isLast && 'border-line border-b',
         props.isKnow ? 'bg-[#f1f0e9]' : ''
       )}
     >
@@ -73,7 +73,7 @@ export default function VocabItem({
       <p
         lang={props.targetLang}
         className={cn(
-          'col-start-2 row-start-2 min-w-0 pl-3.5 font-medium text-pretty wrap-break-word transition-colors max-md:mt-3',
+          'col-start-2 row-start-2 min-w-0 pl-3.5 text-pretty wrap-break-word transition-colors max-md:mt-3',
           'md:col-start-3 md:row-start-1 md:pl-6',
           props.targetLang === 'KO' && 'break-keep',
           props.isKnow ? 'text-ink/60' : 'text-primary'
@@ -83,7 +83,7 @@ export default function VocabItem({
       </p>
 
       {/* 파일, 노트 칩 */}
-      <div className="col-span-full col-start-2 row-start-3 mt-4 flex min-w-0 flex-wrap items-center gap-1.5 border-t border-[#ECEBE2] py-4 pl-3.5 md:col-[2/-1] md:row-start-2 lg:pl-6">
+      <div className="col-span-full col-start-2 row-start-3 mt-4 flex min-w-0 flex-wrap items-center gap-4 border-t border-dashed border-[#dcdacc] px-3.5 py-2 md:col-[2/-1] md:row-start-2 md:px-6">
         {props.fileId && (
           <LinkChip
             href={`/documents/${props.fileId}`}

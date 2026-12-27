@@ -30,7 +30,7 @@ export default function FileListGridItem({ file }: { file: FileItem }) {
       <div className={cn('flex flex-col gap-2 p-4', isExpired && 'opacity-30')}>
         <Tag
           item={label}
-          classname="bg-deep/70"
+          classname="bg-deep/50"
         />
 
         <div className="flex w-full min-w-0 flex-1 flex-col gap-2">

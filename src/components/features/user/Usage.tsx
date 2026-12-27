@@ -68,7 +68,7 @@ export function UsageBar() {
 
       {/* 오른쪽: 사용량 */}
       <div className="flex min-w-0 flex-col justify-center gap-1.5 py-5 pr-5 pl-7">
-        <p className="text-ink text-xs font-medium">이번 달 번역 사용량</p>
+        <p className="text-ink text-sm font-medium">이번 달 번역 사용량</p>
         <p
           className={cn(
             'text-2xl leading-tight font-semibold',

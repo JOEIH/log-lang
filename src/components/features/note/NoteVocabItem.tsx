@@ -58,7 +58,7 @@ export default function NoteVocabItem({ vocab }: { vocab: NoteVocab }) {
       {/* 3. 번역 — 모바일에선 원문 아래로 */}
       <p
         className={cn(
-          'col-start-2 row-start-2 min-w-0 font-medium text-pretty wrap-break-word transition-colors max-md:mt-3 md:col-start-3 md:row-start-1 md:pl-3',
+          'col-start-2 row-start-2 min-w-0 text-pretty wrap-break-word transition-colors max-md:mt-3 md:col-start-3 md:row-start-1 md:pl-3',
           vocab.targetLang === 'KO' && 'break-keep',
           vocab.isKnow ? 'text-ink/60' : 'text-primary'
         )}

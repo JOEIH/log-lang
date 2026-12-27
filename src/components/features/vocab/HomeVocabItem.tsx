@@ -11,7 +11,7 @@ export default function HomeVocabItem({ vocab }: { vocab: HomeVocabItemType }) {
 
   return (
     <div
-      className={`border-surface flex flex-col items-start justify-start gap-4 border px-3 pt-4 pb-3 shadow-md ${vocab.isKnow ? 'bg-deep/10 text-primary/70 border-none' : 'bg-card'}`}
+      className={`border-surface flex flex-col items-start justify-start gap-4 border px-3 pt-4 pb-3 shadow-md ${vocab.isKnow ? 'text-primary/70 bg-secondary/15 border-none' : 'bg-card'}`}
     >
       <div className="flex w-full flex-col gap-2.5 px-1.5">
         <div className="flex w-full items-center justify-between">

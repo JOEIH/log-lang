@@ -1,11 +1,12 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { CircleX, File, Plus, X } from 'lucide-react';
+import { CircleX, File, Plus } from 'lucide-react';
 import { useEffect } from 'react';
 import Guidelines from './Guidelines';
 import { Spinner } from '@/components/ui/spinner';
 import { useUploadFile } from '@/hooks/file/useUploadFile';
+import CloseButton from '@/components/modal/CloseButton';
 
 export default function FileUploadModal() {
   const {
@@ -32,20 +33,11 @@ export default function FileUploadModal() {
   }, [fileInfo.url]);
 
   return (
-    <div className="relative flex h-[70vh] max-h-150 w-[40vw] max-w-160 min-w-80 flex-col overflow-hidden rounded-xl bg-white pt-6 shadow-2xl">
-      <header className="flex flex-col gap-1 pr-3 pb-3 pl-6">
+    <div className="relative flex h-[70vh] max-h-150 w-[40vw] max-w-160 min-w-80 flex-col overflow-hidden rounded-xl bg-white pt-5 shadow-2xl">
+      <header className="flex flex-col gap-1 px-5 pb-3">
         <div className="flex items-center justify-between">
           <p className="text-xl">파일 업로드</p>
-          <button
-            onClick={close}
-            aria-label="파일 업로드 모달 닫기"
-            className="text-muted hover:text-deep -mt-2 cursor-pointer rounded-lg p-2"
-          >
-            <X
-              size={18}
-              strokeWidth={1.5}
-            />
-          </button>
+          <CloseButton ariaLabel="파일 업로드 모달 닫기" />
         </div>
         <p className="text-muted w-full text-sm">
           번역하고 싶은 PDF 파일을 업로드해보세요.
@@ -70,7 +62,7 @@ export default function FileUploadModal() {
             onDragEnter={handleDragEnter}
           >
             <label
-              className={`bg-surface border-line hover:border-accent flex w-full flex-1 cursor-pointer flex-col items-center justify-center gap-2.5 rounded-lg border-[1.5px] border-dashed px-8 py-9 text-sm ${fileInfo.file ? 'text-deep' : 'hover:text-accent text-muted'} ${dragging ? 'border-accent text-accent' : ''}`}
+              className={`bg-surface border-line hover:border-accent hover:bg-accent/10 flex w-full flex-1 cursor-pointer flex-col items-center justify-center gap-2.5 rounded-lg border-[1.5px] border-dashed px-8 py-9 text-sm ${fileInfo.file ? 'text-deep' : 'hover:text-accent text-muted'} ${dragging ? 'border-accent text-accent bg-accent/10' : ''}`}
             >
               {/* {fileInfo.url && <div>{fileInfo.name} 미리보기 첫표지</div>} */}
               <input

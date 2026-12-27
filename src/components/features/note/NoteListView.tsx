@@ -47,7 +47,7 @@ export default function NoteListView() {
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-scroll">
-        <div className="mx-auto w-full max-w-230 px-6 pb-18">
+        <div className="mx-auto w-full max-w-230 pb-18">
           {data.notes.length === 0 ? (
             <EmptyList
               icon={<Notebook size={20} />}

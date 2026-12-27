@@ -34,7 +34,7 @@ export default function HomeFileItem({ file }: { file: FileItem }) {
       >
         <Tag
           item={label}
-          classname="bg-deep/70"
+          classname="bg-deep/50"
         />
         <div className="overflow-hidden font-medium">{file.fileName}</div>
       </div>

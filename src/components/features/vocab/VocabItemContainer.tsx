@@ -13,7 +13,7 @@ export default function VocabItemContainer({ data }: { data: VocabGroup }) {
         <span className="text-deep text-sm font-semibold whitespace-nowrap tabular-nums">
           {data.dateLabel}
         </span>
-        <span className="text-ink text-[12.5px] whitespace-nowrap">
+        <span className="text-deep text-[12.5px] whitespace-nowrap">
           {getDayString(data.dateLabel)}
         </span>
         <div className="bg-line h-px flex-1" />

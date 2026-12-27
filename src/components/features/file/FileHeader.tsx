@@ -27,7 +27,7 @@ export default function FileHeader({
         <SidebarTrigger
           aria-label="사이드바 열고 닫기"
           className={cn(
-            `border-line text-deep hover:bg-primary/8 hover:text-deep h-8 w-8 flex-none cursor-pointer rounded-md border ${isOpenSidebar ? 'bg-line hover:bg-line' : ''}`
+            `text-ink hover:bg-line h-8 w-8 flex-none cursor-pointer rounded-md ${isOpenSidebar ? 'bg-line' : ''}`
           )}
         />
 
@@ -43,7 +43,7 @@ export default function FileHeader({
             else router.push('/documents');
           }}
           aria-label="뒤로가기"
-          className="hover:text-primary text-ink box-border cursor-pointer px-2 transition-colors"
+          className="hover:text-primary hover:bg-line text-ink box-border cursor-pointer px-2 transition-colors"
         >
           <ArrowLeft size={24} />
         </Button>
@@ -51,12 +51,12 @@ export default function FileHeader({
         <p className="-ml-0.5 w-full min-w-0 truncate">{file.fileName}</p>
       </div>
 
-      <div className="ml-auto flex flex-none items-center gap-1.5">
+      <div className="ml-auto flex flex-none items-center gap-1">
         {children}
         <Button
-          variant="outline"
+          variant="ghost"
           disabled={!noteId}
-          className="text-deep flex cursor-pointer gap-2 rounded-md border px-3 py-4"
+          className="text-ink hover:bg-line flex cursor-pointer gap-2 rounded-md px-3 py-4"
           onClick={() => router.push(`/notes/${noteId}`)}
         >
           <NotebookPen />
@@ -66,8 +66,8 @@ export default function FileHeader({
         <FileActionMenu
           fileId={fileId}
           fileName={file.fileName}
-          buttonVariant="outline"
-          btnCustom="px-3 py-4"
+          buttonVariant="ghost"
+          btnCustom="px-3 py-4 hover:bg-line"
           btnSize="sm"
         />
       </div>

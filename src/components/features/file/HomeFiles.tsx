@@ -1,7 +1,7 @@
 'use client';
 
 import { useGetHomeFiles } from '@/hooks/file/useGetHomeFiles';
-import { Plus } from 'lucide-react';
+import { Paperclip, Plus } from 'lucide-react';
 import HomeFileItem from './HomeFileItem';
 import { useModalStore } from '@/lib/store/useModalStore';
 import HomeSectionHeader from '@/components/common/HomeHeader';
@@ -17,6 +17,7 @@ export default function HomeFiles() {
         header="저장한 파일"
         link="/documents"
         title="파일 페이지로"
+        icon={<Paperclip size={18} />}
       />
 
       <div className="flex h-full items-center gap-3.5">
@@ -41,13 +42,13 @@ export default function HomeFiles() {
             ))}
           </div>
         ) : (
-          <div className="bg-surface border-line flex w-full flex-col items-start gap-5.5 rounded-lg border-[1.5px] border-dashed px-8 py-7.5 md:flex-row md:items-center">
-            <div className="border-line bg-card text-muted flex h-16.5 w-13.5 items-end justify-center rounded-lg border p-2.25 font-mono text-xs">
+          <div className="bg-background flex w-full flex-col items-start gap-5.5 rounded-lg border-[1.5px] px-8 py-7.5 md:flex-row md:items-center">
+            <div className="border-line bg-card text-muted flex h-16.5 w-13.5 items-end justify-center rounded-sm border p-2.25 font-mono text-xs">
               PDF
             </div>
             <div className="flex flex-1 flex-col gap-1">
               <p className="text-deep text-[17px] font-bold">
-                첫 파일을 올려보세요
+                첫 파일을 올려보세요 !
               </p>
               <p className="text-muted text-sm">
                 PDF 파일에서 모르는 문장을 드래그하고 원하는 언어로 번역할 수

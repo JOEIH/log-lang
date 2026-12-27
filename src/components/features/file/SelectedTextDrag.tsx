@@ -22,7 +22,7 @@ export default function SelectedTextDrag({
             top: rect.y * pageHeight,
             width: rect.width * pageWidth,
             height: rect.height * pageHeight,
-            backgroundColor: 'rgba(247, 146, 54, 0.4)', // 하이라이트 색
+            backgroundColor: 'rgba(231, 200, 63, 0.4)', // 하이라이트 색
             zIndex: 10,
             pointerEvents: 'none'
           }}

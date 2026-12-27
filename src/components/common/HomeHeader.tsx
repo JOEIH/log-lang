@@ -1,23 +1,30 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import React from 'react';
 
 interface HomeSectionHeaderProps {
   header: string;
   link: string;
   title: string;
   linkTitle?: string;
+  icon?: React.ReactNode;
 }
 
 export default function HomeSectionHeader({
   header,
   link,
   title,
-  linkTitle = '전체보기'
+  linkTitle = '전체보기',
+  icon
 }: HomeSectionHeaderProps) {
   return (
-    <header className="flex items-center gap-2">
-      <div className="bg-deep mr-1 h-3.5 w-0.5" />
-      <h2 className="text-deep flex-1 text-[22px]">{header}</h2>
+    <header className="flex items-center justify-between">
+      <div className="flex items-center gap-3">
+        {icon}
+        <div className="text-primary relative isolate w-fit text-[21px] leading-snug font-medium tracking-tight before:absolute before:-inset-x-1 before:bottom-px before:-z-10 before:h-[45%] before:-skew-y-1 before:bg-[#f1e8be] before:content-['']">
+          {header}
+        </div>
+      </div>
       <Link
         href={link}
         title={title}

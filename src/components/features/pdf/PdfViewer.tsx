@@ -1,6 +1,6 @@
 'use client';
 
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, useRef, useState } from 'react';
 import { pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
@@ -19,6 +19,7 @@ import { TranslatedResult } from '@/types/translate';
 import TranslationResult from '../translation/TranslationResult';
 import { cn } from '@/lib/utils';
 import FileHeader from '../file/FileHeader';
+import { usePdfViewerWidth } from '@/hooks/file/usePdfViewerWidth';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/legacy/build/pdf.worker.min.mjs',
@@ -38,6 +39,8 @@ export default function PdfViewer({
   const [pageNumber, setPageNumber] = useState<number>(1);
   const { scale, zoomIn, zoomOut } = useZoomInOut();
   const [panelOpen, setPanelOpen] = useState(false);
+  const viewerAreaRef = useRef<HTMLDivElement>(null);
+  const containerWidth = usePdfViewerWidth(viewerAreaRef);
 
   // 번역 결과
   const { targetLang } = useTranslationStore();
@@ -100,7 +103,7 @@ export default function PdfViewer({
         variant="ghost"
         disabled={pageNumber <= 1}
         onClick={goPrevPage}
-        className="hover:bg-primary/8 cursor-pointer"
+        className="hover:bg-line cursor-pointer"
       >
         <ChevronLeft />
       </Button>
@@ -121,7 +124,7 @@ export default function PdfViewer({
         variant="ghost"
         disabled={!numPages || pageNumber >= numPages}
         onClick={goNextPage}
-        className="hover:bg-primary/8 cursor-pointer"
+        className="hover:bg-line cursor-pointer"
       >
         <ChevronRight />
       </Button>
@@ -137,14 +140,14 @@ export default function PdfViewer({
 
         {/* 번역 패널 버튼 */}
         <Button
-          variant="outline"
+          variant="ghost"
           onClick={() => setPanelOpen(!panelOpen)}
           aria-label="번역 패널 열고 닫기"
           className={cn(
-            'text-deep hover:text-deep cursor-pointer rounded-md text-sm',
+            'text-ink cursor-pointer rounded-md text-sm',
             panelOpen
               ? 'border-accent bg-accent/10 hover:bg-accent/15'
-              : 'border-line hover:bg-primary/8 bg-transparent'
+              : 'hover:bg-line bg-transparent'
           )}
         >
           <Languages />
@@ -152,13 +155,17 @@ export default function PdfViewer({
         </Button>
       </FileHeader>
 
-      <div className="flex min-h-0 w-full flex-1 overflow-hidden">
-        <div className="bg-deep/60 relative flex min-h-0 w-full min-w-0 flex-1 flex-col">
+      <div
+        ref={viewerAreaRef}
+        className="flex min-h-0 w-full flex-1 overflow-hidden"
+      >
+        <div className="relative flex min-h-0 w-full min-w-0 flex-1 flex-col bg-olive-400/90">
           <PdfMainView
             fileUrl={fileUrl}
             fileId={fileId}
             onLoadSuccessFunc={onDocumentLoadSuccess}
             pageNumber={pageNumber}
+            containerWidth={containerWidth}
             scale={scale}
             onResult={handleResult}
           />

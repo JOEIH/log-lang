@@ -94,7 +94,7 @@ input[type='number'] {
 }
 
 .react-pdf__Page__textContent ::selection {
-  background: rgba(193, 134, 74, 0.2);
+  background: rgba(231, 200, 63, 0.4);
   color: transparent;
 }
 
@@ -104,7 +104,7 @@ input[type='number'] {
 
 :root {
   /* base */
-  --background: #f8f7f6;
+  --background: #fafaf9;
   --foreground: #252d2f;
   --text: #252d2f;
   --text-secondary: #313b26;

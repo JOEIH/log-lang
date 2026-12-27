@@ -52,7 +52,7 @@ export default function PageHighlight({
                         top: (rect.y - minY) * pageHeight,
                         width: rect.width * pageWidth,
                         height: rect.height * pageHeight,
-                        backgroundColor: 'rgba(193,134,74,.30)', // 하이라이트 색
+                        backgroundColor: 'rgba(231, 200, 63, 0.4)', // 하이라이트 색
                         pointerEvents: 'none' // 툴팁박스가 hover 전담
                       }}
                     />
@@ -61,7 +61,9 @@ export default function PageHighlight({
               }
             />
             <TooltipContent>
-              <p className="text-base">{item.translatedText}</p>
+              <p className="text-base wrap-break-word break-keep">
+                {item.translatedText}
+              </p>
             </TooltipContent>
           </Tooltip>
         );
