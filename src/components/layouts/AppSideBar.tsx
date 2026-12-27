@@ -33,6 +33,7 @@ import { UserAvatar } from '../features/user/UserAvatar';
 import { cn } from '@/lib/utils';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import Image from 'next/image';
 
 export default function AppSideBar() {
   const pathname = usePathname();
@@ -53,7 +54,13 @@ export default function AppSideBar() {
           href="/home"
           className="bg-deep text-background flex h-8 w-8 flex-none cursor-pointer items-center justify-center rounded-md font-serif"
         >
-          L
+          <Image
+            src="/icons/logo.svg"
+            alt=""
+            width={44}
+            height={44}
+            className="shrink-0"
+          />
         </Link>
         <Link
           href="/home"

@@ -27,8 +27,9 @@ export default function Start() {
           <p className="max-w-135 text-[clamp(15px,1.6vw,17px)] leading-[1.75] text-pretty break-keep">
             원어 문서를 읽다가 막히는 부분이 있나요?
             <br />
-            PDF를 업로드하고 모르는 문장을 드래그해보세요. 번역부터 저장까지 한
-            흐름으로 이어집니다.
+            PDF를 업로드하고 모르는 문장을 드래그해보세요. <br />
+            스스로 해석하고 싶은 문장과 단어를 저장해 나만의 단어장을
+            만들어보세요.
           </p>
           <Link
             href="/login"
@@ -48,7 +49,7 @@ export default function Start() {
             className="bg-accent absolute inset-x-[6%] top-[14%] bottom-[-6%] rounded-[40px] opacity-15 blur-[60px]"
           />
           <Image
-            src="/landing/2.png"
+            src="/landing/0.png"
             alt="PDF에서 문장을 드래그해 번역하고, 오른쪽 패널에서 결과를 확인하는 LogLang 파일 화면"
             width={1800}
             height={1028}
@@ -70,8 +71,8 @@ export default function Start() {
             언어 학습을 돕는 서비스입니다
           </h2>
           <p className="max-w-120 text-[15px] leading-[1.7] text-pretty break-keep text-[#6F6C5C]">
-            번역한 문장은 사라지지 않고 노트와 단어장에 쌓입니다. 언제든 다시
-            읽고 외울 수 있어요.
+            번역한 문장은 사라지지 않고 노트와 단어장에 쌓입니다.
+            <br /> 언제든 다시 읽고 해석해 볼 수 있어요.
           </p>
         </div>
 
@@ -137,7 +138,8 @@ export default function Start() {
       <section className="mx-auto max-w-290 px-[clamp(18px,4vw,40px)] pt-[clamp(96px,12vw,160px)] pb-[clamp(56px,8vw,88px)]">
         <div className="bg-deep flex flex-col items-center gap-5.5 rounded-3xl px-6 py-[clamp(48px,7vw,80px)] text-center">
           <h2 className="text-on-deep font-serif text-[clamp(24px,3.4vw,28px)] font-bold tracking-[-0.02em] break-keep">
-            지금 읽고 있는 문서부터 시작해 보세요
+            번역기가 필요하지 않을 때까지 LogLang과 함께해요. <br />
+            지금 읽고 있는 문서부터 시작해 볼까요?
           </h2>
           <p className="text-[15px] break-keep text-[#D9D7C8]">
             구글 계정 하나면 바로 시작할 수 있어요.

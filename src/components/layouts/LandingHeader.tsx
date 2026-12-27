@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
@@ -27,10 +28,14 @@ export function LandingHeader() {
           href="/"
           className="flex items-center gap-2.5"
         >
-          <span className="bg-deep text-on-deep grid size-7.5 place-items-center rounded-lg font-serif text-[15px] font-semibold">
-            L
-          </span>
-          <span className="text-deep font-myeonjo text-[19px] font-extrabold tracking-[-0.01em]">
+          <Image
+            src="/icons/logo.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="shrink-0"
+          />
+          <span className="text-deep font-serif text-[19px] font-extrabold tracking-[-0.01em]">
             LogLang
           </span>
         </Link>

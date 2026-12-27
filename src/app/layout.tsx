@@ -36,6 +36,13 @@ export const metadata: Metadata = {
     date: false,
     email: false,
     address: false
+  },
+  icons: {
+    icon: [
+      { url: '/icons/favicon.ico', sizes: '48x48' },
+      { url: '/icons/icon.svg', type: 'image/svg+xml' }
+    ],
+    apple: '/icons/apple-icon.png'
   }
 };
 

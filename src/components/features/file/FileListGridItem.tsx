@@ -38,7 +38,7 @@ export default function FileListGridItem({ file }: { file: FileItem }) {
             {file.fileName}
           </div>
           <p className="text-muted text-xs">
-            {file.notes ? '연결된 노트 있음' : '연결된 노트 없음'}
+            {file.notes[0] ? '연결된 노트 있음' : '연결된 노트 없음'}
           </p>
         </div>
       </div>
