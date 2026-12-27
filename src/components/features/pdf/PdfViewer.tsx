@@ -1,16 +1,25 @@
 'use client';
 
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, useRef, useState } from 'react';
 import { pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import PdfMainView from './PdfMainView';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight, Languages, Minus, Plus } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Languages,
+  Minus,
+  Plus
+} from 'lucide-react';
 import { useZoomInOut } from '@/hooks/file/useZoomInOut';
 import { useTranslationStore } from '@/lib/store/useTranslationStore';
 import { TranslatedResult } from '@/types/translate';
 import TranslationResult from '../translation/TranslationResult';
+import { cn } from '@/lib/utils';
+import FileHeader from '../file/FileHeader';
+import { usePdfViewerWidth } from '@/hooks/file/usePdfViewerWidth';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/legacy/build/pdf.worker.min.mjs',
@@ -30,6 +39,8 @@ export default function PdfViewer({
   const [pageNumber, setPageNumber] = useState<number>(1);
   const { scale, zoomIn, zoomOut } = useZoomInOut();
   const [panelOpen, setPanelOpen] = useState(false);
+  const viewerAreaRef = useRef<HTMLDivElement>(null);
+  const containerWidth = usePdfViewerWidth(viewerAreaRef);
 
   // 번역 결과
   const { targetLang } = useTranslationStore();
@@ -86,78 +97,103 @@ export default function PdfViewer({
     }
   };
 
+  const pager = (
+    <div className="flex flex-1 items-center justify-start gap-1.5 text-sm">
+      <Button
+        variant="ghost"
+        disabled={pageNumber <= 1}
+        onClick={goPrevPage}
+        className="hover:bg-line cursor-pointer"
+      >
+        <ChevronLeft />
+      </Button>
+      <input
+        type="number"
+        min={1}
+        className="text-deep outline-line bg-card focus:outline-accent w-10 justify-end rounded-sm py-1 text-center outline"
+        max={numPages || 1}
+        value={inputValue}
+        onChange={handlePageInput}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') handleSubmitPageInput();
+        }}
+      />
+      <span className="text-muted">/</span>
+      <span className="text-muted">{numPages}</span>
+      <Button
+        variant="ghost"
+        disabled={!numPages || pageNumber >= numPages}
+        onClick={goNextPage}
+        className="hover:bg-line cursor-pointer"
+      >
+        <ChevronRight />
+      </Button>
+    </div>
+  );
+
   return (
     <div className="relative flex h-full w-full flex-1 flex-col items-center">
-      {/* PDF Viewer 상단 고정 컨트롤 바 */}
-      <nav className="border-line z-10 flex w-full flex-none items-center border-b py-3 pr-4 pl-2.5">
-        <div className="flex flex-1 items-center gap-2 text-sm">
-          <Button
-            variant="ghost"
-            disabled={pageNumber <= 1}
-            onClick={goPrevPage}
-            className="cursor-pointer"
-          >
-            <ArrowLeft />
-          </Button>
-          <input
-            type="number"
-            min={1}
-            className="text-deep outline-line bg-card focus:outline-accent w-10 justify-end rounded-md py-1 text-center font-mono outline"
-            max={numPages || 1}
-            value={inputValue}
-            onChange={handlePageInput}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') handleSubmitPageInput();
-            }}
-          />
-          <span className="text-muted">/</span>
-          <span className="text-muted">{numPages}</span>
-          <Button
-            variant="ghost"
-            disabled={!numPages || pageNumber >= numPages}
-            onClick={goNextPage}
-            className="cursor-pointer"
-          >
-            <ArrowRight />
-          </Button>
-        </div>
+      {/* PDF 렌더링 영역 */}
+      <FileHeader fileId={fileId}>
+        {/* 데스크톱: 헤더 안 */}
+        <div className="hidden md:block">{pager}</div>
 
         {/* 번역 패널 버튼 */}
         <Button
-          variant="outline"
+          variant="ghost"
           onClick={() => setPanelOpen(!panelOpen)}
           aria-label="번역 패널 열고 닫기"
-          className={`text-deep hover:border-accent hover:bg-surface cursor-pointer rounded-md text-sm ${panelOpen ? 'border-accent bg-accent/5 hover:text-deep hover:bg-accent/10' : 'hover:text-deep'}`}
+          className={cn(
+            'text-ink cursor-pointer rounded-md text-sm',
+            panelOpen
+              ? 'border-accent bg-accent/10 hover:bg-accent/15'
+              : 'hover:bg-line bg-transparent'
+          )}
         >
           <Languages />
-          번역
+          <span className="hidden md:inline">번역</span>
         </Button>
-      </nav>
+      </FileHeader>
 
-      {/* PDF 렌더링 영역 */}
-      <div className="flex min-h-0 w-full flex-1 overflow-hidden">
-        <div className="relative flex min-h-0 w-full min-w-0 flex-1 flex-col bg-[#22251C]/80">
+      <div
+        ref={viewerAreaRef}
+        className="flex min-h-0 w-full flex-1 overflow-hidden"
+      >
+        <div className="relative flex min-h-0 w-full min-w-0 flex-1 flex-col bg-olive-400/90">
           <PdfMainView
             fileUrl={fileUrl}
             fileId={fileId}
             onLoadSuccessFunc={onDocumentLoadSuccess}
             pageNumber={pageNumber}
+            containerWidth={containerWidth}
             scale={scale}
             onResult={handleResult}
           />
-          <div className="absolute right-9 bottom-9 z-10 flex flex-col">
+
+          {/* 모바일: PDF 아래쪽에 띄움 */}
+          <div className="bg-card absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-lg p-1 shadow-[0_0_4px_1px_rgba(0,0,0,0.12)] md:hidden">
+            {pager}
+          </div>
+
+          <div className="bg-card absolute right-4 bottom-4 z-10 flex flex-col overflow-hidden rounded-lg shadow-[0_0_4px_1px_rgba(0,0,0,0.12)] md:right-9 md:bottom-9">
             <Button
               aria-label="확대"
-              variant="outline"
-              className="bg-card box-border h-9.5 w-9.5 cursor-pointer rounded-none rounded-t-lg border-b-0 active:not-aria-[haspopup]:translate-y-0"
+              variant="ghost"
+              className="text-primary hover:bg-surface hover:text-primary h-9.5 w-9.5 cursor-pointer rounded-none focus-visible:ring-inset active:not-aria-[haspopup]:translate-y-0"
               onClick={zoomIn}
             >
               <Plus />
             </Button>
+
+            <div
+              aria-hidden="true"
+              className="bg-line h-px"
+            />
+
             <Button
               aria-label="축소"
-              variant="outline"
-              className="bg-card box-border h-9.5 w-9.5 cursor-pointer rounded-none rounded-b-lg active:not-aria-[haspopup]:translate-y-0"
+              variant="ghost"
+              className="text-primary hover:bg-surface hover:text-primary h-9.5 w-9.5 cursor-pointer rounded-none focus-visible:ring-inset active:not-aria-[haspopup]:translate-y-0"
               onClick={zoomOut}
             >
               <Minus />

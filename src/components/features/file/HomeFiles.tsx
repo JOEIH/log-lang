@@ -1,7 +1,7 @@
 'use client';
 
 import { useGetHomeFiles } from '@/hooks/file/useGetHomeFiles';
-import { FilePlusCorner, Plus } from 'lucide-react';
+import { Paperclip, Plus } from 'lucide-react';
 import HomeFileItem from './HomeFileItem';
 import { useModalStore } from '@/lib/store/useModalStore';
 import HomeSectionHeader from '@/components/common/HomeHeader';
@@ -12,26 +12,26 @@ export default function HomeFiles() {
   const { open } = useModalStore();
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-6">
       <HomeSectionHeader
         header="저장한 파일"
         link="/documents"
         title="파일 페이지로"
+        icon={<Paperclip size={18} />}
       />
 
       <div className="flex h-full items-center gap-3.5">
         {files.length > 0 ? (
-          <div className="flex h-full min-w-0 flex-1 gap-3.5 overflow-x-auto py-3">
+          <div className="flex h-full min-w-0 flex-1 gap-3.5 overflow-x-auto pt-1 pb-2">
             <button
               aria-label="새 파일 추가"
-              className="hover:text-accent hover:border-accent text-muted border-line flex h-53.5 w-40 flex-none cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed p-8 font-medium"
+              className="hover:text-accent bg-card text-line flex h-52 w-40 flex-none cursor-pointer flex-col items-center justify-center shadow-md hover:brightness-110"
               onClick={() => open({ type: 'file-upload' })}
             >
-              <FilePlusCorner
-                size={30}
-                strokeWidth={1.5}
+              <Plus
+                size={80}
+                strokeWidth={1}
               />
-              파일 추가
             </button>
 
             {files.map((file) => (
@@ -42,13 +42,13 @@ export default function HomeFiles() {
             ))}
           </div>
         ) : (
-          <div className="bg-surface border-line flex w-full flex-col items-start gap-5.5 rounded-lg border-[1.5px] border-dashed px-8 py-7.5 md:flex-row md:items-center">
-            <div className="border-line bg-card text-muted flex h-16.5 w-13.5 items-end justify-center rounded-lg border p-2.25 font-mono text-xs">
+          <div className="bg-background flex w-full flex-col items-start gap-5.5 rounded-lg border-[1.5px] px-8 py-7.5 md:flex-row md:items-center">
+            <div className="border-line bg-card text-muted flex h-16.5 w-13.5 items-end justify-center rounded-sm border p-2.25 font-mono text-xs">
               PDF
             </div>
             <div className="flex flex-1 flex-col gap-1">
               <p className="text-deep text-[17px] font-bold">
-                첫 파일을 올려보세요
+                첫 파일을 올려보세요 !
               </p>
               <p className="text-muted text-sm">
                 PDF 파일에서 모르는 문장을 드래그하고 원하는 언어로 번역할 수

@@ -23,6 +23,7 @@ interface PdfMainViewProps {
   fileUrl: string;
   fileId: string;
   onLoadSuccessFunc: ({ numPages }: { numPages: number }) => void;
+  containerWidth: number;
   pageNumber: number;
   scale: number;
   onResult: (payload: TranslatedResult) => void;
@@ -33,6 +34,7 @@ export default function PdfMainView({
   fileId,
   onLoadSuccessFunc,
   pageNumber,
+  containerWidth,
   scale,
   onResult
 }: PdfMainViewProps) {
@@ -49,6 +51,7 @@ export default function PdfMainView({
     wordPosition
   } = useTextSelection({ pdfSizeRef, pageNumber });
   const scrollRef = useRef<HTMLDivElement>(null);
+  const pageWidth = Math.min(containerWidth - 24, 800);
 
   const nodeId = useFloatingNodeId();
   const { refs, floatingStyles, context, update } = useFloating({
@@ -137,7 +140,7 @@ export default function PdfMainView({
         ref={scrollRef}
         onPointerUp={handlePointerUp}
         onPointerDown={handlePointerDown}
-        className="items-center-s flex h-full w-full flex-col justify-center-safe overflow-auto overscroll-contain"
+        className="flex h-full w-full flex-col items-center justify-center-safe overflow-auto overscroll-contain"
       >
         <div className="m-auto w-fit flex-none">
           <Document
@@ -148,15 +151,17 @@ export default function PdfMainView({
               ref={pdfSizeRef}
               style={{ position: 'relative' }}
             >
-              <Page
-                scale={scale}
-                width={800}
-                pageNumber={pageNumber}
-                renderTextLayer={true}
-                renderAnnotationLayer={false}
-                onRenderSuccess={onPageRenderSuccess}
-                className="shadow-[0_8px_28px_rgba(0,0,0,0.09)]"
-              />
+              {containerWidth > 0 && (
+                <Page
+                  scale={scale}
+                  width={pageWidth}
+                  pageNumber={pageNumber}
+                  renderTextLayer={true}
+                  renderAnnotationLayer={false}
+                  onRenderSuccess={onPageRenderSuccess}
+                  className="shadow-[0_8px_28px_rgba(0,0,0,0.09)]"
+                />
+              )}
               {pdfSize.width > 0 && (
                 <>
                   <PageHighlight

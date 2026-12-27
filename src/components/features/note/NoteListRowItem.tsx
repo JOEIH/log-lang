@@ -6,7 +6,7 @@ import NoteActionMenu from './NoteActionMenu';
 export default function NoteListRowItem({ note }: { note: OverviewNote }) {
   const formattedUpdatedAt = formatDate(note.updatedAt);
   return (
-    <div className="border-line hover:bg-surface relative col-span-full grid cursor-pointer grid-cols-subgrid items-center gap-2.5 border-b px-4.5 py-3.5">
+    <div className="border-line hover:bg-card relative col-span-full grid cursor-pointer grid-cols-subgrid items-center gap-2.5 border-b px-4.5 py-3.5">
       <Link
         href={`/notes/${note.id}`}
         className="absolute inset-0"
@@ -24,10 +24,10 @@ export default function NoteListRowItem({ note }: { note: OverviewNote }) {
         </div>
       </div>
 
-      <p className="text-muted hidden min-w-0 justify-self-center truncate font-mono text-sm md:block">
+      <p className="hidden min-w-0 justify-self-center truncate text-sm md:block">
         {note.vocabCount}
       </p>
-      <p className="text-muted hidden min-w-0 justify-self-center font-mono text-sm md:block">
+      <p className="hidden min-w-0 justify-self-center text-sm md:block">
         {formattedUpdatedAt}
       </p>
 

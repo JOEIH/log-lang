@@ -3,7 +3,7 @@
 import { useGetNoteDetail } from '@/hooks/note/useGetNoteDetail';
 import NoteHeader from './NoteHeader';
 import NoteVocabItem from './NoteVocabItem';
-import { SidebarTrigger } from '@/components/ui/sidebar';
+import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import NoteActionMenu from './NoteActionMenu';
@@ -17,6 +17,7 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const [showTitle, setShowTitle] = useState(false);
+  const { open: isOpenSidebar } = useSidebar();
 
   useEffect(() => {
     const target = titleRef.current;
@@ -32,11 +33,17 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
 
   return (
     <div className="flex h-dvh w-full flex-col overflow-hidden">
-      <header className="border-line flex h-14 w-full flex-none items-center gap-2.5 border-b px-6">
-        <nav className="flex w-full items-center gap-2">
-          <div className="flex w-full min-w-0 flex-1 items-center gap-2.5">
-            <SidebarTrigger className="border-line hover:bg-surface text-deep h-8 w-8 cursor-pointer rounded-md border" />
+      <header className="border-line flex h-14.25 w-full flex-none items-center gap-1 border-b px-4">
+        <nav className="flex w-full items-center gap-1.5">
+          <div className="flex w-full min-w-0 flex-1 items-center gap-1.5">
+            <SidebarTrigger
+              className={cn(
+                `text-ink hover:bg-line h-8 w-8 flex-none cursor-pointer rounded-md ${isOpenSidebar ? 'bg-line' : ''}`
+              )}
+            />
+
             <hr className="bg-line ml-1 h-5 w-px border-transparent" />
+
             <Button
               variant="ghost"
               onClick={() => {
@@ -44,10 +51,11 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
                 else router.push('/notes');
               }}
               aria-label="뒤로가기"
-              className="hover:text-primary text-ink box-border cursor-pointer px-2 transition-colors"
+              className="hover:text-primary hover:bg-line text-ink box-border cursor-pointer px-2 transition-colors"
             >
               <ArrowLeft size={24} />
             </Button>
+
             <p
               aria-hidden={!showTitle}
               className={cn(
@@ -62,8 +70,8 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
           <NoteActionMenu
             noteId={note.note.id}
             noteName={note.note.title}
-            buttonVariant="outline"
-            btnCustom="px-3 py-4"
+            buttonVariant="ghost"
+            btnCustom="px-3 py-4 hover:bg-line"
             btnSize="sm"
           />
         </nav>
@@ -73,45 +81,51 @@ export default function NoteDetailView({ noteId }: { noteId: string }) {
         ref={scrollRef}
         className="min-h-0 flex-1 overflow-y-auto"
       >
-        <div className="mx-auto mt-10 w-full max-w-230 px-6 pb-24">
+        <div className="mx-auto w-full max-w-230 pb-24">
           <div ref={titleRef}>
             <NoteHeader note={note.note} />
           </div>
 
-          <div className="border-line relative mt-7 grid grid-cols-[68px_minmax(0,1fr)_48px] gap-x-4 overflow-clip rounded-xl border bg-white md:grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)_56px] md:gap-x-6">
-            {/* 여백선 */}
+          <div className="border-line bg-card flex border-b md:mx-6 md:rounded-l-sm md:border-r">
             <div
-              aria-hidden
-              className="bg-accent/40 pointer-events-none absolute inset-y-0 left-16.5 z-10 w-px md:left-22"
+              aria-hidden="true"
+              className="binder-holes hidden w-10 flex-none rounded-l-[3px] border-r border-[#e3e1d5] md:block"
             />
+            <div className="relative grid min-w-0 flex-1 grid-cols-[68px_minmax(0,1fr)_48px] gap-x-4 overflow-clip md:grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)_56px] md:gap-x-6">
+              {/* 여백선 */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 left-16.5 z-10 w-px bg-[#b32f2f]/60 md:left-21.5"
+              />
 
-            {/* 제목 행 */}
-            <div className="bg-surface border-line sticky top-0 z-20 col-span-full grid min-h-10.5 grid-cols-subgrid items-center border-b text-[12.5px] font-medium whitespace-nowrap text-[#6F6C5C]">
-              <div className="justify-self-center">암기</div>
-              <div>
-                원문<span className="md:hidden"> · 번역</span>
+              {/* 제목 행 */}
+              <div className="border-line text-sidebar sticky top-0 z-20 col-span-full grid min-h-10.5 grid-cols-subgrid items-center border-b-[1.5px] bg-[#D5D3C8] text-[12.5px] font-medium whitespace-nowrap">
+                <div className="justify-self-center">암기</div>
+                <div>
+                  원문<span className="md:hidden"> · 번역</span>
+                </div>
+                <div className="hidden md:block">번역</div>
+                <div />
               </div>
-              <div className="hidden md:block">번역</div>
-              <div />
+
+              {note.vocabs.length > 0 ? (
+                note.vocabs.map((voca) => (
+                  <NoteVocabItem
+                    key={voca.id}
+                    vocab={voca}
+                  />
+                ))
+              ) : (
+                <div className="col-span-full flex w-full flex-col items-center gap-2 px-4 py-16 text-center">
+                  <p className="text-deep text-sm font-semibold">
+                    저장한 단어가 없습니다
+                  </p>
+                  <p className="text-ink text-[13px]">
+                    원본 파일에서 텍스트를 드래그해 번역하고 저장해 보세요.
+                  </p>
+                </div>
+              )}
             </div>
-
-            {note.vocabs.length > 0 ? (
-              note.vocabs.map((voca) => (
-                <NoteVocabItem
-                  key={voca.id}
-                  vocab={voca}
-                />
-              ))
-            ) : (
-              <div className="col-span-full flex flex-col items-center gap-2 px-4 py-16 text-center">
-                <p className="text-deep text-sm font-semibold">
-                  저장한 단어가 없습니다
-                </p>
-                <p className="text-ink text-[13px]">
-                  원본 파일에서 텍스트를 드래그해 번역하고 저장해 보세요.
-                </p>
-              </div>
-            )}
           </div>
         </div>
       </main>

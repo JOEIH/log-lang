@@ -10,7 +10,7 @@ export default function NoteHeader({ note }: { note: NoteDetailType }) {
 
   return (
     <>
-      <div className="flex flex-col gap-y-6 sm:gap-1">
+      <div className="flex flex-col gap-y-6 px-6 py-7 sm:gap-1">
         {/* 제목 */}
         <p className="text-deep text-2xl font-semibold">{note.title}</p>
 

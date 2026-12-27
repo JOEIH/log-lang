@@ -12,7 +12,6 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
-  --font-myeonjo: var(--font-myeonjo);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,6 +44,7 @@
   --color-line: var(--line);
   --color-deep: var(--deep);
   --color-on-deep: var(--on-deep);
+  --color-green: var(--green);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -94,7 +94,7 @@ input[type='number'] {
 }
 
 .react-pdf__Page__textContent ::selection {
-  background: rgba(193, 134, 74, 0.2);
+  background: rgba(231, 200, 63, 0.4);
   color: transparent;
 }
 
@@ -104,7 +104,7 @@ input[type='number'] {
 
 :root {
   /* base */
-  --background: #fbfbf9;
+  --background: #fafaf9;
   --foreground: #252d2f;
   --text: #252d2f;
   --text-secondary: #313b26;
@@ -114,24 +114,24 @@ input[type='number'] {
   --primary-foreground: #ede8ef;
   --secondary: #313b26; /* 보조 요소 */
   --secondary-foreground: #dbd5dd;
-  --accent: #c1864a; /* 메인 강조색(CTA 등) */
+  --accent: #a36629; /* 메인 강조색(CTA 등) */
   --on-accent: FFFFFF;
-  --accent-foreground: #c4c2b5;
+  --accent-foreground: #ffffff;
   --accent-strong: #c1864a; /* 보조 강조색(hover, 뱃지 등) */
   --accent-strong-foreground: #4a2c05;
 
   /* surfaces */
   --surface: #f1f0e8;
-  --surface-strong: #e3e3e3;
+  --surface-strong: #e8e7db;
 
   /* sidebar */
-  --sidebar: #f1f0e8;
-  --sidebar-foreground: #4a4436;
+  --sidebar: #524d3f;
+  --sidebar-foreground: #f4f0e4;
   --sidebar-primary: #5d4e34;
   --sidebar-primary-foreground: #fff3ec;
-  --sidebar-accent: #dedcd1; /* hover */
+  --sidebar-accent: #948c67; /* hover */
   --sidebar-accent-foreground: #032a2f;
-  --sidebar-border: #dcdacb;
+  --sidebar-border: #61503a;
   --sidebar-ring: #f79236;
 
   --deep: #313b26;
@@ -156,6 +156,7 @@ input[type='number'] {
   --card-foreground: #032a2f;
   --popover: #fafafa;
   --popover-foreground: #032a2f;
+  --green: #364526;
 }
 
 .dark {
@@ -202,4 +203,17 @@ input[type='number'] {
   html {
     @apply font-sans;
   }
+}
+
+@utility binder-holes {
+  background-color: #d5d3c8;
+  background-image:
+    radial-gradient(
+      circle at 50% calc(50% + 1px),
+      #f8f7f6 7px,
+      transparent 7.5px
+    ),
+    radial-gradient(circle, #c4c1b2 8px, transparent 8.5px);
+  background-size: 40px 52px;
+  background-repeat: no-repeat round;
 }
