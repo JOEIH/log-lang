@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { CircleX, File, Plus } from 'lucide-react';
+import { CircleAlert, CircleX, File, Plus } from 'lucide-react';
 import { useEffect } from 'react';
 import Guidelines from './Guidelines';
 import { Spinner } from '@/components/ui/spinner';
@@ -41,6 +41,13 @@ export default function FileUploadModal() {
         </div>
         <p className="text-muted w-full text-sm">
           번역하고 싶은 PDF 파일을 업로드해보세요.
+        </p>
+        <p className="flex w-full items-start gap-1 text-sm font-semibold text-red-500">
+          <div className="pt-1">
+            <CircleAlert size={13} />
+          </div>
+          이름, 연락처, 주민등록번호 등 개인정보가 담긴 파일은 업로드하지
+          마세요.
         </p>
       </header>
 
