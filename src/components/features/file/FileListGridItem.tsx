@@ -13,10 +13,10 @@ export default function FileListGridItem({ file }: { file: FileItem }) {
     <div
       aria-disabled={isExpired}
       className={cn(
-        'border-line bg-card relative flex min-h-54 w-full flex-col justify-between gap-4 overflow-hidden rounded-xl border transition-shadow',
+        'border-surface bg-card relative flex min-h-48 w-full flex-col justify-between gap-4 overflow-hidden border shadow-md hover:scale-[1.01]',
         isExpired
           ? 'cursor-default'
-          : 'cursor-pointer hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)]'
+          : 'cursor-pointer hover:transition-transform'
       )}
     >
       {!isExpired && (
@@ -28,20 +28,25 @@ export default function FileListGridItem({ file }: { file: FileItem }) {
       )}
 
       <div className={cn('flex flex-col gap-2 p-4', isExpired && 'opacity-30')}>
-        <Tag item={file.fileType.split('/')[1].toUpperCase() ?? 'PDF'} />
+        <Tag
+          item={label}
+          classname="bg-deep/50"
+        />
 
         <div className="flex w-full min-w-0 flex-1 flex-col gap-2">
           <div className="line-clamp-2 min-h-0 flex-1 font-medium wrap-break-word">
             {file.fileName}
           </div>
-          <p className="text-muted font-mono text-xs">
-            {formatDate(file.createdAt)}
+          <p className="text-muted text-xs">
+            {file.notes[0] ? '연결된 노트 있음' : '연결된 노트 없음'}
           </p>
         </div>
       </div>
 
-      <div className="bg-surface border-line relative z-10 flex w-full items-center justify-between rounded-b-xl border-t py-2 pr-1 pl-3">
-        <span className="text-muted font-mono text-xs">{label}</span>
+      <div className="border-t-surface relative z-10 flex w-full items-center justify-between border-t py-2 pr-1 pl-3">
+        <div className="text-xs text-[#6E6C5F]">
+          {formatDate(file.createdAt)}
+        </div>
         <FileActionMenu
           fileName={file.fileName}
           fileId={file.fileId}

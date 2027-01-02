@@ -3,7 +3,6 @@
 import PdfViewerWrapper from '../pdf/PdfViewerWrapper';
 import { useGetPresignedUrl } from '@/hooks/file/useGetPresignedUrl';
 import GlobalError from '@/components/common/error/Error';
-import FileHeader from './FileHeader';
 import { Spinner } from '@/components/ui/spinner';
 import { useEffect } from 'react';
 import { useModalStore } from '@/lib/store/useModalStore';
@@ -35,8 +34,6 @@ export default function FileDetailView({ fileId }: { fileId: string }) {
 
   return (
     <div className="relative flex h-dvh w-full flex-col">
-      <FileHeader fileId={fileId} />
-
       <div className="min-h-0 flex-1">
         {isUrlPending && (
           <Spinner className="absolute top-1/2 left-1/2 size-10 -translate-x-1/2 -translate-y-1/2" />

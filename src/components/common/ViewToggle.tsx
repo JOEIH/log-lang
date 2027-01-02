@@ -21,7 +21,7 @@ export default function ViewToggle({
 }) {
   return (
     <div
-      className="bg-surface border-line flex w-fit gap-1 rounded-lg border p-1"
+      className="bg-surface border-surface flex w-fit gap-1 rounded-md border p-1"
       role="group"
       aria-label="보기 방식"
     >

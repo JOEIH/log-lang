@@ -1,7 +1,8 @@
 import { useModalStore } from '@/lib/store/useModalStore';
 import { cn } from '@/lib/utils';
-import { CircleAlert, X } from 'lucide-react';
+import { CircleAlert } from 'lucide-react';
 import { Button } from '../ui/button';
+import CloseButton from '../modal/CloseButton';
 
 interface ErrorModalProps {
   title: string;
@@ -19,21 +20,14 @@ export default function ErrorModal({
   return (
     <div
       className={cn(
-        'bg-card border-line relative flex min-h-72 w-[30vw] max-w-100 min-w-80 flex-col rounded-xl',
+        'bg-card relative flex min-h-72 w-[30vw] max-w-100 min-w-80 flex-col rounded-xl shadow-2xl',
         'max-h-[calc(100dvh-48px)] min-h-60',
         classname
       )}
     >
-      <button
-        onClick={close}
-        aria-label="모달 닫기"
-        className="text-muted hover:text-deep mt-5 mr-5 mb-2 cursor-pointer self-end"
-      >
-        <X
-          size={18}
-          strokeWidth={1.7}
-        />
-      </button>
+      <div className="w-full px-5 pt-5 text-end">
+        <CloseButton ariaLabel="에러 모달 닫기" />
+      </div>
 
       {/* 본문 - 스크롤 영역 */}
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-6.5 pt-1 pb-5.5">
@@ -42,11 +36,7 @@ export default function ErrorModal({
             <CircleAlert />
           </div>
         </div>
-        {title && (
-          <header className="text-center font-serif text-xl font-semibold">
-            {title}
-          </header>
-        )}
+        {title && <header className="text-center text-xl">{title}</header>}
         <div className="text-ink mb-1 w-full text-center text-[15px] whitespace-pre-wrap">
           {description}
         </div>

@@ -13,7 +13,7 @@ export default function FileListRowItem({ file }: { file: FileItem }) {
       aria-disabled={isExpired}
       className={cn(
         'border-line relative col-span-full grid grid-cols-subgrid items-center gap-2.5 border-b px-4.5 py-3.5',
-        isExpired ? 'cursor-default' : 'hover:bg-surface cursor-pointer'
+        isExpired ? 'cursor-default' : 'hover:bg-card cursor-pointer'
       )}
     >
       {!isExpired && (
@@ -31,7 +31,7 @@ export default function FileListRowItem({ file }: { file: FileItem }) {
         )}
       >
         <p className="min-w-0 truncate">{file.fileName}</p>
-        <div className="text-muted flex items-center gap-1.5 text-sm md:hidden">
+        <div className="text-muted flex items-center gap-1.5 text-xs md:hidden">
           <span>만료 기한 {label}</span>
           <span>·</span>
           <span>{formattedCreatedAt} 생성</span>
@@ -40,7 +40,7 @@ export default function FileListRowItem({ file }: { file: FileItem }) {
 
       <p
         className={cn(
-          'text-muted hidden min-w-0 justify-self-center font-mono text-sm md:block',
+          'hidden min-w-0 justify-self-center text-sm md:block',
           isExpired && 'opacity-30'
         )}
       >
@@ -48,7 +48,7 @@ export default function FileListRowItem({ file }: { file: FileItem }) {
       </p>
       <p
         className={cn(
-          'text-muted hidden min-w-0 justify-self-center font-mono text-sm md:block',
+          'hidden min-w-0 justify-self-center text-sm md:block',
           isExpired && 'opacity-30'
         )}
       >

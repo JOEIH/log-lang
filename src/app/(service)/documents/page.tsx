@@ -14,11 +14,9 @@ export default async function DocumentsPage() {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <div className="flex h-full w-full flex-col">
-        <QuerySuspenseBoundary>
-          <FileListView />
-        </QuerySuspenseBoundary>
-      </div>
+      <QuerySuspenseBoundary>
+        <FileListView />
+      </QuerySuspenseBoundary>
     </HydrationBoundary>
   );
 }

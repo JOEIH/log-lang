@@ -11,7 +11,7 @@ export default function NoteVocabItem({ vocab }: { vocab: NoteVocab }) {
     <div
       className={cn(
         'border-line col-span-full grid grid-cols-subgrid items-start border-b border-dashed py-4 transition-colors last:border-b-0',
-        vocab.isKnow ? 'bg-[#FAF9F4] hover:bg-[#F6F5EE]' : 'hover:bg-[#FAF9F4]'
+        vocab.isKnow ? 'bg-[#f1f0e9]' : ''
       )}
     >
       {/* 1. 암기 체크 + 언어 */}
@@ -34,8 +34,10 @@ export default function NoteVocabItem({ vocab }: { vocab: NoteVocab }) {
             />
           </span>
         </label>
-        <span className="text-[10.5px] font-semibold tracking-[.06em] whitespace-nowrap text-[#8A5A2B] uppercase tabular-nums">
-          {vocab.sourceLang ?? '??'} → {vocab.targetLang}
+        <span className="flex flex-col items-center gap-1 text-[10.5px] font-semibold tracking-[.06em] whitespace-nowrap text-[#8A5A2B] uppercase tabular-nums md:flex-row">
+          <span>{vocab.sourceLang ?? '??'}</span>
+          <span>→</span>
+          <span>{vocab.targetLang}</span>
         </span>
       </div>
 
@@ -43,9 +45,11 @@ export default function NoteVocabItem({ vocab }: { vocab: NoteVocab }) {
       <p
         lang={vocab.sourceLang}
         className={cn(
-          'min-w-0 text-pretty transition-colors',
+          'min-w-0 text-pretty wrap-break-word transition-colors',
+          // 원문과 번역 사이 선
+          'md:-my-4 md:-mr-3 md:self-stretch md:border-r md:border-dashed md:border-[#dcdacc] md:py-4 md:pr-3',
           vocab.sourceLang === 'KO' && 'break-keep',
-          vocab.isKnow ? 'text-[#6F6C5C]' : 'text-ink'
+          vocab.isKnow ? 'text-ink/60' : 'text-primary'
         )}
       >
         {vocab.sourceText}
@@ -54,9 +58,9 @@ export default function NoteVocabItem({ vocab }: { vocab: NoteVocab }) {
       {/* 3. 번역 — 모바일에선 원문 아래로 */}
       <p
         className={cn(
-          'col-start-2 row-start-2 min-w-0 text-pretty wrap-break-word transition-colors max-md:mt-3 md:col-start-3 md:row-start-1',
+          'col-start-2 row-start-2 min-w-0 text-pretty wrap-break-word transition-colors max-md:mt-3 md:col-start-3 md:row-start-1 md:pl-3',
           vocab.targetLang === 'KO' && 'break-keep',
-          vocab.isKnow ? 'text-ink font-semibold' : 'text-deep font-medium'
+          vocab.isKnow ? 'text-ink/60' : 'text-primary'
         )}
       >
         {vocab.translatedText}

@@ -1,10 +1,11 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-export function LandingHeader() {
+export function LandingHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -22,24 +23,28 @@ export function LandingHeader() {
         scrolled ? 'border-line' : 'border-transparent'
       )}
     >
-      <div className="mx-auto flex h-16 max-w-290 items-center gap-3 px-[clamp(18px,4vw,40px)]">
+      <div className="mx-auto flex h-14.25 max-w-290 items-center gap-3 px-[clamp(18px,4vw,40px)]">
         <Link
-          href="/"
+          href={isLoggedIn ? '/home' : '/start'}
           className="flex items-center gap-2.5"
         >
-          <span className="bg-deep text-on-deep grid size-7.5 place-items-center rounded-lg font-serif text-[15px] font-semibold">
-            L
-          </span>
-          <span className="text-deep font-myeonjo text-[19px] font-extrabold tracking-[-0.01em]">
+          <Image
+            src="/icons/logo.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="shrink-0"
+          />
+          <span className="text-deep font-serif text-[19px] font-extrabold tracking-[-0.01em]">
             LogLang
           </span>
         </Link>
         <div className="flex-1" />
         <Link
-          href="/login"
+          href={isLoggedIn ? '/home' : '/login'}
           className="bg-deep text-on-deep flex h-9.5 items-center rounded-[10px] px-4 text-sm font-semibold transition-colors hover:bg-[#252D1C]"
         >
-          로그인
+          {isLoggedIn ? '홈으로' : '로그인'}
         </Link>
       </div>
     </header>
