@@ -11,7 +11,7 @@ export default function Footer() {
 
   return (
     <footer className="border-line h-full w-full border-t text-sm text-[#6F6C5C]">
-      <div className="mx-auto flex max-w-230 flex-col items-center justify-around gap-3 px-4 pt-6 pb-8 md:flex-row md:justify-between">
+      <div className="mx-auto flex max-w-230 flex-col items-center justify-around gap-3 px-4 py-6 md:flex-row md:justify-between">
         <nav
           aria-label="하단 메뉴"
           className="flex w-full justify-around md:w-fit md:gap-4"

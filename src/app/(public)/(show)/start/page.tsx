@@ -132,11 +132,9 @@ export default function Start() {
       <section className="mx-auto max-w-290 px-[clamp(18px,4vw,40px)] pt-[clamp(96px,12vw,160px)] pb-[clamp(56px,8vw,88px)]">
         <div className="bg-deep flex flex-col items-center gap-5.5 rounded-3xl px-6 py-[clamp(48px,7vw,80px)] text-center">
           <h2 className="text-on-deep font-serif text-[clamp(24px,3.4vw,28px)] font-bold tracking-[-0.02em] break-keep">
-            번역기가 필요하지 않을 때까지 LogLang과 함께해요.
+            지금 읽고 있는 문서부터 시작해 볼까요?
           </h2>
           <p className="text-[15px] break-keep text-[#D9D7C8]">
-            지금 읽고 있는 문서부터 시작해 볼까요?
-            <br />
             구글 계정 하나면 바로 시작할 수 있어요.
           </p>
           <Link
