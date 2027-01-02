@@ -31,6 +31,7 @@ export default function Footer() {
           <a
             href="https://open.kakao.com/o/sljIQ23i"
             className="hover:text-primary hover:font-medium hover:underline"
+            target="_blank"
           >
             카카오톡 문의하기
           </a>
