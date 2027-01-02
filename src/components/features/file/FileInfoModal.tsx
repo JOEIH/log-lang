@@ -2,6 +2,7 @@ import Tag from '@/components/common/Tag';
 import CloseButton from '@/components/modal/CloseButton';
 
 import { useGetFileDetail } from '@/hooks/file/useGetFileDetail';
+import { useModalStore } from '@/lib/store/useModalStore';
 import { cn } from '@/lib/utils';
 import { calculateDDay, formatDate, getExpireSoon } from '@/lib/utils/date';
 import { getFileSize } from '@/lib/utils/file';
@@ -13,6 +14,7 @@ export default function FileInfoModal({ fileId }: { fileId: string }) {
   const { isExpired, label, dDay } = calculateDDay(file.expiresAt);
   const noteId = file?.notes[0]?.id ?? null;
   const isExpireSoon = getExpireSoon(file.expiresAt ?? '');
+  const { close } = useModalStore();
 
   const RETENTION_DAYS = 90;
   const remainPercent = isExpired
@@ -85,6 +87,7 @@ export default function FileInfoModal({ fileId }: { fileId: string }) {
             href={`/notes/${noteId}`}
             aria-label="연결된 노트로 이동하기"
             className="text-deep hover:text-accent flex min-h-11 items-center gap-0.5 font-medium"
+            onClick={() => close()}
           >
             이동하기
             <ArrowUpRight size={16} />
