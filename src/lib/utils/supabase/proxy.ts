@@ -43,19 +43,21 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
   const url = request.nextUrl.clone();
+  const { pathname } = request.nextUrl;
+
+  const PUBLIC_PATH = ['/login', '/auth', '/start', '/terms', '/privacy'];
+
+  const isPublic = PUBLIC_PATH.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`)
+  );
 
   // 로그인하지 않은 유저 처리 - 비로그인 유저 접근 차단
-  if (
-    !user &&
-    !request.nextUrl.pathname.startsWith('/login') &&
-    !request.nextUrl.pathname.startsWith('/auth') &&
-    !request.nextUrl.pathname.startsWith('/start')
-  ) {
+  if (!user && !isPublic) {
     url.pathname = '/login';
     return NextResponse.redirect(url);
   }
 
-  if (user && request.nextUrl.pathname.startsWith('/login')) {
+  if (user && pathname.startsWith('/login')) {
     url.pathname = '/home';
     return NextResponse.redirect(url);
   }

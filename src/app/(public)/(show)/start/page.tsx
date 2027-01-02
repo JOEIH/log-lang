@@ -1,4 +1,3 @@
-import { LandingHeader } from '@/components/layouts/LandingHeader';
 import { FEATURES } from '@/lib/constants/landing';
 import { cn } from '@/lib/utils';
 import { ArrowRight } from 'lucide-react';
@@ -7,12 +6,7 @@ import Link from 'next/link';
 
 export default function Start() {
   return (
-    <div
-      className="text-ink h-dvh overflow-y-auto bg-[#FBFBF9]"
-      id="landing-scroll"
-    >
-      <LandingHeader />
-
+    <main>
       {/* Hero */}
       <section className="mx-auto flex max-w-290 flex-col items-center gap-[clamp(40px,6vw,64px)] px-[clamp(18px,4vw,40px)] pt-[clamp(56px,10vw,112px)]">
         <div className="flex max-w-180 flex-col items-center gap-5.5 text-center">
@@ -138,7 +132,6 @@ export default function Start() {
       <section className="mx-auto max-w-290 px-[clamp(18px,4vw,40px)] pt-[clamp(96px,12vw,160px)] pb-[clamp(56px,8vw,88px)]">
         <div className="bg-deep flex flex-col items-center gap-5.5 rounded-3xl px-6 py-[clamp(48px,7vw,80px)] text-center">
           <h2 className="text-on-deep font-serif text-[clamp(24px,3.4vw,28px)] font-bold tracking-[-0.02em] break-keep">
-            번역기가 필요하지 않을 때까지 LogLang과 함께해요. <br />
             지금 읽고 있는 문서부터 시작해 볼까요?
           </h2>
           <p className="text-[15px] break-keep text-[#D9D7C8]">
@@ -156,25 +149,6 @@ export default function Start() {
           </Link>
         </div>
       </section>
-
-      <footer className="border-line border-t">
-        <div className="mx-auto flex max-w-290 flex-wrap items-center gap-x-5 gap-y-2.5 px-[clamp(18px,4vw,40px)] py-6 text-[12.5px] text-[#6F6C5C]">
-          <span>© 2026 LogLang</span>
-          <div className="flex-1" />
-          <Link
-            href="/terms"
-            className="hover:text-deep"
-          >
-            이용약관
-          </Link>
-          <Link
-            href="/privacy"
-            className="hover:text-deep"
-          >
-            개인정보처리방침
-          </Link>
-        </div>
-      </footer>
-    </div>
+    </main>
   );
 }

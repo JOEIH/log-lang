@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-export function LandingHeader() {
+export function LandingHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -23,9 +23,9 @@ export function LandingHeader() {
         scrolled ? 'border-line' : 'border-transparent'
       )}
     >
-      <div className="mx-auto flex h-16 max-w-290 items-center gap-3 px-[clamp(18px,4vw,40px)]">
+      <div className="mx-auto flex h-14.25 max-w-290 items-center gap-3 px-[clamp(18px,4vw,40px)]">
         <Link
-          href="/"
+          href={isLoggedIn ? '/home' : '/start'}
           className="flex items-center gap-2.5"
         >
           <Image
@@ -41,10 +41,10 @@ export function LandingHeader() {
         </Link>
         <div className="flex-1" />
         <Link
-          href="/login"
+          href={isLoggedIn ? '/home' : '/login'}
           className="bg-deep text-on-deep flex h-9.5 items-center rounded-[10px] px-4 text-sm font-semibold transition-colors hover:bg-[#252D1C]"
         >
-          로그인
+          {isLoggedIn ? '홈으로' : '로그인'}
         </Link>
       </div>
     </header>
